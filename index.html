@@ -10,7 +10,10 @@
         <title>Ricky Bills Homepage!</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="/styles/index.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:wght@400;600;700&display=swap">
+        <link rel="stylesheet" href="styles/index.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     </head>
@@ -18,28 +21,39 @@
         <!--[if lt IE 7]>
             <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
-        <section id = top>
+        
             <div class="topnav" id="myTopnav">
                 <a href = "music.html"> My Music Background</a>
+
+                 <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
             </div>
+
+    <section>
             <div class ="idx-head">
                 <h1>Ricky Bills > ISTE 240</h1>
             </div>
 
+</section>
 
             <div class = "contact-info">
                 <ul>
                     <li><p>I can be reached at rdb9783@rit.edu</p></li>
                 </ul>
             </div>
-        </section>
 
 
         <section id = mid>
             <div class = schedule>
                 <table>
                     <tr>
-                        Courses
+                        <h2>Education</h2>
+                    </tr>
+                    <tr>
+                        <h2>Introduction</h2>
+
+
                     </tr>
 
                     <tr>
@@ -49,7 +63,23 @@
                 </div> 
         </section>
         
-        <script src="" async defer></script>
+
+        <div>
+            <ol> <h3>Future Assignments</h3>  
+
+                <li></li>
+            </ol>
+        </div>
+        <script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
     </body>
 
     <footer>
