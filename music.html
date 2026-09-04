@@ -1,22 +1,141 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
 <html>
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
+        <title>Ricky Bills > My Music Background</title>
+        <meta name="description" content="Songs and videos that shaped my music background.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:wght@400;600;700&display=swap">
+        <link rel="stylesheet" href="styles/index.css">
+        <link rel="stylesheet" href="styles/music.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     </head>
     <body>
-        <!--[if lt IE 7]>
-            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-        
-        <script src="" async defer></script>
+        <div class="topnav" id="myTopnav">
+            <a href="index.html">Home</a>
+            <a href="music.html" class="active">My Music Background</a>
+
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                <i class="fa fa-bars"></i>
+            </a>
+        </div>
+
+        <section>
+            <div class="idx-head music-head">
+                <h1>My Music Background</h1>
+                <p class="main">Here are five tracks from some of my favorite albums of all time.
+                    I think everyone should have a diverse music taste so that they can appreciate what 
+                    other cultures contribute to the global pop scene. Some of the most popular American bands of 
+                    all time have had influences from places such as 
+                </p>
+            </div>
+        </section>
+
+        <!--
+            HOW TO ADD A SONG:
+            1. Open the video on YouTube, click Share > Embed.
+            2. Copy the URL out of the src="..." attribute
+               (it looks like https://www.youtube.com/embed/dQw4w9WgXcQ).
+            3. Paste it over about:blank in the matching iframe below.
+            4. Fill in the title, the artist, and the note.
+        -->
+        <section id="songs">
+            <h2 class="section-title">The Playlist</h2>
+
+            <ol class="song-list">
+                <li class="song">
+                    <div class="song-frame">
+                        <iframe
+                            src="about:blank"
+                            title="Song 1 video"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title">Song One Title</h3>
+                        <p class="song-artist">Artist Name</p>
+                        <p class="song-note">Why this one matters to me.</p>
+                    </div>
+                </li>
+
+                <li class="song">
+                    <div class="song-frame">
+                        <iframe
+                            src="about:blank"
+                            title="Song 2 video"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title">Song Two Title</h3>
+                        <p class="song-artist">Artist Name</p>
+                        <p class="song-note">Why this one matters to me.</p>
+                    </div>
+                </li>
+
+                <li class="song">
+                    <div class="song-frame">
+                        <iframe
+                            src="about:blank"
+                            title="Song 3 video"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title">Song Three Title</h3>
+                        <p class="song-artist">Artist Name</p>
+                        <p class="song-note">Why this one matters to me.</p>
+                    </div>
+                </li>
+
+                <li class="song">
+                    <div class="song-frame">
+                        <iframe
+                            src="about:blank"
+                            title="Song 4 video"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title">Song Four Title</h3>
+                        <p class="song-artist">Artist Name</p>
+                        <p class="song-note">Why this one matters to me.</p>
+                    </div>
+                </li>
+
+                <li class="song">
+                    <div class="song-frame">
+                        <iframe
+                            src="https://www.youtube.com/embed/_GZo4fYUrhg"
+                            title="Song 5 video"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title">Warm Safe Place</h3>
+                        <p class="song-artist">Staind</p>
+                        <p class="song-note">Why this one matters to me.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <footer>
+            <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+        </footer>
+
+        <script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
     </body>
 </html>

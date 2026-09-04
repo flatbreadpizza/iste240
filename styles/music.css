@@ -1,0 +1,86 @@
+.music-head {
+    padding: 2rem 1rem 1rem;
+}
+
+.lede {
+    margin: 0;
+    color: #5a5245;
+}
+
+#songs {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    border-bottom: 3px solid aquamarine;
+    padding-bottom: 0.4rem;
+}
+
+.song-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.song {
+    border: 2px solid aquamarine;
+    background-color: #fff;
+}
+
+.song-frame {
+    position: relative;
+    padding-top: 56.25%;
+    background-color: #1c1c1c;
+}
+
+.song-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.song-info {
+    padding: 1rem;
+}
+
+.song-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    margin: 0 0 0.25rem;
+}
+
+.song-artist {
+    margin: 0 0 0.5rem;
+    color: darkgoldenrod;
+}
+
+.song-note {
+    margin: 0;
+    color: #5a5245;
+}
+
+footer {
+    background-color: aquamarine;
+    padding: 1rem;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* tablet */
+@media (min-width: 760px) {
+    .song-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

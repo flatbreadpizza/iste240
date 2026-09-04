@@ -1,38 +1,43 @@
-html{ 
+html{
     background-color: blanchedalmond;
-}
-
-
-/* phone */
-@media (min-width: 500px) {
-
-}
-/* tablet */
-@media (min-width: 760px) {
-    
-}
-
-/* desktop/laptop */
-@media (min-width: 1000px) {
-    
 }
 
 .topnav a {
     background-color: aquamarine;
-    float: left;
-    display: flex;
+    display: none;
     color: darkgoldenrod;
     text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
     padding: 14px 16px;
-
+    text-decoration: none;
 }
 
+.topnav a.icon {
+    display: block;
+    align-self: flex-end;
+    order: -1;
+}
+
+.topnav.responsive a {
+    display: block;
+}
+
+.topnav {
+    display: flex;
+    flex-direction: column;
+    background-color: aquamarine;
+}
 
 :root {
     --font-display: 'Righteous', Impact, sans-serif;
     --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
 
-  
+    /* mobile scale, ratio 1.2 */
+    --step-0: 1rem;
+    --step-1: 1.2rem;
+    --step-2: 1.44rem;
+    --step-3: 1.728rem;
 }
 
 body {
@@ -42,10 +47,7 @@ body {
     color: #2b2b2b;
     margin: 0;
 }
-.contact-info ul {
-    list-style: none;
-    padding-left: 0;
-}
+
 
 .idx-head h1 {
     font-family: var(--font-display);
@@ -53,5 +55,95 @@ body {
     line-height: 1.1;
     letter-spacing: 0.02em;
     font-weight: 400;
-    margin: 0.4em 0;
+    margin: 0 0 0.5rem;
+
+}
+
+.contact-info ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.schedule {
+    padding: 0 1rem;
+    overflow-x: auto;
+}
+
+.schedule table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid darkgoldenrod;
+}
+
+.schedule caption {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: darkgoldenrod;
+    text-align: left;
+    padding: 0 0 0.4rem;
+}
+
+.schedule th {
+    background-color: aquamarine;
+    color: darkgoldenrod;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 400;
+    text-align: left;
+    border: 2px solid darkgoldenrod;
+    padding: 12px 14px;
+}
+
+.schedule td {
+    background-color: cornsilk;
+    border: 1px solid darkgoldenrod;
+    padding: 12px 14px;
+    vertical-align: top;
+}
+
+footer {
+    background-color: aquamarine;
+    padding: 1rem;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ta
+/* phone */
+@media (min-width: 500px) {
+
+}
+/* tablet */
+@media (min-width: 760px) {
+    :root {
+        --step-1: 1.333rem;
+        --step-2: 1.777rem;
+        --step-3: 2.369rem;
+    }
+
+    .topnav,
+    .topnav.responsive {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .topnav a {
+        display: block;
+    }
+
+    .topnav a.icon {
+        display: none;
+    }
+}
+
+/* desktop/laptop */
+@media (min-width: 1000px) {
+    .topnav a {
+        padding: 16px 24px;
+    }
 }
