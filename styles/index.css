@@ -1,7 +1,101 @@
 html{
     background-color: blanchedalmond;
 }
+* {box-sizing:border-box}
 
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Keep every slide the same box no matter the photo's shape */
+.slideshow-container img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
 .topnav a {
     background-color: aquamarine;
     display: none;
@@ -46,6 +140,9 @@ body {
     line-height: 1.6;
     color: #2b2b2b;
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -65,54 +162,44 @@ body {
     padding: 0;
 }
 
-.schedule {
-    padding: 0 1rem;
-    overflow-x: auto;
+#mid {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
 }
 
-.schedule table {
-    width: 100%;
-    border-collapse: collapse;
+.info-block {
     border: 3px solid darkgoldenrod;
+    background-color: cornsilk;
 }
 
-.schedule caption {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    color: darkgoldenrod;
-    text-align: left;
-    padding: 0 0 0.4rem;
-}
-
-.schedule th {
+.info-block h2 {
     background-color: aquamarine;
     color: darkgoldenrod;
     font-family: var(--font-display);
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     font-weight: 400;
-    text-align: left;
-    border: 2px solid darkgoldenrod;
+    margin: 0;
     padding: 12px 14px;
+    border-bottom: 2px solid darkgoldenrod;
 }
 
-.schedule td {
-    background-color: cornsilk;
-    border: 1px solid darkgoldenrod;
+.info-block p {
+    margin: 0;
     padding: 12px 14px;
-    vertical-align: top;
 }
 
 footer {
     background-color: aquamarine;
     padding: 1rem;
     text-align: center;
+    margin-top: auto;
 }
 
 footer p {
     margin: 0;
 }
 
-/* ta
 /* phone */
 @media (min-width: 500px) {
 
@@ -138,6 +225,10 @@ footer p {
 
     .topnav a.icon {
         display: none;
+    }
+
+    #mid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 

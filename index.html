@@ -18,16 +18,16 @@
 
     </head>
     <body>
-     
+
 
             <div class="topnav" id="myTopnav">
                 <a href = "music.html"> My Music Background</a>
-                <a href =ass2.html >Assignment 2</a> 
-                <a href =ass3.html >Assignment 3 </a> 
+                <a href =ass2.html >Assignment 2</a>
+                <a href =ass3.html >Assignment 3 </a>
                 <a href =ass4.html >Assignment 4 </a>
-                <a href =ass5.html >Assignment 5 </a> </li>
-                <a href =ass6.html >Assignment 6 </a> </li>
-             <a href =ass7.html >Assignment 7 </a> </li>
+                <a href =ass5.html >Assignment 5 </a>
+                <a href =ass6.html >Assignment 6 </a>
+             <a href =ass7.html >Assignment 7 </a>
                  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
     <i class="fa fa-bars"></i>
   </a>
@@ -48,35 +48,69 @@
 
 
         <section id="mid">
-            <div class="schedule">
-                <table>
-                    <caption>About Me</caption>
-                    <thead>
-                        <tr>
-                            <th id="col">Education</th>
-                            <th id="col">Introduction</th>
-                            <th id="col">My Passions and Career Goals</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><!-- degree, school, expected grad year --></td>
-                            <td><!-- a couple sentences about who you are --></td>
-                            <td><!-- what you want to build / where you want to work --></td>
-                        </tr>
-                        <tr>
-                            <td><!-- prior school, certifications, coursework --></td>
-                            <td><!-- hobbies, hometown, anything else --></td>
-                            <td><!-- longer-term goals --></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <section class="info-block">
+                <h2>Education</h2>
+                <p><!-- degree, school, expected grad year --></p>
+            </section>
+
+            <section class="info-block">
+                <h2>Introduction</h2>
+                <p><!-- a couple sentences about who you are --></p>
+            </section>
+
+            <section class="info-block">
+                <h2>My Passions and Career Goals</h2>
+                <p><!-- what you want to build / where you want to work --></p>
+            </section>
         </section>
 
         <section>
-            
+<div class="slideshow-container">
+
+  <!-- Full-width images with number and caption text -->
+  <div class="mySlides fade">
+    <div class="numbertext">1 / 4</div>
+    <img src="images/sundae1.jpg" alt="Describe this photo">
+    <div class="text">Caption Text</div>
+  </div>
+
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 4</div>
+    <img src="images/sunade2.jpg" alt="Describe this photo">
+    <div class="text">Caption Two</div>
+  </div>
+
+  <div class="mySlides fade">
+    <div class="numbertext">3 / 4</div>
+    <img src="images/IMG_1992.jpg" alt="Describe this photo">
+    <div class="text">Caption Three</div>
+  </div>
+
+  <div class="mySlides fade">
+    <div class="numbertext">4 / 4</div>
+    <img src="images/me.jpg" alt="Describe this photo">
+    <div class="text">Caption Four</div>
+  </div>
+
+  <!-- Next and previous buttons -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+<br>
+
+<!-- The dots/circles -->
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+</div>
         </section>
+
+        <footer>
+            <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+        </footer>
+
         <script>
 function myFunction() {
   var x = document.getElementById("myTopnav");
@@ -86,10 +120,34 @@ function myFunction() {
     x.className = "topnav";
   }
 }
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
 </script>
     </body>
-
-  <footer>
-            <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-        </footer>
 </html>
