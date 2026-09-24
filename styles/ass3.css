@@ -1,9 +1,7 @@
-/* Exercise 3: Rochester visitor survey.
-   Builds on index.css (palette, fonts, topnav, footer); only page-specific rules live here. */
+/* Exercise 3 styles (builds on index.css) */
 
 /* ---------- mobile menu with logo ---------- */
 
-/* phones: logo left, hamburger right, links drop down full width */
 .topnav {
     flex-direction: row;
     flex-wrap: wrap;
@@ -22,7 +20,6 @@
     color: var(--color-text);
 }
 
-/* current page reads as "pressed in" */
 .topnav a.active {
     background-color: var(--color-bg);
     color: var(--color-accent);
@@ -58,7 +55,7 @@
     align-self: center;
 }
 
-/* inline svg icons (hamburger + home button) */
+/* svg icons */
 .topnav a.icon svg,
 .home-btn svg {
     display: block;
@@ -67,7 +64,7 @@
     fill: currentColor;
 }
 
-/* tablet and up: everything on one row next to the logo */
+/* tablet */
 @media (min-width: 760px) {
     .topnav a {
         flex-basis: auto;
@@ -82,7 +79,6 @@
 /* ---------- survey card ---------- */
 
 :root {
-    /* extra tokens this page needs on top of the site palette */
     --color-error: #ff6b5b;
     --color-focus-ring: rgba(255, 140, 0, 0.35);
     --radius: 8px;
@@ -92,11 +88,9 @@
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
-    /* bottom room so the floating home button never covers the buttons */
     padding: 1.5rem 1rem 5rem;
 }
 
-/* same bordered block + orange title bar as .info-block on the home page */
 .survey {
     border: 3px solid var(--color-accent);
     background-color: var(--color-surface);
@@ -128,7 +122,7 @@
     padding: 1rem 1.25rem 1.5rem;
 }
 
-/* CSS border stands in for an <hr> under the intro */
+/* border in place of <hr> */
 .form-note {
     margin: 0;
     padding-bottom: 0.75rem;
@@ -215,7 +209,6 @@
     padding: 0 0.5rem;
 }
 
-/* whole row is the label, so the words are as clickable as the box */
 .choice {
     display: flex;
     align-items: center;
@@ -251,7 +244,7 @@
     font-weight: 700;
 }
 
-/* tablet and up: the two groups sit side by side, everything else spans the row */
+/* tablet: fieldsets side by side */
 @media (min-width: 760px) {
     .survey-form {
         grid-template-columns: 1fr 1fr;
@@ -292,7 +285,6 @@
     color: var(--color-text-dim);
 }
 
-/* live score badge */
 #ratingValue {
     min-width: 3rem;
     padding: 0.1rem 0.6rem;
@@ -402,7 +394,7 @@
     box-shadow: 0 0 0 4px var(--color-focus-ring);
 }
 
-/* ---------- validation errors (toggled by scripts/ass3.js) ---------- */
+/* ---------- validation errors ---------- */
 
 .error-msg {
     color: var(--color-error);
@@ -435,7 +427,6 @@
     display: grid;
     gap: 0.5rem;
     justify-items: center;
-    /* keep the text clear of the floating home button on phones */
     padding: 1.25rem 4.5rem 1.25rem 1rem;
     border-top: 3px solid var(--color-accent-strong);
 }
@@ -456,7 +447,6 @@
     gap: 0.75rem;
 }
 
-/* dark pills so the W3C badges pop against the orange bar */
 .page-footer .validators a {
     display: inline-flex;
     align-items: center;
