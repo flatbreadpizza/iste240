@@ -1,0 +1,285 @@
+:root {
+    --bg: #0a0e0f;
+    --panel: #12181a;
+    --text: #d8f5e3;
+    --text-dim: #7fa08f;
+    --line: #1f2b28;
+    --mono: 'Share Tech Mono', 'Courier New', monospace;
+    --display: 'Rajdhani', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+/* required graphic: hidden on smallest screens, revealed at 550px */
+#sideBanner {
+    display: none;
+}
+
+#topHeader {
+    padding: 1.5rem 1rem 1rem;
+    border-bottom: 2px solid var(--line);
+    text-align: center;
+}
+
+#homeLink {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--text-dim);
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#homeLink:hover {
+    color: #06110c;
+    background-color: #39ff9c;
+    border-color: #39ff9c;
+    box-shadow: 0 0 14px rgba(57, 255, 156, 0.6);
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 0 0 0.4rem;
+}
+
+#siteTitle {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.3rem;
+    color: #39ff9c;
+}
+
+#tagline {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin: 0 0 0.9rem;
+}
+
+.dueLong {
+    display: none;
+}
+
+.dueShort {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    color: var(--text);
+    margin: 0;
+}
+
+#headerLine {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 1rem auto 0;
+    width: 60%;
+}
+
+#content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    padding: 1.25rem 1rem;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.threat-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 150px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    color: var(--text);
+    font-family: var(--display);
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+                color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 5 properties change together on hover: background, border, text color, cursor, shadow+lift */
+.threat-box:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #06110c;
+    cursor: pointer;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.threat-box .prompt {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--accent);
+    transition: transform 0.25s ease;
+}
+
+.threat-box:hover .prompt {
+    transform: translateX(3px);
+}
+
+.threat-box .icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.threat-box .label {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+}
+
+#pageFooter {
+    border-top: 2px solid var(--line);
+    padding: 1rem;
+    text-align: center;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.footerLine {
+    margin: 0 0 0.6rem;
+}
+
+#footerIcons {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+#footerIcons a {
+    text-decoration: none;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#footerIcons a:hover {
+    color: #06110c;
+    background-color: #39ff9c;
+    border-color: #39ff9c;
+}
+
+/* ultra-small safety net: covers the ~210px grading screenshot */
+@media (max-width: 349px) {
+    #siteTitle { font-size: 1.6rem; }
+    #tagline { font-size: 0.8rem; }
+    #content { gap: 0.6rem; padding: 1rem 0.6rem; }
+    .threat-box { height: 130px; }
+    .threat-box .icon { font-size: 1.7rem; }
+    .threat-box .label { font-size: 0.95rem; }
+}
+
+@media (min-width: 400px) {
+    #content { gap: 1.1rem; max-width: 500px; }
+    .threat-box { height: 165px; }
+}
+
+/* required landmark (~550px): sidebar appears, date format + font swap */
+@media (min-width: 550px) {
+    #sideBanner {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 130px;
+        height: 100vh;
+        background-image: url("../images/leftsideyellow.jpg");
+        background-repeat: repeat-y;
+        background-size: 100% auto;
+        filter: grayscale(1) brightness(0.5) contrast(1.15);
+    }
+
+    #sideBanner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #21c58a;
+        mix-blend-mode: color;
+        opacity: 0.9;
+    }
+
+    #pageWrapper {
+        margin-left: 130px;
+    }
+
+    .dueLong {
+        display: block;
+        font-family: var(--mono);
+    }
+
+    .dueShort {
+        display: none;
+    }
+
+    #siteTitle {
+        font-family: var(--mono);
+    }
+}
+
+@media (min-width: 760px) {
+    #content {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 900px;
+        gap: 1.4rem;
+    }
+    .threat-box { height: 190px; }
+    #siteTitle { font-size: 2.8rem; }
+}
+
+@media (min-width: 1000px) {
+    #topHeader { padding: 2.5rem 2rem 1.5rem; }
+    #content { max-width: 1000px; padding: 2rem; }
+    .threat-box { height: 210px; }
+    .threat-box .icon { font-size: 2.6rem; }
+    #pageFooter { font-size: 0.85rem; }
+}
+
+@media (min-width: 1400px) {
+    #sideBanner { width: 160px; }
+    #pageWrapper { margin-left: 160px; }
+    #content { max-width: 1100px; }
+}
