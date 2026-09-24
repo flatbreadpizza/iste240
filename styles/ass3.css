@@ -407,8 +407,11 @@
     display: none;
 }
 
-.field.has-error input {
+.field.has-error input,
+.field.has-error input:hover,
+.field.has-error input:focus {
     border-color: var(--color-error);
+    background-color: #ffe9e5;
     box-shadow: 0 0 0 4px rgba(255, 107, 91, 0.3);
 }
 
