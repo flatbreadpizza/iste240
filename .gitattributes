@@ -1,5 +1,6 @@
 # keep LF line endings for web source (matches the repo and the Linux web server);
 # stops the "LF will be replaced by CRLF" warnings from core.autocrlf
+.gitattributes text eol=lf
 *.php  text eol=lf
 *.html text eol=lf
 *.css  text eol=lf
