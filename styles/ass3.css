@@ -1,2 +1,80 @@
 /* Exercise 3: Rochester visitor survey.
    Builds on index.css (palette, fonts, topnav, footer); only page-specific rules live here. */
+
+/* ---------- mobile menu with logo ---------- */
+
+/* phones: logo left, hamburger right, links drop down full width */
+.topnav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 3px solid var(--color-accent-strong);
+}
+
+.topnav a {
+    flex-basis: 100%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topnav a:hover,
+.topnav a:focus-visible {
+    background-color: var(--color-accent-strong);
+    color: var(--color-text);
+}
+
+/* current page reads as "pressed in" */
+.topnav a.active {
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+}
+
+.topnav a.logo {
+    display: block;
+    flex-basis: auto;
+    order: -2;
+    padding: 8px 12px;
+    line-height: 0;
+}
+
+.topnav a.logo:hover,
+.topnav a.logo:focus-visible {
+    background-color: transparent;
+}
+
+.topnav a.logo img {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    transition: transform 0.2s ease;
+}
+
+.topnav a.logo:hover img {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.topnav a.icon {
+    flex-basis: auto;
+    margin-left: auto;
+    align-self: center;
+}
+
+/* inline svg icons (hamburger + home button) */
+.topnav a.icon svg,
+.home-btn svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+}
+
+/* tablet and up: everything on one row next to the logo */
+@media (min-width: 760px) {
+    .topnav a {
+        flex-basis: auto;
+    }
+
+    .topnav a.logo img {
+        width: 100px;
+        height: 100px;
+    }
+}
