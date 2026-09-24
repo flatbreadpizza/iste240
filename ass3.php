@@ -6,12 +6,14 @@
  */
 date_default_timezone_set('America/New_York');
 
-// newest edit across the page and its own stylesheet/script
-$lastUpdated = max(
-    filemtime(__FILE__),
-    filemtime(__DIR__ . '/styles/ass3.css'),
-    filemtime(__DIR__ . '/scripts/ass3.js')
-);
+// newest edit across the page and its own stylesheet/script;
+// files that are missing are skipped so filemtime() never throws a warning
+$lastUpdated = filemtime(__FILE__);
+foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
+    if (is_file(__DIR__ . $asset)) {
+        $lastUpdated = max($lastUpdated, filemtime(__DIR__ . $asset));
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
