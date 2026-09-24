@@ -59,7 +59,37 @@ $lastUpdated = max(
                 <p class="survey-lede">Thanks for stopping by the Flower City! This quick survey takes about a
                     minute and helps me learn what visitors love most about my hometown.</p>
 
-                <!-- survey form goes here -->
+                <!-- survey form: posts to ass3mail.php, which emails the answers.
+                     validateForm() in scripts/ass3.js runs first and blocks bad input.
+                     novalidate turns off the browser's own bubbles so the JS messages are the only ones shown. -->
+                <form id="survey-form" class="survey-form" action="ass3mail.php" method="post" onsubmit="return validateForm();" novalidate>
+
+                    <p class="form-note"><span class="star" aria-hidden="true">*</span> marks a field you must fill in.</p>
+
+                    <!-- text input: visitor's name -->
+                    <div class="field">
+                        <label for="visitorName">Your name <span class="star" aria-hidden="true">*</span></label>
+                        <input type="text" id="visitorName" name="visitorName" maxlength="60" autocomplete="name" placeholder="e.g. Susan B. Anthony" aria-describedby="visitorNameError">
+                        <span class="error-msg" id="visitorNameError" aria-live="polite"></span>
+                    </div>
+
+                    <!-- number input: group size, limited to 1-10 -->
+                    <div class="field">
+                        <label for="groupSize">How many people were in your group? <span class="star" aria-hidden="true">*</span></label>
+                        <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1" inputmode="numeric" aria-describedby="groupSizeHint groupSizeError">
+                        <span class="hint" id="groupSizeHint">Groups of 1 to 10 people.</span>
+                        <span class="error-msg" id="groupSizeError" aria-live="polite"></span>
+                    </div>
+
+                    <!-- date input: must be a day in the past (checked in JS) -->
+                    <div class="field">
+                        <label for="visitDate">When did you visit? <span class="star" aria-hidden="true">*</span></label>
+                        <input type="date" id="visitDate" name="visitDate" aria-describedby="visitDateHint visitDateError">
+                        <span class="hint" id="visitDateHint">Pick a day before today; this survey is for trips you have already taken.</span>
+                        <span class="error-msg" id="visitDateError" aria-live="polite"></span>
+                    </div>
+
+                </form>
             </section>
         </main>
 
