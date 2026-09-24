@@ -95,6 +95,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var rating = document.getElementById("rating");
   var ratingValue = document.getElementById("ratingValue");
 
+  // confirmation page has no form
+  if (!form) { return; }
+
   // latest pickable date is yesterday
   var yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
