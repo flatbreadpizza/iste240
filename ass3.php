@@ -89,6 +89,37 @@ $lastUpdated = max(
                         <span class="error-msg" id="visitDateError" aria-live="polite"></span>
                     </div>
 
+                    <!-- radio group: hometown activities, one shared name so only ONE can be picked.
+                         each label wraps its button, so the button and the words are both clickable -->
+                    <fieldset class="choice-group" id="activityGroup" aria-describedby="activityError">
+                        <legend>What was your favorite activity? <span class="star" aria-hidden="true">*</span></legend>
+                        <label class="choice" for="actJazz">
+                            <input type="radio" id="actJazz" name="activity" value="Seeing shows at the Rochester International Jazz Festival">
+                            <span>Seeing shows at the Rochester International Jazz Festival</span>
+                        </label>
+                        <label class="choice" for="actLilac">
+                            <input type="radio" id="actLilac" name="activity" value="Strolling the Lilac Festival in Highland Park">
+                            <span>Strolling the Lilac Festival in Highland Park</span>
+                        </label>
+                        <label class="choice" for="actSeabreeze">
+                            <input type="radio" id="actSeabreeze" name="activity" value="Riding the coasters at Seabreeze Amusement Park">
+                            <span>Riding the coasters at Seabreeze Amusement Park</span>
+                        </label>
+                        <label class="choice" for="actRedWings">
+                            <input type="radio" id="actRedWings" name="activity" value="Catching a Red Wings game at Innovative Field">
+                            <span>Catching a Red Wings game at Innovative Field</span>
+                        </label>
+                        <label class="choice" for="actPlate">
+                            <input type="radio" id="actPlate" name="activity" value="Eating a Garbage Plate at Nick Tahou's">
+                            <span>Eating a Garbage Plate at Nick Tahou's</span>
+                        </label>
+                        <label class="choice" for="actRiverway">
+                            <input type="radio" id="actRiverway" name="activity" value="Biking the Genesee Riverway Trail">
+                            <span>Biking the Genesee Riverway Trail</span>
+                        </label>
+                        <span class="error-msg" id="activityError" aria-live="polite"></span>
+                    </fieldset>
+
                 </form>
             </section>
         </main>
