@@ -152,6 +152,45 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         </label>
                     </fieldset>
 
+                    <!-- slider: rate the town 0-10; the <output> shows the live value -->
+                    <div class="field rating-field">
+                        <label for="rating">How would you rate Rochester? (0 to 10)</label>
+                        <div class="rating-row">
+                            <span class="rating-end" aria-hidden="true">0</span>
+                            <input type="range" id="rating" name="rating" min="0" max="10" step="1" value="5" list="ratingMarks">
+                            <span class="rating-end" aria-hidden="true">10</span>
+                            <output id="ratingValue" for="rating">5</output>
+                        </div>
+                        <!-- tick marks under the slider -->
+                        <datalist id="ratingMarks">
+                            <option value="0" label="0"></option>
+                            <option value="1" label="1"></option>
+                            <option value="2" label="2"></option>
+                            <option value="3" label="3"></option>
+                            <option value="4" label="4"></option>
+                            <option value="5" label="5"></option>
+                            <option value="6" label="6"></option>
+                            <option value="7" label="7"></option>
+                            <option value="8" label="8"></option>
+                            <option value="9" label="9"></option>
+                            <option value="10" label="10"></option>
+                        </datalist>
+                    </div>
+
+                    <!-- repeat-visitor checkbox: set apart in its own callout so it is easy to spot -->
+                    <div class="repeat-visit">
+                        <label class="repeat-label" for="repeatVisitor">
+                            <input type="checkbox" id="repeatVisitor" name="repeatVisitor" value="Yes">
+                            <span>I have visited Rochester on multiple occasions</span>
+                        </label>
+                    </div>
+
+                    <!-- submit sends everything to ass3mail.php; reset clears the form -->
+                    <div class="form-actions">
+                        <input type="submit" class="btn btn-primary" value="Send Survey">
+                        <input type="reset" class="btn btn-secondary" value="Clear Form">
+                    </div>
+
                 </form>
             </section>
         </main>
