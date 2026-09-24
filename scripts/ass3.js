@@ -1,6 +1,6 @@
-/* Exercise 3: Rochester visitor survey scripts */
+/* Exercise 3 scripts */
 
-// hamburger toggle for the mobile menu (same as the other pages)
+// mobile menu toggle
 function myFunction() {
   var x = document.getElementById("myTopnav");
   if (x.className === "topnav") {
@@ -12,14 +12,14 @@ function myFunction() {
 
 // ---------- helpers ----------
 
-// local date as YYYY-MM-DD (same format <input type="date"> uses)
+// date as YYYY-MM-DD
 function toISODate(d) {
   var month = String(d.getMonth() + 1).padStart(2, "0");
   var day = String(d.getDate()).padStart(2, "0");
   return d.getFullYear() + "-" + month + "-" + day;
 }
 
-// show or clear the message under a field and flag its wrapper
+// show/clear a field error
 function setError(wrapper, messageId, message) {
   document.getElementById(messageId).textContent = message;
   if (message) {
@@ -29,7 +29,7 @@ function setError(wrapper, messageId, message) {
   }
 }
 
-// ---------- validation (called by the form's onsubmit) ----------
+// ---------- validation ----------
 
 function validateForm() {
   var nameInput = document.getElementById("visitorName");
@@ -38,7 +38,7 @@ function validateForm() {
   var activityGroup = document.getElementById("activityGroup");
   var firstBad = null;
 
-  // name: must be filled in, letters plus spaces/apostrophes/hyphens/periods
+  // name
   var name = nameInput.value.trim();
   var nameMsg = "";
   if (name === "") {
@@ -49,7 +49,7 @@ function validateForm() {
   setError(nameInput.parentNode, "visitorNameError", nameMsg);
   if (nameMsg && !firstBad) { firstBad = nameInput; }
 
-  // group size: whole number from 1 to 10
+  // group size
   var group = Number(groupInput.value);
   var groupMsg = "";
   if (groupInput.value === "" || !Number.isInteger(group) || group < 1 || group > 10) {
@@ -58,7 +58,7 @@ function validateForm() {
   setError(groupInput.parentNode, "groupSizeError", groupMsg);
   if (groupMsg && !firstBad) { firstBad = groupInput; }
 
-  // visit date: must be filled in, a real date, and strictly before today
+  // visit date (must be in the past)
   var visit = dateInput.value;
   var today = toISODate(new Date());
   var dateMsg = "";
@@ -74,7 +74,7 @@ function validateForm() {
   setError(dateInput.parentNode, "visitDateError", dateMsg);
   if (dateMsg && !firstBad) { firstBad = dateInput; }
 
-  // favorite activity: one radio must be picked
+  // favorite activity
   var picked = document.querySelector('input[name="activity"]:checked');
   var activityMsg = picked ? "" : "Please pick your favorite activity.";
   setError(activityGroup, "activityError", activityMsg);
@@ -95,18 +95,18 @@ document.addEventListener("DOMContentLoaded", function () {
   var rating = document.getElementById("rating");
   var ratingValue = document.getElementById("ratingValue");
 
-  // the date picker won't offer today or later; validateForm() still double-checks
+  // latest pickable date is yesterday
   var yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   dateInput.max = toISODate(yesterday);
   dateInput.min = "1900-01-01";
 
-  // live slider readout
+  // slider readout
   rating.addEventListener("input", function () {
     ratingValue.textContent = rating.value;
   });
 
-  // clear a field's error as soon as the visitor fixes it
+  // clear errors as they're fixed
   form.addEventListener("input", function (e) {
     var wrapper = e.target.closest(".field, .choice-group");
     if (!wrapper) { return; }
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Clear Form: wipe errors and put the readout back once the reset has happened
+  // reset errors and readout
   form.addEventListener("reset", function () {
     var i;
     var msgs = form.querySelectorAll(".error-msg");

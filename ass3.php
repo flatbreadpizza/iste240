@@ -1,13 +1,8 @@
 <?php
-/*
- * Exercise 3: Rochester, NY visitor survey.
- * PHP here only builds the footer's "last updated" stamp; the form itself
- * posts to ass3mail.php, which emails the results.
- */
+// Exercise 3: Rochester visitor survey
 date_default_timezone_set('America/New_York');
 
-// newest edit across the page and its own stylesheet/script;
-// files that are missing are skipped so filemtime() never throws a warning
+// last-updated stamp for the footer
 $lastUpdated = filemtime(__FILE__);
 foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
     if (is_file(__DIR__ . $asset)) {
@@ -24,23 +19,23 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
         <meta name="description" content="A short survey about your visit to Rochester, NY, the Flower City.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <!-- Google Fonts: same pairing as the rest of the site -->
+        <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:wght@400;600;700&display=swap">
 
-        <!-- shared site styles first, then this page's styles -->
+        <!-- styles -->
         <link rel="stylesheet" href="styles/index.css">
         <link rel="stylesheet" href="styles/ass3.css">
     </head>
     <body>
 
-        <!-- floating home button, same as the other pages -->
+        <!-- home button -->
         <a href="index.html" class="home-btn" aria-label="Home" title="Home">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
         </a>
 
-        <!-- mobile-friendly menu: logo on the left, hamburger toggles the links on small screens -->
+        <!-- mobile menu -->
         <nav class="topnav" id="myTopnav">
             <a href="index.html" class="logo" title="Ricky Bills > ISTE 240">
                 <img src="images/roc-logo.png" alt="Rochester, NY Flower City logo" width="125" height="125">
@@ -61,21 +56,19 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                 <p class="survey-lede">Thanks for stopping by the Flower City! This quick survey takes about a
                     minute and helps me learn what visitors love most about my hometown.</p>
 
-                <!-- survey form: posts to ass3mail.php, which emails the answers.
-                     validateForm() in scripts/ass3.js runs first and blocks bad input.
-                     novalidate turns off the browser's own bubbles so the JS messages are the only ones shown. -->
+                <!-- survey form -->
                 <form id="survey-form" class="survey-form" action="ass3mail.php" method="post" onsubmit="return validateForm();" novalidate>
 
                     <p class="form-note"><span class="star" aria-hidden="true">*</span> marks a field you must fill in.</p>
 
-                    <!-- text input: visitor's name -->
+                    <!-- name -->
                     <div class="field">
                         <label for="visitorName">Your name <span class="star" aria-hidden="true">*</span></label>
                         <input type="text" id="visitorName" name="visitorName" maxlength="60" autocomplete="name" placeholder="e.g. Susan B. Anthony" aria-describedby="visitorNameError">
                         <span class="error-msg" id="visitorNameError" aria-live="polite"></span>
                     </div>
 
-                    <!-- number input: group size, limited to 1-10 -->
+                    <!-- group size (1-10) -->
                     <div class="field">
                         <label for="groupSize">How many people were in your group? <span class="star" aria-hidden="true">*</span></label>
                         <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1" inputmode="numeric" aria-describedby="groupSizeHint groupSizeError">
@@ -83,7 +76,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         <span class="error-msg" id="groupSizeError" aria-live="polite"></span>
                     </div>
 
-                    <!-- date input: must be a day in the past (checked in JS) -->
+                    <!-- visit date -->
                     <div class="field">
                         <label for="visitDate">When did you visit? <span class="star" aria-hidden="true">*</span></label>
                         <input type="date" id="visitDate" name="visitDate" aria-describedby="visitDateHint visitDateError">
@@ -91,8 +84,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         <span class="error-msg" id="visitDateError" aria-live="polite"></span>
                     </div>
 
-                    <!-- radio group: hometown activities, one shared name so only ONE can be picked.
-                         each label wraps its button, so the button and the words are both clickable -->
+                    <!-- favorite activity (radio) -->
                     <fieldset class="choice-group" id="activityGroup" aria-describedby="activityError">
                         <legend>What was your favorite activity? <span class="star" aria-hidden="true">*</span></legend>
                         <label class="choice" for="actJazz">
@@ -122,8 +114,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         <span class="error-msg" id="activityError" aria-live="polite"></span>
                     </fieldset>
 
-                    <!-- checkbox group: hometown locations, any number can be checked.
-                         name ends in [] so PHP receives every checked box as an array -->
+                    <!-- locations visited (checkboxes) -->
                     <fieldset class="choice-group" id="locationGroup">
                         <legend>Which Rochester spots did you check out?</legend>
                         <label class="choice" for="locHighFalls">
@@ -152,7 +143,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         </label>
                     </fieldset>
 
-                    <!-- slider: rate the town 0-10; the <output> shows the live value -->
+                    <!-- rating slider (0-10) -->
                     <div class="field rating-field">
                         <label for="rating">How would you rate Rochester? (0 to 10)</label>
                         <div class="rating-row">
@@ -161,7 +152,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                             <span class="rating-end" aria-hidden="true">10</span>
                             <output id="ratingValue" for="rating">5</output>
                         </div>
-                        <!-- tick marks under the slider -->
+                        <!-- slider ticks -->
                         <datalist id="ratingMarks">
                             <option value="0" label="0"></option>
                             <option value="1" label="1"></option>
@@ -177,7 +168,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         </datalist>
                     </div>
 
-                    <!-- repeat-visitor checkbox: set apart in its own callout so it is easy to spot -->
+                    <!-- repeat visitor -->
                     <div class="repeat-visit">
                         <label class="repeat-label" for="repeatVisitor">
                             <input type="checkbox" id="repeatVisitor" name="repeatVisitor" value="Yes">
@@ -185,7 +176,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         </label>
                     </div>
 
-                    <!-- submit sends everything to ass3mail.php; reset clears the form -->
+                    <!-- buttons -->
                     <div class="form-actions">
                         <input type="submit" class="btn btn-primary" value="Send Survey">
                         <input type="reset" class="btn btn-secondary" value="Clear Form">
@@ -195,7 +186,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
             </section>
         </main>
 
-        <!-- footer: contact, dynamic last-updated stamp, and validator badges -->
+        <!-- footer -->
         <footer class="page-footer">
             <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
             <p class="updated">Last updated:
