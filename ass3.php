@@ -86,7 +86,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
 
                     <!-- favorite activity (radio) -->
                     <fieldset class="choice-group" id="activityGroup" aria-describedby="activityError">
-                        <legend>What was your favorite activity? <span class="star" aria-hidden="true">*</span></legend>
+                        <legend>Favorite activity <span class="star" aria-hidden="true">*</span></legend>
                         <label class="choice" for="actJazz">
                             <input type="radio" id="actJazz" name="activity" value="Seeing shows at the Rochester International Jazz Festival">
                             <span>Seeing shows at the Rochester International Jazz Festival</span>
@@ -116,7 +116,7 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
 
                     <!-- locations visited (checkboxes) -->
                     <fieldset class="choice-group" id="locationGroup">
-                        <legend>Which Rochester spots did you check out?</legend>
+                        <legend>Places you visited</legend>
                         <label class="choice" for="locHighFalls">
                             <input type="checkbox" id="locHighFalls" name="locations[]" value="High Falls">
                             <span>High Falls</span>
