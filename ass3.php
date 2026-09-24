@@ -122,6 +122,36 @@ foreach (array('/styles/ass3.css', '/scripts/ass3.js') as $asset) {
                         <span class="error-msg" id="activityError" aria-live="polite"></span>
                     </fieldset>
 
+                    <!-- checkbox group: hometown locations, any number can be checked.
+                         name ends in [] so PHP receives every checked box as an array -->
+                    <fieldset class="choice-group" id="locationGroup">
+                        <legend>Which Rochester spots did you check out?</legend>
+                        <label class="choice" for="locHighFalls">
+                            <input type="checkbox" id="locHighFalls" name="locations[]" value="High Falls">
+                            <span>High Falls</span>
+                        </label>
+                        <label class="choice" for="locStrong">
+                            <input type="checkbox" id="locStrong" name="locations[]" value="The Strong National Museum of Play">
+                            <span>The Strong National Museum of Play</span>
+                        </label>
+                        <label class="choice" for="locEastman">
+                            <input type="checkbox" id="locEastman" name="locations[]" value="George Eastman Museum">
+                            <span>George Eastman Museum</span>
+                        </label>
+                        <label class="choice" for="locMarket">
+                            <input type="checkbox" id="locMarket" name="locations[]" value="Rochester Public Market">
+                            <span>Rochester Public Market</span>
+                        </label>
+                        <label class="choice" for="locOntario">
+                            <input type="checkbox" id="locOntario" name="locations[]" value="Ontario Beach Park">
+                            <span>Ontario Beach Park</span>
+                        </label>
+                        <label class="choice" for="locMAG">
+                            <input type="checkbox" id="locMAG" name="locations[]" value="Memorial Art Gallery">
+                            <span>Memorial Art Gallery</span>
+                        </label>
+                    </fieldset>
+
                 </form>
             </section>
         </main>
