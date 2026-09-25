@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Ricky Bills > Rochester Visitor Survey</title>
+        <meta name="description" content="A short survey about your visit to Rochester, NY, the Flower City.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:wght@400;600;700&display=swap">
+
+        <link rel="stylesheet" href="styles/index.css">
+        <link rel="stylesheet" href="styles/ass3.css">
+    </head>
+    <body>
+
+        <a href="index.html" class="home-btn" title="Home">
+            <svg><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+        </a>
+
+        <nav class="topnav" id="myTopnav">
+            <a href="index.html" class="logo" title="Ricky Bills > ISTE 240">
+                <img src="images/rochester-flag.svg" alt="Flag of Rochester, NY" width="125" height="75" title="Flag of Rochester, NY — Wikimedia Commons, CC BY-SA 4.0">
+            </a>
+            <a href="index.html">Exercise 1</a>
+            <a href="ass2.html">Exercise 2</a>
+            <a href="ass3.html" class="active">Exercise 3</a>
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                <svg><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
+            </a>
+        </nav>
+
+        <main id="survey-page">
+            <section class="survey">
+                <h1 class="survey-title">Tell us about your visit to Rochester, NY</h1>
+                <p class="survey-lede">Thanks for stopping by the Flower City! This quick survey takes about a
+                    minute and helps me learn what visitors love most about my hometown.</p>
+
+                <form id="survey-form" class="survey-form" action="ass3mail.php" method="post" onsubmit="return validateForm();" novalidate>
+
+                    <p class="form-note"><span class="star">*</span> marks a field you must fill in.</p>
+
+                    <div class="field">
+                        <label for="visitorName">Your name <span class="star">*</span></label>
+                        <input type="text" id="visitorName" name="visitorName" maxlength="60" placeholder="e.g. Susan B. Anthony">
+                    </div>
+
+                    <div class="field">
+                        <label for="groupSize">How many people were in your group? <span class="star">*</span></label>
+                        <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1">
+                        <span class="hint" id="groupSizeHint">Groups of 1 to 10 people.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="visitDate">When did you visit? <span class="star">*</span></label>
+                        <input type="date" id="visitDate" name="visitDate">
+                        <span class="hint" id="visitDateHint">Pick a day before today; this survey is for trips you have already taken.</span>
+                    </div>
+
+                    <fieldset class="field-group">
+                        <legend class="group-title">Favorite activity <span class="star">*</span></legend>
+                        <div class="choice-group" id="activityGroup">
+                            <label class="choice" for="actJazz">
+                                <input type="radio" id="actJazz" name="activity" value="Seeing shows at the Rochester International Jazz Festival">
+                                <span>Seeing shows at the Rochester International Jazz Festival</span>
+                            </label>
+                            <label class="choice" for="actLilac">
+                                <input type="radio" id="actLilac" name="activity" value="Strolling the Lilac Festival in Highland Park">
+                                <span>Strolling the Lilac Festival in Highland Park</span>
+                            </label>
+                            <label class="choice" for="actSeabreeze">
+                                <input type="radio" id="actSeabreeze" name="activity" value="Riding the coasters at Seabreeze Amusement Park">
+                                <span>Riding the coasters at Seabreeze Amusement Park</span>
+                            </label>
+                            <label class="choice" for="actRedWings">
+                                <input type="radio" id="actRedWings" name="activity" value="Catching a Red Wings game at Innovative Field">
+                                <span>Catching a Red Wings game at Innovative Field</span>
+                            </label>
+                            <label class="choice" for="actPlate">
+                                <input type="radio" id="actPlate" name="activity" value="Eating a Garbage Plate at Nick Tahou's">
+                                <span>Eating a Garbage Plate at Nick Tahou's</span>
+                            </label>
+                            <label class="choice" for="actRiverway">
+                                <input type="radio" id="actRiverway" name="activity" value="Biking the Genesee Riverway Trail">
+                                <span>Biking the Genesee Riverway Trail</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field rating-field">
+                        <label for="rating">How would you rate Rochester? (0 to 10)</label>
+                        <div class="rating-row">
+                            <span class="rating-end">0</span>
+                            <input type="range" id="rating" name="rating" min="0" max="10" step="1" value="5">
+                            <span class="rating-end">10</span>
+                        </div>
+                    </div>
+
+                    <div id="multipleVisitsPlacement" class="repeat-visit">
+                        <fieldset>
+                            <p class="repeat-row">
+                                <input type="checkbox" id="multipleVisits" name="multipleVisits" value="I have visited Rochester, NY MULTIPLE times.">
+                                <label for="multipleVisits">I have previously visited Rochester, NY multiple times</label>
+                            </p>
+                        </fieldset>
+                    </div>
+
+                    <div class="form-actions">
+                        <input type="submit" class="btn btn-primary" value="Send Survey">
+                        <input type="reset" class="btn btn-secondary" value="Clear Form">
+                    </div>
+
+                </form>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+            <p class="updated">Last updated:
+                <time datetime="2026-09-24">Thursday, September 24, 2026</time>
+            </p>
+            <div class="validators">
+                <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass3.html" target="_blank" rel="noopener" title="Validate this page's HTML">
+                    <img src="https://www.w3.org/html/logo/downloads/HTML5_Badge_32.png" alt="W3C HTML5 validator" width="32" height="32">
+                    <span>HTML</span>
+                </a>
+                <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass3.html" target="_blank" rel="noopener" title="Validate this page's CSS">
+                    <img src="https://jigsaw.w3.org/css-validator/images/vcss-blue" alt="W3C CSS validator" width="88" height="31">
+                </a>
+            </div>
+        </footer>
+
+        <script src="scripts/ass3.js"></script>
+    </body>
+</html>
