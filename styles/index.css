@@ -235,6 +235,26 @@ body {
     padding: 12px 14px;
 }
 
+#projects {
+    width: calc(100% - 2rem);
+    max-width: calc(var(--content-max) - 2rem);
+    margin: 0 auto 1rem;
+}
+
+#projects ul {
+    margin: 0;
+    padding: 12px 14px 12px 2rem;
+}
+
+#projects a {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+#projects a:hover {
+    color: var(--color-text);
+}
+
 footer {
     background-color: var(--color-accent);
     color: var(--color-bg);
