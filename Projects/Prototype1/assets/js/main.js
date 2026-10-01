@@ -1,4 +1,4 @@
-/* placeholder Prototype B - mobile menu, copy buttons, "Run it yourself" placeholder */
+/* Javacenter Prototype B - mobile menu, copy buttons, "Run it yourself" placeholder */
 (function () {
   "use strict";
   var toggle = document.querySelector(".menu-toggle");
