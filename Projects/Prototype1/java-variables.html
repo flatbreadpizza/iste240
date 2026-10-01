@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Java variables: types, assigning values, and constants.">
+  <title>Java Variables | JavaStart</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="JavaStart home (placeholder name)">
+      <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#4338ca"/><text x="17" y="23" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#f5a524" text-anchor="middle">{J}</text></svg>
+      <span class="logo-text">Java<span>Start</span></span>
+    </a>
+    <nav class="top-links" aria-label="Site">
+      <ul>
+        <li><a href="index.html#path">Learning Path</a></li>
+        <li><a href="java-hashmap.html#reference">Reference</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="menu-label">Lessons</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav id="lesson-nav" class="sidebar" aria-label="Java lessons">
+      <p class="sidebar-title">Java Tutorial</p>
+      <p class="group-label" id="grp-0"><span class="visually-plain">Getting started</span></p>
+      <ul aria-labelledby="grp-0" class="start">
+        <li><a href="index.html">Home</a></li>
+        <li><span class="soon">Intro <small>(soon)</small></span></li>
+        <li><span class="soon">Syntax <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-1"><span class="step" aria-hidden="true">1</span><span class="visually-plain">Basics</span></p>
+      <ul aria-labelledby="grp-1">
+        <li><a href="java-variables.html" aria-current="page">Variables</a></li>
+        <li><span class="soon">Data Types <small>(soon)</small></span></li>
+        <li><span class="soon">Operators <small>(soon)</small></span></li>
+        <li><span class="soon">Strings <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-2"><span class="step" aria-hidden="true">2</span><span class="visually-plain">Control Flow</span></p>
+      <ul aria-labelledby="grp-2">
+        <li><span class="soon">If...Else <small>(soon)</small></span></li>
+        <li><span class="soon">Loops <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-3"><span class="step" aria-hidden="true">3</span><span class="visually-plain">Objects &amp; Classes</span></p>
+      <ul aria-labelledby="grp-3">
+        <li><span class="soon">Methods <small>(soon)</small></span></li>
+        <li><span class="soon">Classes <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-4"><span class="step" aria-hidden="true">4</span><span class="visually-plain">Collections</span></p>
+      <ul aria-labelledby="grp-4">
+        <li><span class="soon">Arrays <small>(soon)</small></span></li>
+        <li><span class="soon">ArrayList <small>(soon)</small></span></li>
+        <li><a href="java-hashmap.html">HashMap</a></li>
+      </ul>
+      <p class="group-label" id="grp-5"><span class="step" aria-hidden="true">5</span><span class="visually-plain">Streams</span></p>
+      <ul aria-labelledby="grp-5">
+        <li><span class="soon">Stream Basics <small>(soon)</small></span></li>
+        <li><span class="soon">Collectors <small>(soon)</small></span></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="lesson">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li>Step 1: Basics</li>
+            <li aria-current="page">Variables</li>
+          </ol>
+        </nav>
+        <h1>Java Variables</h1>
+        <ul class="meta">
+          <li>About 5 minutes</li>
+          <li>Beginner</li>
+        </ul>
+
+        <section class="big-idea" aria-labelledby="idea">
+          <h2 id="idea">What is a variable?</h2>
+          <p>A <strong>variable</strong> is a named box that holds a value. In Java you must say what <em>type</em> of value the box holds when you create it.</p>
+        </section>
+
+        <h2>Common types</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Common variable types</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Holds</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>int</code></td><td>Whole numbers</td><td><code>int age = 20;</code></td></tr>
+              <tr><td><code>double</code></td><td>Decimal numbers</td><td><code>double gpa = 3.6;</code></td></tr>
+              <tr><td><code>boolean</code></td><td><code>true</code> or <code>false</code></td><td><code>boolean isStudent = true;</code></td></tr>
+              <tr><td><code>char</code></td><td>One character</td><td><code>char grade = 'A';</code></td></tr>
+              <tr><td><code>String</code></td><td>Text</td><td><code>String name = "Sam";</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>See it in action</h2>
+        <div class="code-block">
+          <div class="code-head"><span class="file">Main.java</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>public class Main {
+  public static void main(String[] args) {
+    String name = "Sam";
+    int age = 20;
+    double gpa = 3.6;
+
+    System.out.println(name + " is " + age + " years old.");
+    System.out.println("GPA: " + gpa);
+
+    age = age + 1;   // change the value
+    System.out.println("Next year: " + age);
+  }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <p class="output-label">Output</p>
+          <pre><samp>Sam is 20 years old.
+GPA: 3.6
+Next year: 21</samp></pre>
+        </div>
+        <button class="btn btn-secondary" type="button" data-try>Run it yourself</button>
+        <p class="try-msg" role="status"></p>
+
+        <h2>Constants with <code>final</code></h2>
+        <p>Add <code>final</code> when a value should never change. Trying to change it later causes a compile error.</p>
+        <pre class="solo"><code>final int MAX_CREDITS = 18;</code></pre>
+
+        <div class="note">
+          <p><strong>Tip:</strong> Java is case sensitive. <code>age</code> and <code>Age</code> are two different variables.</p>
+        </div>
+
+        <nav class="pager" aria-label="Lesson">
+          <a href="index.html"><span>Previous</span><strong>Home</strong></a>
+          <a class="next" href="java-hashmap.html"><span>Next</span><strong>Java HashMap</strong></a>
+        </nav>
+        <p class="home-link"><a href="index.html">&larr; Back to Home</a></p>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>JavaStart (placeholder name) &middot; ISTE-240 Group 2 &middot; Prototype B &middot; Fall 2026</p>
+    <p>Bills, Ricky &middot; Brown, Jeliel &middot; Cassidy, Benjamin &middot; Chen, Marvin</p>
+    <p>Java is a registered trademark of Oracle and/or its affiliates. This is a student project.</p>
+    <p>
+      <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |
+      <a href="https://jigsaw.w3.org/css-validator/check/referer">Validate CSS</a>
+    </p>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
