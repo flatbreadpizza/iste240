@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the Java HashMap: key/value pairs, put, get, remove, and looping.">
+  <title>Java HashMap | JavaStart</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="JavaStart home (placeholder name)">
+      <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#0b6b3a"/><text x="16" y="22" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">{J}</text></svg>
+      <span class="logo-text">JavaStart</span>
+    </a>
+    <nav class="top-links" aria-label="Site">
+      <ul>
+        <li><a href="index.html">Tutorials</a></li>
+        <li><a href="java-hashmap.html#reference">Reference</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="menu-label">Lessons</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav id="lesson-nav" class="sidebar" aria-label="Java lessons">
+      <h2 class="sidebar-title">Java Tutorial</h2>
+      <ul>
+          <li><a href="index.html">Java Home</a></li>
+          <li><span class="soon">Java Intro <small>(soon)</small></span></li>
+          <li><span class="soon">Java Syntax <small>(soon)</small></span></li>
+          <li><a href="java-variables.html">Java Variables</a></li>
+          <li><span class="soon">Java Data Types <small>(soon)</small></span></li>
+          <li><span class="soon">Java Operators <small>(soon)</small></span></li>
+          <li><span class="soon">Java Strings <small>(soon)</small></span></li>
+          <li><span class="soon">Java If...Else <small>(soon)</small></span></li>
+          <li><span class="soon">Java Loops <small>(soon)</small></span></li>
+          <li><span class="soon">Java Methods <small>(soon)</small></span></li>
+          <li><span class="soon">Java Classes <small>(soon)</small></span></li>
+          <li><span class="soon">Java Arrays <small>(soon)</small></span></li>
+          <li><span class="soon">Java ArrayList <small>(soon)</small></span></li>
+          <li><a href="java-hashmap.html" aria-current="page">Java HashMap</a></li>
+          <li><span class="soon">Java Streams <small>(soon)</small></span></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="lesson">
+        <h1>Java HashMap</h1>
+        <nav class="lesson-pager" aria-label="Lesson">
+          <a class="btn btn-secondary" href="java-variables.html">&laquo; Previous: Java Variables</a>
+          <span></span>
+        </nav>
+
+        <h2>What is a HashMap?</h2>
+        <p>A <code>HashMap</code> stores data in <strong>key/value pairs</strong>. Think of a phone contacts list: you look up a <em>name</em> (the key) to find a <em>phone number</em> (the value). Each key can appear only once, but different keys can have the same value.</p>
+        <p>HashMap is part of the <code>java.util</code> package, so you must import it before you use it.</p>
+
+        <div class="note">
+          <p><strong>Note:</strong> Keys and values must be objects. Use wrapper types such as <code>Integer</code> instead of <code>int</code>, and <code>Double</code> instead of <code>double</code>.</p>
+        </div>
+
+        <h2>Example</h2>
+        <p>Create a HashMap that maps student names (<code>String</code>) to ages (<code>Integer</code>):</p>
+        <div class="example-box">
+          <pre><code>import java.util.HashMap;
+
+public class Main {
+  public static void main(String[] args) {
+    HashMap&lt;String, Integer&gt; ages = new HashMap&lt;&gt;();
+
+    ages.put("Ava", 19);
+    ages.put("Ben", 21);
+    ages.put("Cara", 20);
+
+    System.out.println(ages.get("Ben"));
+    ages.put("Ben", 22);   // same key: replaces the old value
+    System.out.println(ages.get("Ben"));
+    System.out.println(ages.size());
+    System.out.println(ages.containsKey("Dan"));
+
+    ages.remove("Ava");
+    System.out.println(ages.size());
+    System.out.println(ages.getOrDefault("Dan", 0));
+  }
+}</code></pre>
+          <p class="output-label">Output:</p>
+          <pre class="output"><samp>21
+22
+3
+false
+2
+0</samp></pre>
+          <button class="btn btn-try" type="button" data-try>Try it Yourself &raquo;</button>
+          <p class="try-msg" role="status"></p>
+        </div>
+
+        <h2>Looping through a HashMap</h2>
+        <p>Use a for-each loop with <code>keySet()</code> to visit every key. A HashMap does <strong>not</strong> keep items in the order you added them, so the printed order can be different.</p>
+        <pre><code>for (String name : ages.keySet()) {
+  System.out.println(name + " is " + ages.get(name));
+}</code></pre>
+
+        <h2 id="reference">HashMap method reference</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Common HashMap methods</caption>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>put(key, value)</code></td><td>Adds a pair, or replaces the value if the key exists</td></tr>
+              <tr><td><code>get(key)</code></td><td>Returns the value for the key, or <code>null</code> if missing</td></tr>
+              <tr><td><code>getOrDefault(key, d)</code></td><td>Returns the value, or <code>d</code> if the key is missing</td></tr>
+              <tr><td><code>containsKey(key)</code></td><td>Returns <code>true</code> if the key exists</td></tr>
+              <tr><td><code>remove(key)</code></td><td>Removes the pair with that key</td></tr>
+              <tr><td><code>size()</code></td><td>Returns the number of pairs</td></tr>
+              <tr><td><code>clear()</code></td><td>Removes every pair</td></tr>
+              <tr><td><code>keySet()</code> / <code>values()</code></td><td>Returns all keys / all values</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="lesson-pager" aria-label="Lesson">
+          <a class="btn btn-secondary" href="java-variables.html">&laquo; Previous: Java Variables</a>
+          <span></span>
+        </nav>
+        <p class="home-link"><a href="index.html">&larr; Back to Home</a></p>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>JavaStart (placeholder name) &middot; ISTE-240 Group 2 Prototype A &middot; Fall 2026</p>
+    <p>Bills, Ricky &middot; Brown, Jeliel &middot; Cassidy, Benjamin &middot; Chen, Marvin</p>
+    <p>
+      <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |
+      <a href="https://jigsaw.w3.org/css-validator/check/referer">Validate CSS</a>
+    </p>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
