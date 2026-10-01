@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beginner-friendly Java tutorials and reference.">
+  <title>Learn Java | JavaStart</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="JavaStart home (placeholder name)">
+      <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#4338ca"/><text x="17" y="23" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#f5a524" text-anchor="middle">{J}</text></svg>
+      <span class="logo-text">Java<span>Start</span></span>
+    </a>
+    <nav class="top-links" aria-label="Site">
+      <ul>
+        <li><a href="index.html#path">Learning Path</a></li>
+        <li><a href="java-hashmap.html#reference">Reference</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="menu-label">Lessons</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav id="lesson-nav" class="sidebar" aria-label="Java lessons">
+      <p class="sidebar-title">Java Tutorial</p>
+      <p class="group-label" id="grp-0"><span class="visually-plain">Getting started</span></p>
+      <ul aria-labelledby="grp-0" class="start">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><span class="soon">Intro <small>(soon)</small></span></li>
+        <li><span class="soon">Syntax <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-1"><span class="step" aria-hidden="true">1</span><span class="visually-plain">Basics</span></p>
+      <ul aria-labelledby="grp-1">
+        <li><a href="java-variables.html">Variables</a></li>
+        <li><span class="soon">Data Types <small>(soon)</small></span></li>
+        <li><span class="soon">Operators <small>(soon)</small></span></li>
+        <li><span class="soon">Strings <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-2"><span class="step" aria-hidden="true">2</span><span class="visually-plain">Control Flow</span></p>
+      <ul aria-labelledby="grp-2">
+        <li><span class="soon">If...Else <small>(soon)</small></span></li>
+        <li><span class="soon">Loops <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-3"><span class="step" aria-hidden="true">3</span><span class="visually-plain">Objects &amp; Classes</span></p>
+      <ul aria-labelledby="grp-3">
+        <li><span class="soon">Methods <small>(soon)</small></span></li>
+        <li><span class="soon">Classes <small>(soon)</small></span></li>
+      </ul>
+      <p class="group-label" id="grp-4"><span class="step" aria-hidden="true">4</span><span class="visually-plain">Collections</span></p>
+      <ul aria-labelledby="grp-4">
+        <li><span class="soon">Arrays <small>(soon)</small></span></li>
+        <li><span class="soon">ArrayList <small>(soon)</small></span></li>
+        <li><a href="java-hashmap.html">HashMap</a></li>
+      </ul>
+      <p class="group-label" id="grp-5"><span class="step" aria-hidden="true">5</span><span class="visually-plain">Streams</span></p>
+      <ul aria-labelledby="grp-5">
+        <li><span class="soon">Stream Basics <small>(soon)</small></span></li>
+        <li><span class="soon">Collectors <small>(soon)</small></span></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <ul class="badges">
+            <li>Free</li>
+            <li>No account needed</li>
+            <li>Made for beginners</li>
+          </ul>
+          <h1 id="hero-title">Learn <span class="mark">Java</span> from your very first line of code</h1>
+          <p class="lead">Short lessons, plain language, and real code with the exact output it prints. Look things up fast or follow the path from start to finish.</p>
+          <div class="hero-actions">
+            <a class="btn" href="java-variables.html">Start with Step 1</a>
+            <a class="btn btn-secondary" href="java-hashmap.html#reference">Browse the reference</a>
+          </div>
+        </div>
+        <div class="example-card">
+        <div class="code-block">
+          <div class="code-head"><span class="file">Main.java</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello, World!");
+  }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <p class="output-label">Output</p>
+          <pre><samp>Hello, World!</samp></pre>
+        </div>
+        </div>
+      </section>
+
+      <section id="path" aria-labelledby="path-title">
+        <h2 id="path-title">The learning path</h2>
+        <p>Five steps, in order. Every lesson has an explanation, an example, and its output.</p>
+        <ol class="path">
+          <li><span class="step" aria-hidden="true">1</span><h3>Basics</h3><p>Variables, data types, operators, and strings.</p><a href="java-variables.html">Java Variables</a></li>
+          <li><span class="step" aria-hidden="true">2</span><h3>Control Flow</h3><p>Make decisions with if/else and repeat work with loops.</p><span class="soon">Coming soon</span></li>
+          <li><span class="step" aria-hidden="true">3</span><h3>Objects &amp; Classes</h3><p>Break code into methods and model real things.</p><span class="soon">Coming soon</span></li>
+          <li><span class="step" aria-hidden="true">4</span><h3>Collections</h3><p>Store groups of data with Arrays, ArrayList, and HashMap.</p><a href="java-hashmap.html">Java HashMap</a></li>
+          <li><span class="step" aria-hidden="true">5</span><h3>Streams</h3><p>Filter, transform, and summarize data in a few lines.</p><span class="soon">Coming soon</span></li>
+        </ol>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this site</h2>
+        <p>JavaStart is a free tutorial and reference portal for people with little or no programming experience. Every lesson has a plain language explanation, a code example, and the output it produces.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>JavaStart (placeholder name) &middot; ISTE-240 Group 2 &middot; Prototype B &middot; Fall 2026</p>
+    <p>Bills, Ricky &middot; Brown, Jeliel &middot; Cassidy, Benjamin &middot; Chen, Marvin</p>
+    <p>Java is a registered trademark of Oracle and/or its affiliates. This is a student project.</p>
+    <p>
+      <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |
+      <a href="https://jigsaw.w3.org/css-validator/check/referer">Validate CSS</a>
+    </p>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
