@@ -1,4 +1,4 @@
-/* placeholder - Prototype B "Classic Reference" (Bills, Ricky)
+/* Javacenter - Prototype B "Classic Reference" (Bills, Ricky)
    Midnight + indigo + amber theme. Mobile-first: base styles target phones,
    media queries add tablet and desktop layouts. */
 
@@ -105,6 +105,8 @@ a:hover {
 }
 
 .logo-mark {
+  width: 40px;
+  height: 40px;
   display: block;
 }
 
