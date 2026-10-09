@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles/EX04.css">
     <script src="scripts/EX04.js"></script>
 </head>
-<body onload="clearWelcomeStudent(); themeSelector(); showLastUpdated();">
+<body onload="clearWelcomeStudent(); themeSelector();">
 
     <div class="topnav" id="myTopnav">
         <a href="index.html">Exercise 1</a>
@@ -106,7 +106,8 @@
 
     <footer>
         <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-        <p>Last updated: <span id="lastUpdated"></span></p>
+        <p>Last updated: <span><!--#config timefmt="%B %e, %Y @ %I:%M %P" -->
+        <!--#echo var="LAST_MODIFIED"--></span></p>
         <p>
             <a href="https://validator.w3.org/check?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass4.html">HTML Validator</a> |
             <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass4.html">CSS Validator</a>
