@@ -77,19 +77,23 @@ function clearWelcomeStudent()
 function studyAdvisor()
 {
 "use strict";
-    const hours = parseFloat(document.getElementById("studyHours").value);
+    const hoursText = document.getElementById("studyHours").value;
+    const hours = parseFloat(hoursText);
     const output = document.getElementById("studyOutput");
 
-    if (isNaN(hours) || hours < 0) {
-        output.innerHTML = "Please enter your study hours (0 or more).";
+    if (hoursText === '') {
+        output.innerHTML = "Please enter your study hours.";
     }
-    else if (hours < 5) {
+    else if (hours < 0) {
+        output.innerHTML = "Study hours cannot be negative.";
+    }
+    else if (hours <= 4) {
         output.innerHTML = "You may need to dedicate more time to studying.";
     }
-    else if (hours < 11) {
+    else if (hours <= 10) {
         output.innerHTML = "Good start. Additional study time may improve performance.";
     }
-    else if (hours < 21) {
+    else if (hours <= 20) {
         output.innerHTML = "Excellent study habits. Keep up the great work.";
     }
     else {
@@ -122,8 +126,17 @@ function gpaRecognition()
     const gpa = Number(gpaText);
     const output = document.getElementById("gpaOutput");
 
-    if (gpaText === '' || isNaN(gpa) || gpa < 0 || gpa > 4) {
-        output.innerHTML = "Please enter a GPA from 0.0 to 4.0.";
+    if (gpaText === '') {
+        output.innerHTML = "Please enter a GPA.";
+    }
+    else if (isNaN(gpa)) {
+        output.innerHTML = "The GPA must be a number.";
+    }
+    else if (gpa < 0) {
+        output.innerHTML = "The GPA cannot be below 0.";
+    }
+    else if (gpa > 4) {
+        output.innerHTML = "The GPA cannot be above 4.0.";
     }
     else if (gpa >= 3.85) {
         output.innerHTML = "Dean List";
@@ -150,18 +163,26 @@ function clearGPARecognition()
 function tuitionEstimator()
 {
 "use strict";
-    const credits = parseFloat(document.getElementById("credits").value);
-    const cost = parseFloat(document.getElementById("cost").value);
+    const creditsText = document.getElementById("credits").value;
+    const costText = document.getElementById("cost").value;
+    const credits = parseFloat(creditsText);
+    const cost = parseFloat(costText);
     const output = document.getElementById("tuitionOutput");
 
-    if (isNaN(credits) || isNaN(cost) || credits < 0 || cost < 0) {
-        output.innerHTML = "Please enter both the credits and the cost per credit.";
-        return;
+    if (creditsText === '') {
+        output.innerHTML = "Please enter the number of credits.";
     }
-
-    const tuition = "Tuition is $" + (credits * cost).toFixed(2);
-    output.innerHTML = tuition;
-    console.log(tuition);
+    else if (costText === '') {
+        output.innerHTML = "Please enter the cost per credit.";
+    }
+    else if (credits < 0 || cost < 0) {
+        output.innerHTML = "The credits and the cost cannot be negative.";
+    }
+    else {
+        const tuition = "Tuition is $" + (credits * cost).toFixed(2);
+        output.innerHTML = tuition;
+        console.log(tuition);
+    }
 }
 
 function clearTuitionCosts()
@@ -175,5 +196,11 @@ function clearTuitionCosts()
 function showLastUpdated()
 {
 "use strict";
-    document.getElementById("lastUpdated").innerHTML = document.lastModified;
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const months = ["January", "February", "March", "April", "May", "June", "July",
+                    "August", "September", "October", "November", "December"];
+    const changed = new Date(document.lastModified);
+
+    document.getElementById("lastUpdated").innerHTML = days[changed.getDay()] + ", " +
+        months[changed.getMonth()] + " " + changed.getDate() + ", " + changed.getFullYear();
 }
