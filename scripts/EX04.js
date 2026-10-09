@@ -24,12 +24,12 @@ function toggleBulb()
 
     if (lightState === false) {
         change("bulb", "images/lightbulb_on.png");
-        message.innerHTML = "Light is On. Please do not forget to turn off the lights when you leave the room.";
+        message.innerHTML = "The light is ON.";
         lightState = true;
     }
     else {
         change("bulb", "images/lightbulb_off.png");
-        message.innerHTML = "Lights Out. Time to Sleep and Recharge for Tomorrow.";
+        message.innerHTML = "The light is OFF.";
         lightState = false;
     }
 }
@@ -191,4 +191,16 @@ function clearTuitionCosts()
     document.getElementById("credits").value = '';
     document.getElementById("cost").value = '';
     document.getElementById("tuitionOutput").innerHTML = '';
+}
+
+function showLastUpdated()
+{
+"use strict";
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const months = ["January", "February", "March", "April", "May", "June", "July",
+                    "August", "September", "October", "November", "December"];
+    const changed = new Date(document.lastModified);
+
+    document.getElementById("lastUpdated").innerHTML = days[changed.getDay()] + ", " +
+        months[changed.getMonth()] + " " + changed.getDate() + ", " + changed.getFullYear();
 }
