@@ -20,7 +20,7 @@ function change(id, img)
 function toggleBulb()
 {
 "use strict";
-    var message = document.getElementById("message");
+    const message = document.getElementById("message");
 
     if (lightState === false) {
         change("bulb", "images/lightbulb_on.png");
@@ -38,11 +38,11 @@ function toggleBulb()
 function welcomeStudent()
 {
 "use strict";
-    var fname = document.getElementById("fname");
-    var major = document.getElementById("major").value.trim();
-    var output = document.getElementById("welcomeOutput");
+    const fname = document.getElementById("fname");
+    let major = document.getElementById("major").value.trim();
+    const output = document.getElementById("welcomeOutput");
 
-    if (fname.value.trim() == '') {
+    if (fname.value.trim() === '') {
         fname.style.backgroundColor = "pink";
         fname.style.border = "2px solid red";
         output.innerHTML = '';
@@ -52,11 +52,11 @@ function welcomeStudent()
     fname.style.backgroundColor = '';
     fname.style.border = '';
 
-    if (major == '') {
+    if (major === '') {
         major = "Undeclared";
     }
 
-    var welcome = "Welcome " + fname.value.trim() + "! Your major is " + major + ".";
+    const welcome = "Welcome " + fname.value.trim() + "! Your major is " + major + ".";
     output.innerHTML = welcome;
     alert(welcome);
     console.log(welcome);
@@ -65,7 +65,7 @@ function welcomeStudent()
 function clearWelcomeStudent()
 {
 "use strict";
-    var fname = document.getElementById("fname");
+    const fname = document.getElementById("fname");
     fname.value = '';
     fname.style.backgroundColor = '';
     fname.style.border = '';
@@ -77,8 +77,8 @@ function clearWelcomeStudent()
 function studyAdvisor()
 {
 "use strict";
-    var hours = parseFloat(document.getElementById("studyHours").value);
-    var output = document.getElementById("studyOutput");
+    const hours = parseFloat(document.getElementById("studyHours").value);
+    const output = document.getElementById("studyOutput");
 
     if (isNaN(hours) || hours < 0) {
         output.innerHTML = "Please enter your study hours (0 or more).";
@@ -101,10 +101,10 @@ function studyAdvisor()
 function themeSelector()
 {
 "use strict";
-    var choice = document.getElementById("themeColor");
-    var colorName = choice.options[choice.selectedIndex].text;
+    const choice = document.getElementById("themeColor");
+    const colorName = choice.options[choice.selectedIndex].text;
 
-    if (choice.value == "clear") {
+    if (choice.value === "clear") {
         document.body.style.backgroundColor = '';
     }
     else {
@@ -118,11 +118,11 @@ function themeSelector()
 function gpaRecognition()
 {
 "use strict";
-    var gpaText = document.getElementById("gpa").value.trim();
-    var gpa = Number(gpaText);
-    var output = document.getElementById("gpaOutput");
+    const gpaText = document.getElementById("gpa").value.trim();
+    const gpa = Number(gpaText);
+    const output = document.getElementById("gpaOutput");
 
-    if (gpaText == '' || isNaN(gpa) || gpa < 0 || gpa > 4) {
+    if (gpaText === '' || isNaN(gpa) || gpa < 0 || gpa > 4) {
         output.innerHTML = "Please enter a GPA from 0.0 to 4.0.";
     }
     else if (gpa >= 3.85) {
@@ -150,16 +150,16 @@ function clearGPARecognition()
 function tuitionEstimator()
 {
 "use strict";
-    var credits = parseFloat(document.getElementById("credits").value);
-    var cost = parseFloat(document.getElementById("cost").value);
-    var output = document.getElementById("tuitionOutput");
+    const credits = parseFloat(document.getElementById("credits").value);
+    const cost = parseFloat(document.getElementById("cost").value);
+    const output = document.getElementById("tuitionOutput");
 
     if (isNaN(credits) || isNaN(cost) || credits < 0 || cost < 0) {
         output.innerHTML = "Please enter both the credits and the cost per credit.";
         return;
     }
 
-    var tuition = "Tuition is $" + (credits * cost).toFixed(2);
+    const tuition = "Tuition is $" + (credits * cost).toFixed(2);
     output.innerHTML = tuition;
     console.log(tuition);
 }
