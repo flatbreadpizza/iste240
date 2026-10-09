@@ -118,10 +118,11 @@ function themeSelector()
 function gpaRecognition()
 {
 "use strict";
-    var gpa = parseFloat(document.getElementById("gpa").value);
+    var gpaText = document.getElementById("gpa").value.trim();
+    var gpa = Number(gpaText);
     var output = document.getElementById("gpaOutput");
 
-    if (isNaN(gpa) || gpa < 0 || gpa > 4) {
+    if (gpaText == '' || isNaN(gpa) || gpa < 0 || gpa > 4) {
         output.innerHTML = "Please enter a GPA from 0.0 to 4.0.";
     }
     else if (gpa >= 3.85) {
