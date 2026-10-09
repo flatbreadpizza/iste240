@@ -1,9 +1,5 @@
-/*****************************************************************************
-    EX04.js   JavaScript
-    Ricky Bills - ISTE240 Exercise 04
-*****************************************************************************/
+// Ricky Bills
 
-// mobile menu, same as the other pages
 function myFunction() {
   var x = document.getElementById("myTopnav");
   if (x.className === "topnav") {
@@ -13,42 +9,32 @@ function myFunction() {
   }
 }
 
-// 4A - global so the page remembers if the light is on between clicks
-let lightState = false;
+// 4A
+var lightState = false;
+
+function change(id, img)
+{
+    document.getElementById(id).src = img;
+}
 
 function toggleBulb()
 {
 "use strict";
-   var bulb = document.getElementById("bulb");
-   var message = document.getElementById("message");
+    var message = document.getElementById("message");
 
-   if(lightState === false) {
-      bulb.src = "images/lightbulb_on.png";
-      bulb.alt = "Light bulb turned on";
-      message.innerHTML = "Light is On. Please do not forget to turn off the lights when you leave the room.";
-      lightState = true;
-   }
-   else {
-      bulb.src = "images/lightbulb_off.png";
-      bulb.alt = "Light bulb turned off";
-      message.innerHTML = "Lights Out. Time to Sleep and Recharge for Tomorrow.";
-      lightState = false;
-   }
-
-}//end of javascript function toggleBulb
-
-// 4B - also runs on page load so old text from a refresh gets wiped
-function clearWelcomeStudent() {
-"use strict";
-    var fname = document.getElementById("fname");
-    fname.value = '';
-    fname.style.backgroundColor = '';
-    fname.style.borderColor = '';
-    document.getElementById("major").value = '';
-    document.getElementById("welcomeOutput").innerHTML = '';
+    if (lightState === false) {
+        change("bulb", "images/lightbulb_on.png");
+        message.innerHTML = "Light is On. Please do not forget to turn off the lights when you leave the room.";
+        lightState = true;
+    }
+    else {
+        change("bulb", "images/lightbulb_off.png");
+        message.innerHTML = "Lights Out. Time to Sleep and Recharge for Tomorrow.";
+        lightState = false;
+    }
 }
 
-
+// 4B
 function welcomeStudent()
 {
 "use strict";
@@ -56,15 +42,15 @@ function welcomeStudent()
     var major = document.getElementById("major").value.trim();
     var output = document.getElementById("welcomeOutput");
 
-    // first name is required, so mark the box and stop with no output
     if (fname.value.trim() == '') {
         fname.style.backgroundColor = "pink";
-        fname.style.borderColor = "red";
+        fname.style.border = "2px solid red";
         output.innerHTML = '';
         return;
     }
+
     fname.style.backgroundColor = '';
-    fname.style.borderColor = '';
+    fname.style.border = '';
 
     if (major == '') {
         major = "Undeclared";
@@ -74,18 +60,27 @@ function welcomeStudent()
     output.innerHTML = welcome;
     alert(welcome);
     console.log(welcome);
+}
 
-}//end of javascript function welcomeStudent
+function clearWelcomeStudent()
+{
+"use strict";
+    var fname = document.getElementById("fname");
+    fname.value = '';
+    fname.style.backgroundColor = '';
+    fname.style.border = '';
+    document.getElementById("major").value = '';
+    document.getElementById("welcomeOutput").innerHTML = '';
+}
 
 // 4C
 function studyAdvisor()
 {
 "use strict";
-    var hoursBox = document.getElementById("studyHours");
+    var hours = parseFloat(document.getElementById("studyHours").value);
     var output = document.getElementById("studyOutput");
-    var hours = Number(hoursBox.value);
 
-    if (hoursBox.value == '' || isNaN(hours) || hours < 0) {
+    if (isNaN(hours) || hours < 0) {
         output.innerHTML = "Please enter your study hours (0 or more).";
     }
     else if (hours < 5) {
@@ -100,10 +95,9 @@ function studyAdvisor()
     else {
         output.innerHTML = "Outstanding dedication to your coursework.";
     }
+}
 
-}//end of javascript function studyAdvisor
-
-// 4D - CLEAR removes the color and puts the normal page color back
+// 4D
 function themeSelector()
 {
 "use strict";
@@ -118,25 +112,16 @@ function themeSelector()
     }
 
     document.getElementById("themeOutput").innerHTML = "Selected Theme Color: " + colorName;
-
-}//end of javascript function themeSelector
-
-// 4E
-function clearGPARecognition(){
-"use strict";
-    document.getElementById("gpa").value = '';
-    document.getElementById("gpaOutput").innerHTML = '';
 }
 
-
+// 4E
 function gpaRecognition()
 {
 "use strict";
-    var gpaBox = document.getElementById("gpa");
+    var gpa = parseFloat(document.getElementById("gpa").value);
     var output = document.getElementById("gpaOutput");
-    var gpa = Number(gpaBox.value);
 
-    if (gpaBox.value.trim() == '' || isNaN(gpa) || gpa < 0 || gpa > 4) {
+    if (isNaN(gpa) || gpa < 0 || gpa > 4) {
         output.innerHTML = "Please enter a GPA from 0.0 to 4.0.";
     }
     else if (gpa >= 3.85) {
@@ -151,35 +136,43 @@ function gpaRecognition()
     else {
         output.innerHTML = "Improvement Recommended";
     }
-
-}//end of javascript function gpaRecognition
-
-// 4F
-function clearTuitionCosts(){
-    "use strict";
-    document.getElementById("credits").value = '';
-    document.getElementById("cost").value = '';
-    document.getElementById("tuitionOutput").innerHTML ='';
 }
 
+function clearGPARecognition()
+{
+"use strict";
+    document.getElementById("gpa").value = '';
+    document.getElementById("gpaOutput").innerHTML = '';
+}
 
+// 4F
 function tuitionEstimator()
 {
 "use strict";
-    var creditsBox = document.getElementById("credits");
-    var costBox = document.getElementById("cost");
+    var credits = parseFloat(document.getElementById("credits").value);
+    var cost = parseFloat(document.getElementById("cost").value);
     var output = document.getElementById("tuitionOutput");
-    var credits = Number(creditsBox.value);
-    var cost = Number(costBox.value);
 
-    if (creditsBox.value == '' || costBox.value == '' || credits < 0 || cost < 0) {
+    if (isNaN(credits) || isNaN(cost) || credits < 0 || cost < 0) {
         output.innerHTML = "Please enter both the credits and the cost per credit.";
         return;
     }
 
-    // toFixed(2) keeps the cents, so 730.4 shows as 730.40
     var tuition = "Tuition is $" + (credits * cost).toFixed(2);
     output.innerHTML = tuition;
     console.log(tuition);
+}
 
-}//end of javascript function tuitionEstimator
+function clearTuitionCosts()
+{
+"use strict";
+    document.getElementById("credits").value = '';
+    document.getElementById("cost").value = '';
+    document.getElementById("tuitionOutput").innerHTML = '';
+}
+
+function showLastUpdated()
+{
+"use strict";
+    document.getElementById("lastUpdated").innerHTML = document.lastModified;
+}
