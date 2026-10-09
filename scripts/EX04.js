@@ -192,15 +192,3 @@ function clearTuitionCosts()
     document.getElementById("cost").value = '';
     document.getElementById("tuitionOutput").innerHTML = '';
 }
-
-function showLastUpdated()
-{
-"use strict";
-    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const months = ["January", "February", "March", "April", "May", "June", "July",
-                    "August", "September", "October", "November", "December"];
-    const changed = new Date(document.lastModified);
-
-    document.getElementById("lastUpdated").innerHTML = days[changed.getDay()] + ", " +
-        months[changed.getMonth()] + " " + changed.getDate() + ", " + changed.getFullYear();
-}
