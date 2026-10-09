@@ -5,14 +5,14 @@ var colorIndex = 0;
 
 function down(element) {
     "use strict";
-    var box = document.getElementById(element);
-    box.style.top = parseInt(box.style.top) + 50 + "px";
+    const box = document.getElementById(element);
+    box.style.top = parseInt(box.style.top, 10) + 50 + "px";
 }
 
 function up(element) {
     "use strict";
-    var box = document.getElementById(element);
-    var top = parseInt(box.style.top) - 50;
+    const box = document.getElementById(element);
+    let top = parseInt(box.style.top, 10) - 50;
     if (top < 0) {
         top = 0;
     }
@@ -21,16 +21,17 @@ function up(element) {
 
 function changeColor(element) {
     "use strict";
+    const box = document.getElementById(element);
     colorIndex = colorIndex + 1;
     if (colorIndex >= colors.length) {
         colorIndex = 0;
     }
-    document.getElementById(element).style.backgroundColor = colors[colorIndex];
+    box.style.backgroundColor = colors[colorIndex];
 }
 
 function reset(element) {
     "use strict";
-    var box = document.getElementById(element);
+    const box = document.getElementById(element);
     colorIndex = 0;
     box.style.top = "0px";
     box.style.backgroundColor = colors[0];
