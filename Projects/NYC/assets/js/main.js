@@ -1,10 +1,10 @@
 /*****************************************************************************
-    main.js - shared scripts for every page of the NYC guide
+    main.js - shared scripts for every page of the My New York guide
     Ricky Bills - ISTE240 Individual Project Part 1 (Midterm)
 
     1. mobile menu toggle (every page)
     2. slideshow (any element with class "slideshow")
-    3. borough map image rollover (home page)
+    3. place map image rollover (home page)
     4. thank-you page greeting (thanks.html)
 *****************************************************************************/
 
@@ -92,10 +92,11 @@ function setupSlideshow(show) {
 }
 
 
-/* ---------- 3. borough map image rollover ---------- */
-// hovering (or tabbing to) a borough on the map, or its name in the list
-// under the map, swaps the preview photo and caption. the photo for each
-// borough comes from the data-photo / data-alt attributes on its list item.
+/* ---------- 3. place map image rollover ---------- */
+// hovering (or tabbing to) Manhattan, Brooklyn or Long Island on the map, or
+// its name in the list under the map, swaps the preview photo and caption.
+// each place's photo comes from the data-photo / data-alt attributes on its
+// list item.
 function setupMap() {
     "use strict";
     const map = document.getElementById("nyc-map");
@@ -107,7 +108,7 @@ function setupMap() {
         return;
     }
 
-    const items = document.querySelectorAll(".borough-list li[data-borough]");
+    const items = document.querySelectorAll(".place-list li[data-place]");
     const original = {
         src: photo.getAttribute("src"),
         alt: photo.alt,
@@ -123,15 +124,15 @@ function setupMap() {
 
     function setActive(name) {
         items.forEach(function (item) {
-            item.classList.toggle("is-active", item.dataset.borough === name);
+            item.classList.toggle("is-active", item.dataset.place === name);
         });
-        map.querySelectorAll(".borough").forEach(function (shape) {
+        map.querySelectorAll(".place").forEach(function (shape) {
             shape.classList.toggle("is-active", shape.id === "map-" + name);
         });
     }
 
-    function showBorough(name) {
-        const item = document.querySelector('.borough-list li[data-borough="' + name + '"]');
+    function showPlace(name) {
+        const item = document.querySelector('.place-list li[data-place="' + name + '"]');
         if (!item) {
             return;
         }
@@ -150,16 +151,16 @@ function setupMap() {
         setActive("");
     }
 
-    map.querySelectorAll(".borough").forEach(function (shape) {
+    map.querySelectorAll(".place").forEach(function (shape) {
         const name = shape.id.replace("map-", "");
-        shape.addEventListener("mouseenter", function () { showBorough(name); });
-        shape.addEventListener("focus", function () { showBorough(name); });
+        shape.addEventListener("mouseenter", function () { showPlace(name); });
+        shape.addEventListener("focus", function () { showPlace(name); });
     });
 
     items.forEach(function (item) {
-        const name = item.dataset.borough;
-        item.addEventListener("mouseenter", function () { showBorough(name); });
-        item.addEventListener("focusin", function () { showBorough(name); });
+        const name = item.dataset.place;
+        item.addEventListener("mouseenter", function () { showPlace(name); });
+        item.addEventListener("focusin", function () { showPlace(name); });
     });
 
     area.addEventListener("mouseleave", reset);

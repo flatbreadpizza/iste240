@@ -1,6 +1,6 @@
 <?php
 /*****************************************************************************
-    survey-mail.php - emails the NYC visitor survey to several people, then
+    survey-mail.php - emails the New York visitor survey to several people, then
     sends the visitor to the thank-you page
     Ricky Bills - ISTE240 Individual Project Part 1 (updated Exercise 3)
 *****************************************************************************/
@@ -18,7 +18,7 @@ $name     = str_replace(array("\r", "\n"), ' ', field('visitorName'));
 $email    = field('visitorEmail');
 $group    = field('groupSize');
 $vdate    = field('visitDate');
-$borough  = field('borough');
+$place    = field('place');
 $rating   = field('rating');
 $comments = field('comments');
 
@@ -35,17 +35,17 @@ if ($validEmail && isset($_POST['sendCopy'])) {
     $recipients[] = $email;
 }
 
-$subject = 'NYC visitor survey from ' . $name;
+$subject = 'New York visitor survey from ' . $name;
 
 $body  = "Name: $name\n";
 $body .= "Email: " . ($validEmail ? $email : 'not given') . "\n";
 $body .= "Group size: $group\n";
 $body .= "Visit date: $vdate\n";
-$body .= "Favorite borough: $borough\n";
+$body .= "Favorite place: $place\n";
 $body .= "Rating: $rating / 10\n";
 
 if (isset($_POST['multipleVisits'])) {
-    $body .= "User has visited New York City multiple times\n";
+    $body .= "User has visited New York multiple times\n";
 }
 
 if ($comments !== '') {

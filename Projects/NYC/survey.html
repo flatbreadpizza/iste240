@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - Five Boroughs NYC guide -->
+<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Visitor Survey | Five Boroughs</title>
-        <meta name="description" content="Tell Ricky Bills about your visit to New York City.">
+        <title>Visitor Survey | My New York</title>
+        <meta name="description" content="Tell Ricky Bills about your visit to New York.">
         <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
             <div class="header-inner">
                 <a class="brand" href="index.html">
                     <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">Five Boroughs<span class="brand-tag">A New York City visitor guide</span></span>
+                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
                 </a>
                 <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
@@ -31,11 +31,11 @@
                 <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="boroughs.html">Boroughs</a></li>
-                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="manhattan.html">Manhattan</a></li>
+                        <li><a href="brooklyn.html">Brooklyn</a></li>
+                        <li><a href="long-island.html">Long Island</a></li>
                         <li><a href="food.html">Food</a></li>
-                        <li><a href="parks.html">Parks</a></li>
-                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html" aria-current="page">Survey</a></li>
                         <li><a href="references.html">References</a></li>
@@ -54,7 +54,7 @@
                     </ol>
                 </nav>
                 <h1>Visitor Survey</h1>
-                <p>Been to New York City? This quick survey takes about a minute and helps me learn what visitors love most about the city.</p>
+                <p>Been to New York? This quick survey takes about a minute and helps me learn what visitors love most.</p>
             </div>
         </header>
 
@@ -96,33 +96,29 @@
                     </div>
 
                     <fieldset class="field-group">
-                        <legend class="group-title">Favorite borough <span class="star">*</span></legend>
-                        <div class="choice-group" id="boroughGroup">
-                            <label class="choice" for="b-manhattan">
-                                <input type="radio" id="b-manhattan" name="borough" value="Manhattan">
+                        <legend class="group-title">Favorite place <span class="star">*</span></legend>
+                        <div class="choice-group" id="placeGroup">
+                            <label class="choice" for="p-manhattan">
+                                <input type="radio" id="p-manhattan" name="place" value="Manhattan">
                                 <span>Manhattan</span>
                             </label>
-                            <label class="choice" for="b-bronx">
-                                <input type="radio" id="b-bronx" name="borough" value="The Bronx">
-                                <span>The Bronx</span>
-                            </label>
-                            <label class="choice" for="b-queens">
-                                <input type="radio" id="b-queens" name="borough" value="Queens">
-                                <span>Queens</span>
-                            </label>
-                            <label class="choice" for="b-brooklyn">
-                                <input type="radio" id="b-brooklyn" name="borough" value="Brooklyn">
+                            <label class="choice" for="p-brooklyn">
+                                <input type="radio" id="p-brooklyn" name="place" value="Brooklyn">
                                 <span>Brooklyn</span>
                             </label>
-                            <label class="choice" for="b-staten-island">
-                                <input type="radio" id="b-staten-island" name="borough" value="Staten Island">
-                                <span>Staten Island</span>
+                            <label class="choice" for="p-long-island">
+                                <input type="radio" id="p-long-island" name="place" value="Long Island">
+                                <span>Long Island</span>
+                            </label>
+                            <label class="choice" for="p-elsewhere">
+                                <input type="radio" id="p-elsewhere" name="place" value="Somewhere else in New York">
+                                <span>Somewhere else in New York</span>
                             </label>
                         </div>
                     </fieldset>
 
                     <div class="field">
-                        <label for="rating">How would you rate New York City? (0 to 10)</label>
+                        <label for="rating">How would you rate your trip? (0 to 10)</label>
                         <div class="rating-row">
                             <input type="range" id="rating" name="rating" min="0" max="10" step="1" value="5">
                             <output class="rating-value" id="ratingValue" for="rating">5</output>
@@ -137,7 +133,7 @@
                     <div class="field">
                         <label class="check-row" for="multipleVisits">
                             <input type="checkbox" id="multipleVisits" name="multipleVisits" value="yes">
-                            <span>I have visited New York City more than once</span>
+                            <span>I have visited New York more than once</span>
                         </label>
                         <label class="check-row" for="sendCopy">
                             <input type="checkbox" id="sendCopy" name="sendCopy" value="yes">
@@ -160,11 +156,11 @@
                 <nav class="footer-nav" aria-label="Footer">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="boroughs.html">Boroughs</a></li>
-                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="manhattan.html">Manhattan</a></li>
+                        <li><a href="brooklyn.html">Brooklyn</a></li>
+                        <li><a href="long-island.html">Long Island</a></li>
                         <li><a href="food.html">Food</a></li>
-                        <li><a href="parks.html">Parks</a></li>
-                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>

@@ -1,5 +1,5 @@
 /*****************************************************************************
-    styles.css - Five Boroughs, a New York City visitor guide
+    styles.css - My New York: Manhattan, Brooklyn & Long Island
     Ricky Bills - ISTE240 Individual Project Part 1 (Midterm)
 
     One stylesheet for every page. Written mobile first: the base rules are
@@ -12,7 +12,7 @@
         3. header + global navigation
         4. page hero + breadcrumbs
         5. content sections, photos, TODO placeholders
-        6. home page: borough map rollover
+        6. home page: place map rollover
         7. slideshow
         8. explore cards
         9. survey form (Exercise 3)
@@ -395,7 +395,7 @@ li.todo {
 }
 
 
-/* ---------- 6. home page: borough map rollover ---------- */
+/* ---------- 6. home page: place map rollover ---------- */
 .map-layout {
     display: grid;
     gap: 1.25rem;
@@ -417,14 +417,32 @@ li.todo {
     fill: #e4e2db;
 }
 
+/* map text sizes are in viewBox units; the map shrinks on phones, so
+   these are larger than they look on desktop */
 .nyc-map .map-note {
     fill: #5d626b;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 0.15em;
 }
 
-.nyc-map .borough polygon {
+/* parts of the city not covered by the guide, drawn for context only */
+.nyc-map .context polygon {
+    fill: #ecebe6;
+    stroke: #a3a7ae;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.nyc-map .context text {
+    fill: #5d626b;
+    font-family: var(--font-body);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-anchor: middle;
+}
+
+.nyc-map .place polygon {
     fill: #fdfcf9;
     stroke: var(--ink);
     stroke-width: 2;
@@ -432,27 +450,31 @@ li.todo {
     transition: fill 0.2s ease;
 }
 
-.nyc-map .borough text {
+.nyc-map .place text {
     fill: var(--ink);
     font-family: var(--font-display);
-    font-size: 15px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-anchor: middle;
     pointer-events: none;
 }
 
-.nyc-map .borough:focus {
+.nyc-map .place .label-sm {
+    font-size: 16px;
+}
+
+.nyc-map .place:focus {
     outline: none;
 }
 
-.nyc-map .borough:hover polygon,
-.nyc-map .borough:focus polygon,
-.nyc-map .borough.is-active polygon {
+.nyc-map .place:hover polygon,
+.nyc-map .place:focus polygon,
+.nyc-map .place.is-active polygon {
     fill: var(--taxi);
 }
 
-.nyc-map .borough:focus polygon {
+.nyc-map .place:focus polygon {
     stroke-width: 4;
 }
 
@@ -483,7 +505,7 @@ li.todo {
     color: var(--text-dim);
 }
 
-.borough-list {
+.place-list {
     display: grid;
     gap: 0.5rem;
     list-style: none;
@@ -491,18 +513,18 @@ li.todo {
     padding: 0;
 }
 
-.borough-list li {
+.place-list li {
     padding: 0.5rem 0.75rem;
     border-left: 5px solid var(--line);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.borough-list li.is-active {
+.place-list li.is-active {
     border-left-color: var(--taxi);
     background-color: var(--taxi-wash);
 }
 
-.borough-list a {
+.place-list a {
     font-weight: 700;
 }
 
@@ -1092,11 +1114,6 @@ li.todo {
         margin: 0.25rem 1.5rem 1rem 0;
     }
 
-    .map-layout {
-        grid-template-columns: 3fr 2fr;
-        align-items: start;
-    }
-
     /* slideshow sample layout: photo left, text wraps around it */
     .slide img {
         float: left;
@@ -1104,8 +1121,8 @@ li.todo {
         margin: 0 1.5rem 1rem 0;
     }
 
-    .borough-list {
-        grid-template-columns: repeat(2, 1fr);
+    .place-list {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .data-table thead {
@@ -1171,6 +1188,11 @@ li.todo {
 
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .map-layout {
+        grid-template-columns: 3fr 2fr;
+        align-items: start;
     }
 
     .page-hero-inner {

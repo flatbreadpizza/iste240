@@ -1,5 +1,5 @@
 /*****************************************************************************
-    survey.js - checks the NYC visitor survey before it is emailed
+    survey.js - checks the New York visitor survey before it is emailed
     Ricky Bills - ISTE240 Individual Project Part 1 (updated Exercise 3)
 *****************************************************************************/
 
@@ -61,11 +61,11 @@ function validateForm() {
         problems.push("Pick a visit date before today.");
     }
 
-    // one favorite borough has to be picked
-    const boroughOk = document.querySelector('input[name="borough"]:checked') !== null;
-    markField(document.getElementById("boroughGroup"), boroughOk);
-    if (!boroughOk) {
-        problems.push("Choose your favorite borough.");
+    // one favorite place has to be picked
+    const placeOk = document.querySelector('input[name="place"]:checked') !== null;
+    markField(document.getElementById("placeGroup"), placeOk);
+    if (!placeOk) {
+        problems.push("Choose your favorite place.");
     }
 
     showProblems(problems);
