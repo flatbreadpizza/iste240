@@ -96,13 +96,14 @@ function setupSlideshow(show) {
 // hovering (or tabbing to) Manhattan, Brooklyn or Long Island on the map, or
 // its name in the list under the map, swaps the preview photo and caption.
 // each place's photo comes from the data-photo / data-alt attributes on its
-// list item.
+// list item, and its photo credit (if it isn't Ricky's) from data-credit.
 function setupMap() {
     "use strict";
     const map = document.getElementById("nyc-map");
     const photo = document.getElementById("map-photo");
     const title = document.getElementById("map-title-text");
     const blurb = document.getElementById("map-blurb");
+    const credit = document.getElementById("map-credit");
     const area = document.querySelector(".map-area");
     if (!map || !photo || !area) {
         return;
@@ -140,6 +141,7 @@ function setupMap() {
         photo.alt = item.dataset.alt;
         title.textContent = item.querySelector("a").textContent;
         blurb.textContent = item.querySelector(".blurb").textContent;
+        credit.textContent = item.dataset.credit || "";
         setActive(name);
     }
 
@@ -148,6 +150,7 @@ function setupMap() {
         photo.alt = original.alt;
         title.textContent = original.title;
         blurb.textContent = original.blurb;
+        credit.textContent = "";
         setActive("");
     }
 
