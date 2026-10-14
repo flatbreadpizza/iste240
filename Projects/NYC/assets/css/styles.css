@@ -381,6 +381,31 @@ main {
     color: var(--text-dim);
 }
 
+/* two credited photos side by side under a section's text */
+.photo-pair {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    margin-top: 1.25rem;
+}
+
+.photo-pair figure {
+    margin: 0;
+}
+
+.photo-pair img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.photo-pair figcaption,
+.credit {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
 /* dashed box marking writing that still needs to be done; delete the
    class (and the prompt) once your own paragraph is in place */
 p.todo,
@@ -486,6 +511,7 @@ li.todo {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 75%;
     border: 1px solid var(--line);
     border-radius: var(--radius);
 }
@@ -503,6 +529,11 @@ li.todo {
 .map-preview p {
     margin: 0;
     color: var(--text-dim);
+}
+
+.map-preview p.credit {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
 }
 
 .place-list {
@@ -559,9 +590,19 @@ li.todo {
     animation: slide-fade 0.8s ease;
 }
 
+/* every slide image is cropped to the same 4:3 box so the slideshow
+   doesn't jump in height between slides */
 .slide img {
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 75%;
     margin-bottom: 1rem;
+}
+
+.slide p.credit {
+    clear: both;
+    margin: 0;
 }
 
 .slide h3 {
@@ -689,6 +730,7 @@ li.todo {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 75%;
 }
 
 .card-body {
@@ -1082,6 +1124,10 @@ li.todo {
     .choice-group {
         grid-template-columns: 1fr 1fr;
         column-gap: 1rem;
+    }
+
+    .photo-pair {
+        grid-template-columns: 1fr 1fr;
     }
 
     .btn {
