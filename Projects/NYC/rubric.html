@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - Five Boroughs NYC guide -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rubric Documentation | Five Boroughs</title>
+        <meta name="description" content="How this New York City guide meets each category of the ISTE 240 midterm rubric.">
+        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="assets/css/styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <!-- site header: logo + global navigation. on phones/tablets the menu
+             button sits in the top-right corner and opens the nav list -->
+        <header class="site-header" id="top">
+            <div class="header-inner">
+                <a class="brand" href="index.html">
+                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
+                    <span class="brand-name">Five Boroughs<span class="brand-tag">A New York City visitor guide</span></span>
+                </a>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
+                    Menu
+                </button>
+                <nav class="site-nav" id="site-nav" aria-label="Main">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html" aria-current="page">Rubric</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <header class="page-hero">
+            <div class="page-hero-inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li aria-current="page">Rubric</li>
+                    </ol>
+                </nav>
+                <h1>Rubric Documentation</h1>
+                <p class="todo">TODO: one line explaining this page maps every rubric category to where it is met.</p>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="content-section">
+                <h2>Grading rubric</h2>
+                <p>Project URL: <a href="https://people.rit.edu/~rdb9783/iste240/Projects/NYC/index.html">https://people.rit.edu/~rdb9783/iste240/Projects/NYC/index.html</a></p>
+                <table class="data-table">
+                    <caption>How each rubric category is satisfied and where to find it.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Category</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">How it is met</th>
+                            <th scope="col">Where to find it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Category">Content Quality and Depth</td>
+                            <td data-label="Points">20</td>
+                            <td data-label="How it is met">Six content pages about New York City, each split into several sections of original writing.</td>
+                            <td data-label="Where to find it"><a href="index.html">Home</a>, <a href="boroughs.html">Boroughs</a>, <a href="landmarks.html">Landmarks</a>, <a href="food.html">Food</a>, <a href="parks.html">Parks</a>, <a href="culture.html">Culture</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Visual Design and CRAP Principles</td>
+                            <td data-label="Points">15</td>
+                            <td data-label="How it is met">Contrast: dark ink header/footer, taxi-yellow accent, dark text on white cards. Repetition: same header, title band, section cards and footer on every page. Alignment: one centered content column. Proximity: photos sit with their captions and text; related links grouped.</td>
+                            <td data-label="Where to find it">Every page; colors and fonts are set once in assets/css/styles.css (section 1, design tokens)</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Information Architecture and Organization</td>
+                            <td data-label="Points">10</td>
+                            <td data-label="How it is met">Pages grouped into Explore (six content pages), About/Survey, and project documentation (References, Rubric). Every content page uses the same section structure.</td>
+                            <td data-label="Where to find it">Main navigation and footer navigation on every page</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Navigation and Usability</td>
+                            <td data-label="Points">10</td>
+                            <td data-label="How it is met">Global navigation on every page, current page highlighted, breadcrumbs, footer navigation, back-to-top link, skip link, clickable borough map.</td>
+                            <td data-label="Where to find it">Header and footer of every page; map on the <a href="index.html#map">Home</a> page</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Responsive Design and Media Queries</td>
+                            <td data-label="Points">10</td>
+                            <td data-label="How it is met">Mobile-first CSS with media queries at 600px, 760px and 1100px plus prefers-reduced-motion. Menu collapses to a corner button, photos float on wider screens, tables stack on phones.</td>
+                            <td data-label="Where to find it">assets/css/styles.css, section 12</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">HTML5 Implementation</td>
+                            <td data-label="Points">8</td>
+                            <td data-label="How it is met">Semantic elements (header, nav, main, section, article, figure, figcaption, footer, time, output) on every page. Validator links in every footer.</td>
+                            <td data-label="Where to find it">Every page; footer &ldquo;Validate HTML&rdquo; link</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">CSS3 Layout and Styling</td>
+                            <td data-label="Points">8</td>
+                            <td data-label="How it is met">One external stylesheet using custom properties, flexbox, grid, transitions and keyframe animation.</td>
+                            <td data-label="Where to find it">assets/css/styles.css; footer &ldquo;Validate CSS&rdquo; link</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">JavaScript Slideshow</td>
+                            <td data-label="Points">5</td>
+                            <td data-label="How it is met">Custom slideshow with previous/next buttons, dots, counter and arrow-key support; layout follows the in-class sample (photo left, text wrapping).</td>
+                            <td data-label="Where to find it"><a href="index.html#highlights">Home page, City highlights</a>; code in assets/js/main.js, part 2</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">JavaScript Mouseover Effects</td>
+                            <td data-label="Points">5</td>
+                            <td data-label="How it is met">Image rollover on the borough map: hovering or focusing a borough swaps the preview photo and caption.</td>
+                            <td data-label="Where to find it"><a href="index.html#map">Home page map</a>; code in assets/js/main.js, part 3</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Exercise 3 Integration (with mobile friendly menu)</td>
+                            <td data-label="Points">5</td>
+                            <td data-label="How it is met">Updated survey with validation; survey-mail.php emails every response to rdb9783@rit.edu and RITISTprofessor@gmail.com, plus an optional copy to the visitor; updated thank-you page; menu button in the top-right corner on phones.</td>
+                            <td data-label="Where to find it"><a href="survey.html">Survey</a>, <a href="thanks.html">Thank-you page</a>, survey-mail.php, assets/js/survey.js</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Reference Page</td>
+                            <td data-label="Points">8</td>
+                            <td data-label="How it is met">Table in the same format as the sample: working link, date updated, what was used and exactly where, image thumbnail.</td>
+                            <td data-label="Where to find it"><a href="references.html">References</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Rubric Documentation Page</td>
+                            <td data-label="Points">3</td>
+                            <td data-label="How it is met">This page.</td>
+                            <td data-label="Where to find it"><a href="rubric.html">Rubric</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Browser Compatibility and Validation</td>
+                            <td data-label="Points">5</td>
+                            <td data-label="How it is met">TODO: fill in after testing on Chrome, Firefox and Edge (desktop) and DuckDuckGo, Safari and Chrome (phone).</td>
+                            <td data-label="Where to find it">TODO</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Code Quality and Professionalism</td>
+                            <td data-label="Points">3</td>
+                            <td data-label="How it is met">Consistent 4-space indentation, header comments on every file, commented CSS sections, shared JavaScript in one file.</td>
+                            <td data-label="Where to find it">All files in Projects/NYC</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <p class="back-to-top"><a href="#top">Back to top &uarr;</a></p>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-nav" aria-label="Footer">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html">Rubric</a></li>
+                    </ul>
+                </nav>
+                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <div class="validators">
+                    <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Frubric.html" target="_blank" rel="noopener">Validate HTML</a>
+                    <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Frubric.html" target="_blank" rel="noopener">Validate CSS</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>

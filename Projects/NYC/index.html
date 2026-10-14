@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - Five Boroughs NYC guide -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Home | Five Boroughs</title>
+        <meta name="description" content="A New York City visitor guide: the five boroughs, landmarks, food, parks and culture, written by Ricky Bills.">
+        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="assets/css/styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <!-- site header: logo + global navigation. on phones/tablets the menu
+             button sits in the top-right corner and opens the nav list -->
+        <header class="site-header" id="top">
+            <div class="header-inner">
+                <a class="brand" href="index.html">
+                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
+                    <span class="brand-name">Five Boroughs<span class="brand-tag">A New York City visitor guide</span></span>
+                </a>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
+                    Menu
+                </button>
+                <nav class="site-nav" id="site-nav" aria-label="Main">
+                    <ul>
+                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html">Rubric</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <header class="page-hero">
+            <div class="page-hero-inner">
+                <p class="eyebrow">A visitor guide by Ricky Bills</p>
+                <h1>New York City</h1>
+                <p class="todo">TODO: a short, punchy welcome (2&ndash;3 sentences) on why someone should visit NYC.</p>
+            </div>
+        </header>
+
+        <main id="main">
+            <!-- borough map: hovering a borough swaps the photo on the right (image rollover) -->
+            <section class="content-section" id="map">
+                <h2>Explore the five boroughs</h2>
+                <p>Hover over or tap a borough on the map to preview it, or pick one from the list.</p>
+                <div class="map-area">
+                    <div class="map-layout">
+                        <svg class="nyc-map" id="nyc-map" viewBox="0 0 500 500" aria-labelledby="map-svg-title">
+                            <title id="map-svg-title">Schematic map of New York City's five boroughs</title>
+                            <rect class="water" width="500" height="500"/>
+                            <polygon class="mainland" points="0,0 300,0 296,60 262,150 238,240 216,330 160,330 60,360 0,360"/>
+                            <polygon class="mainland" points="0,500 0,470 60,480 70,500"/>
+                            <text class="map-note" x="40" y="200">NEW JERSEY</text>
+                            <text class="map-note" x="150" y="300">UPPER BAY</text>
+                            <text class="map-note" x="270" y="475">ATLANTIC OCEAN</text>
+                            <a href="boroughs.html#manhattan" class="borough" id="map-manhattan" aria-label="Manhattan">
+                                <polygon points="308,95 318,92 322,105 310,160 290,235 266,310 250,340 232,338 240,300 262,220 285,150"/>
+                                <text x="276" y="220" transform="rotate(-74 276 220)">MANHATTAN</text>
+                            </a>
+                            <a href="boroughs.html#bronx" class="borough" id="map-bronx" aria-label="The Bronx">
+                                <polygon points="318,88 330,58 368,40 432,44 470,78 458,124 404,140 352,136 324,112"/>
+                                <text x="395" y="97">THE BRONX</text>
+                            </a>
+                            <a href="boroughs.html#queens" class="borough" id="map-queens" aria-label="Queens">
+                                <polygon points="300,232 312,196 336,168 404,158 470,170 490,232 480,318 442,360 404,342 362,302 322,272"/>
+                                <text x="410" y="255">QUEENS</text>
+                            </a>
+                            <a href="boroughs.html#brooklyn" class="borough" id="map-brooklyn" aria-label="Brooklyn">
+                                <polygon points="266,330 290,270 322,276 362,306 400,344 382,400 332,432 282,422 256,380"/>
+                                <text x="325" y="370">BROOKLYN</text>
+                            </a>
+                            <a href="boroughs.html#staten-island" class="borough" id="map-staten-island" aria-label="Staten Island">
+                                <polygon points="92,384 158,352 202,368 214,420 184,470 122,482 82,442"/>
+                                <text x="148" y="415">STATEN<tspan x="148" dy="18">ISLAND</tspan></text>
+                            </a>
+                        </svg>
+
+                        <figure class="map-preview">
+                            <!-- default photo shown when nothing is hovered -->
+                            <img id="map-photo" src="assets/images/placeholder.svg" alt="TODO: describe your default NYC photo" width="800" height="600">
+                            <figcaption>
+                                <h3 id="map-title-text">New York City</h3>
+                                <p id="map-blurb">Five boroughs, one city. Point at a borough to see it.</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- same boroughs as a list: keyboard/screen-reader friendly, and each
+                         item holds the photo the map swaps in (data-photo, data-alt) -->
+                    <ul class="borough-list">
+                        <li data-borough="manhattan" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Manhattan">
+                            <a href="boroughs.html#manhattan">Manhattan</a>
+                            <span class="blurb">TODO: one-sentence teaser for Manhattan in your own words.</span>
+                        </li>
+                        <li data-borough="bronx" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of The Bronx">
+                            <a href="boroughs.html#bronx">The Bronx</a>
+                            <span class="blurb">TODO: one-sentence teaser for The Bronx in your own words.</span>
+                        </li>
+                        <li data-borough="queens" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Queens">
+                            <a href="boroughs.html#queens">Queens</a>
+                            <span class="blurb">TODO: one-sentence teaser for Queens in your own words.</span>
+                        </li>
+                        <li data-borough="brooklyn" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Brooklyn">
+                            <a href="boroughs.html#brooklyn">Brooklyn</a>
+                            <span class="blurb">TODO: one-sentence teaser for Brooklyn in your own words.</span>
+                        </li>
+                        <li data-borough="staten-island" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Staten Island">
+                            <a href="boroughs.html#staten-island">Staten Island</a>
+                            <span class="blurb">TODO: one-sentence teaser for Staten Island in your own words.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- highlights slideshow, layout follows the in-class sample -->
+            <section class="content-section" id="highlights">
+                <h2>City highlights</h2>
+                <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="City highlights">
+                    <article class="slide">
+                        <!-- TODO: your photo of the skyline -->
+                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of the skyline" width="800" height="600">
+                        <h3>Landmarks</h3>
+                        <p class="todo">TODO: two or three sentences that sell landmarks to a first-time visitor.</p>
+                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p><a href="landmarks.html">Read more about landmarks</a></p>
+                    </article>
+
+                    <article class="slide">
+                        <!-- TODO: your photo of a favorite meal -->
+                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of a favorite meal" width="800" height="600">
+                        <h3>Food</h3>
+                        <p class="todo">TODO: two or three sentences that sell food to a first-time visitor.</p>
+                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p><a href="food.html">Read more about food</a></p>
+                    </article>
+
+                    <article class="slide">
+                        <!-- TODO: your photo of a park -->
+                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of a park" width="800" height="600">
+                        <h3>Parks</h3>
+                        <p class="todo">TODO: two or three sentences that sell parks to a first-time visitor.</p>
+                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p><a href="parks.html">Read more about parks</a></p>
+                    </article>
+
+                    <article class="slide">
+                        <!-- TODO: your photo of a museum or show -->
+                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of a museum or show" width="800" height="600">
+                        <h3>Culture</h3>
+                        <p class="todo">TODO: two or three sentences that sell culture to a first-time visitor.</p>
+                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p><a href="culture.html">Read more about culture</a></p>
+                    </article>
+
+                    <article class="slide">
+                        <!-- TODO: your photo of a neighborhood street -->
+                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of a neighborhood street" width="800" height="600">
+                        <h3>The Boroughs</h3>
+                        <p class="todo">TODO: two or three sentences that sell the boroughs to a first-time visitor.</p>
+                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p><a href="boroughs.html">Read more about the boroughs</a></p>
+                    </article>
+
+                    <div class="slide-controls" hidden>
+                        <button type="button" class="slide-btn slide-prev" aria-label="Previous slide">&#10094;</button>
+                        <div class="slide-dots"></div>
+                        <span class="slide-count" aria-live="polite"></span>
+                        <button type="button" class="slide-btn slide-next" aria-label="Next slide">&#10095;</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="explore">
+                <h2>Plan your trip</h2>
+                <ul class="card-grid">
+                    <li class="card">
+                        <a href="boroughs.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>The Boroughs</h3>
+                                <p>Manhattan, Brooklyn, Queens, the Bronx and Staten Island.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="landmarks.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Landmarks</h3>
+                                <p>The skyline, the bridges and the sights everyone should see once.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="food.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Food</h3>
+                                <p>Pizza, bagels, street carts and food from every corner of the world.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="parks.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Parks</h3>
+                                <p>Central Park, the High Line and the city's green escapes.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="culture.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Culture</h3>
+                                <p>Museums, Broadway, music and street art.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="about.html">
+                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>About Me</h3>
+                                <p>Who wrote this guide and how to get in touch.</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="tips">
+                <h2>Before you go</h2>
+                <p class="todo">TODO: quick practical tips &mdash; best time of year to visit, getting around on the subway (OMNY tap-to-pay), where to stay.</p>
+                <p class="todo">TODO: a closing line that points readers to the borough pages.</p>
+            </section>
+        </main>
+
+        <p class="back-to-top"><a href="#top">Back to top &uarr;</a></p>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-nav" aria-label="Footer">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html">Rubric</a></li>
+                    </ul>
+                </nav>
+                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <div class="validators">
+                    <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Findex.html" target="_blank" rel="noopener">Validate HTML</a>
+                    <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Findex.html" target="_blank" rel="noopener">Validate CSS</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>
