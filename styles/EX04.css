@@ -1,283 +1,85 @@
-/* nav, buttons and footer match ass3.css so the pages look the same */
+/* Ricky Bills */
+
+body {
+    margin: 0;
+    font-family: 'Assistant', Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
 .topnav {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    border-bottom: 3px solid var(--color-accent-strong);
+    overflow: hidden;
+    background-color: orange;
 }
 
 .topnav a {
-    flex-basis: 100%;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.topnav a:hover,
-.topnav a:focus-visible {
-    background-color: var(--color-accent-strong);
-    color: var(--color-text);
-}
-
-.topnav a.active {
-    background-color: var(--color-bg);
-    color: var(--color-accent);
-}
-
-.topnav a.logo {
+    float: left;
     display: block;
-    flex-basis: auto;
-    order: -2;
-    padding: 8px 12px;
-    line-height: 0;
-}
-
-.topnav a.logo:hover,
-.topnav a.logo:focus-visible {
-    background-color: transparent;
-}
-
-.topnav a.logo img {
-    width: 72px;
-    height: auto;
-}
-
-.topnav a.icon {
-    flex-basis: auto;
-    margin-left: auto;
-    align-self: center;
-}
-
-.topnav a.icon svg,
-.home-btn svg {
-    display: block;
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: currentColor;
-}
-
-:root {
-    --color-focus-ring: rgba(255, 140, 0, 0.35);
-    --radius: 8px;
-}
-
-/* lets the 4D theme color fade in instead of snapping */
-body {
-    transition: background-color 0.4s ease;
-}
-
-#ex04-page {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 5rem;
-    display: grid;
-    gap: 1.5rem;
-}
-
-.page-title {
-    font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: 0.02em;
+    color: black;
     text-align: center;
-    margin: 0;
+    padding: 14px 30px;
+    text-decoration: none;
+    font-size: 1.10em;
 }
 
-/* the border around each task is what separates them (no hr) */
-.task {
-    border: 3px solid var(--color-accent);
-    background-color: var(--color-surface);
+.topnav a:hover {
+    background-color: #16BAC5;
 }
 
-.task h2 {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 400;
-    margin: 0;
-    padding: 12px 14px;
-    border-bottom: 2px solid var(--color-accent-strong);
-}
-
-.task-body {
-    display: grid;
-    gap: 1rem;
-    padding: 1.25rem;
-}
-
-.task-body p {
-    margin: 0;
-}
-
-#bulb {
-    display: block;
-    width: 178px;
-    height: auto;
-    border: 2px solid var(--color-accent-strong);
-}
-
-.star {
-    color: var(--color-accent);
-    font-weight: 700;
-}
-
-.field {
-    display: grid;
-    gap: 0.4rem;
-}
-
-.field label {
-    font-weight: 700;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    max-width: 24rem;
-    font-family: var(--font-body);
-    font-size: var(--step-0);
-    color: var(--color-bg);
-    background-color: var(--color-text);
-    border: 2px solid var(--color-accent-strong);
-    border-radius: var(--radius);
-    padding: 0.6rem 0.75rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.field input[type="number"] {
-    max-width: 10rem;
-}
-
-.field select {
-    max-width: 14rem;
-    cursor: pointer;
-}
-
-.field input:hover,
-.field select:hover {
-    border-color: var(--color-accent);
-}
-
-.field input:focus,
-.field select:focus {
-    outline: none;
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px var(--color-focus-ring);
-}
-
-.task-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.btn {
-    flex: 1 1 10rem;
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    letter-spacing: 0.03em;
-    padding: 0.7rem 1.6rem;
-    border: 3px solid var(--color-accent);
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.btn-primary {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-}
-
-.btn-primary:hover {
-    background-color: var(--color-accent-strong);
-    border-color: var(--color-accent-strong);
-    color: var(--color-text);
-}
-
-.btn-secondary {
-    background-color: transparent;
-    color: var(--color-accent);
-}
-
-.btn-secondary:hover {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-}
-
-.btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--color-focus-ring);
-}
-
-/* output boxes stay hidden until a function writes to them */
-.output {
-    padding: 0.75rem 1rem;
-    border-left: 4px solid var(--color-accent);
-    background-color: var(--color-bg);
-    font-weight: 600;
-}
-
-.output:empty {
+.topnav .icon {
     display: none;
 }
 
-.page-footer {
-    display: grid;
-    gap: 0.5rem;
-    justify-items: center;
-    padding: 1.25rem 4.5rem 1.25rem 1rem;
-    border-top: 3px solid var(--color-accent-strong);
+.task {
+    border-bottom: 3px solid black;
+    padding: 10px 5vw 20px 5vw;
 }
 
-.page-footer a {
-    color: var(--color-bg);
-    font-weight: 700;
+.Asterisk {
+    color: red;
+    font-size: 1.2em;
 }
 
-.page-footer .updated,
-.page-footer .counter {
-    font-size: 0.9rem;
+button, input, select {
+    font-family: inherit;
+    font-size: 1em;
 }
 
-.validators {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
+button {
+    padding: 6px 14px;
+    margin-right: 6px;
 }
 
-.page-footer .validators a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.6rem;
-    border-radius: var(--radius);
-    background-color: var(--color-bg);
-    color: var(--color-accent);
-    text-decoration: none;
+footer {
+    text-align: center;
+    padding: 1em 0;
 }
 
-.validators img {
-    display: block;
-    height: 31px;
-    width: auto;
-}
-
-@media (min-width: 760px) {
-    .topnav a {
-        flex-basis: auto;
+@media screen and (max-width: 600px) {
+    .topnav a:not(:first-child) {
+        display: none;
     }
 
-    .topnav a.logo img {
-        width: 100px;
+    .topnav a.icon {
+        float: right;
+        display: block;
     }
 
-    .btn {
-        flex: 0 1 auto;
+    .topnav.responsive {
+        position: relative;
     }
 
-    .page-footer {
-        padding: 1.25rem 1rem;
+    .topnav.responsive .icon {
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    .topnav.responsive a {
+        float: none;
+        display: block;
+        text-align: left;
     }
 }

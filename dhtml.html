@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- Ricky Bills -->
+<<<<<<< HEAD
 <!-- ISTE240 Week 07 - DHTML -->
 <html lang="en">
     <head>
@@ -99,4 +100,43 @@
         </footer>
 
     </body>
+=======
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>DHTML</title>
+	<link href="https://fonts.googleapis.com/css?family=Assistant" rel="stylesheet">
+	<script src="scripts/dhtml.js"></script>
+	<style>
+		body {
+			font-family: Assistant;
+		}
+
+		#myName {
+			font-weight: bold;
+			color: blue;
+			border: 2px solid blue;
+		}
+
+		#box {
+			width: 100px;
+			height: 100px;
+			background-color: royalblue;
+		}
+	</style>
+</head>
+<body>
+	<div id="buttons">
+		<p><button onclick="down('box');">Move Down</button></p>
+		<p><button onclick="up('box');">Move Up</button></p>
+		<p><button onclick="changeColor('box');">Change Color</button></p>
+		<p><button onclick="reset('box');">Reset</button></p>
+		<p><span id="myName">&nbsp;&nbsp;Written by Ricky Bills&nbsp;&nbsp;</span></p>
+	</div>
+
+	<div id="box" style="position:relative; top:0px; left:0px;"></div>
+
+	<p><a href="ass4.html">Back to Exercise 4</a></p>
+</body>
+>>>>>>> 5cffd215f250ccd533177d98b04c00a6b7ab129f
 </html>
