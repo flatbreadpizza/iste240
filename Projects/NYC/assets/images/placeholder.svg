@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- stand-in until a real photo goes in assets/images/photos/ -->
+  <rect width="800" height="600" fill="#e4e2db"/>
+  <g fill="none" stroke="#8a8f98" stroke-width="10" stroke-linejoin="round">
+    <rect x="310" y="215" width="180" height="125" rx="14"/>
+    <path d="M355 215 l15 -25 h60 l15 25"/>
+    <circle cx="400" cy="277" r="38"/>
+  </g>
+  <text x="400" y="410" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#4a4f57">Your photo here</text>
+</svg>

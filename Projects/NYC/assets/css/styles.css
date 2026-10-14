@@ -1,0 +1,1193 @@
+/*****************************************************************************
+    styles.css - Five Boroughs, a New York City visitor guide
+    Ricky Bills - ISTE240 Individual Project Part 1 (Midterm)
+
+    One stylesheet for every page. Written mobile first: the base rules are
+    the phone layout, and the media queries at the bottom of the file add the
+    tablet (600px, 760px) and desktop (1100px) layouts.
+
+    Contents
+        1. design tokens
+        2. base elements
+        3. header + global navigation
+        4. page hero + breadcrumbs
+        5. content sections, photos, TODO placeholders
+        6. home page: borough map rollover
+        7. slideshow
+        8. explore cards
+        9. survey form (Exercise 3)
+       10. tables (references + rubric)
+       11. footer + back to top
+       12. media queries
+*****************************************************************************/
+
+
+/* ---------- 1. design tokens ---------- */
+:root {
+    --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* phone type scale, bumped up in the tablet/desktop queries */
+    --step-0: 1rem;
+    --step-1: 1.2rem;
+    --step-2: 1.5rem;
+    --step-3: 2rem;
+
+    /* palette: city-night ink, taxi yellow, subway blue */
+    --ink: #14171c;
+    --ink-soft: #2b3038;
+    --paper: #f6f5f1;
+    --card: #ffffff;
+    --line: #d8d5cb;
+    --taxi: #ffc72c;
+    --taxi-strong: #e5a900;
+    --taxi-wash: #fff8e1;
+    --link: #0039a6;
+    --link-hover: #002670;
+    --text: #1c1f24;
+    --text-dim: #4a4f57;
+    --text-on-ink: #f6f5f1;
+    --text-on-ink-dim: #c3c7ce;
+    --error: #b3261e;
+    --error-wash: #fde8e7;
+
+    --focus-ring: 0 0 0 3px var(--taxi), 0 0 0 5px var(--ink);
+    --content-max: 1100px;
+    --gutter: 1rem;
+    --radius: 6px;
+}
+
+
+/* ---------- 2. base elements ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--paper);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--link);
+}
+
+a:hover {
+    color: var(--link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+}
+
+/* keep anchor targets from hiding under the sticky header */
+[id] {
+    scroll-margin-top: 6rem;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    background-color: var(--taxi);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+
+/* ---------- 3. header + global navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--ink);
+    border-bottom: 4px solid var(--taxi);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0.5rem var(--gutter);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-on-ink);
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--taxi);
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.brand-tag {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--text-on-ink-dim);
+}
+
+/* hamburger button, top-right corner on phones and tablets */
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--taxi);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background-color: var(--text-on-ink);
+}
+
+.menu-toggle svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: currentColor;
+}
+
+.site-nav {
+    display: none;
+    flex-basis: 100%;
+}
+
+.site-nav.open {
+    display: block;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+}
+
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0 0.5rem;
+}
+
+.site-nav a {
+    display: block;
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--ink-soft);
+    color: var(--text-on-ink);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.site-nav a:hover {
+    background-color: var(--ink-soft);
+    color: var(--taxi);
+}
+
+.site-nav a[aria-current="page"] {
+    background-color: var(--taxi);
+    color: var(--ink);
+}
+
+
+/* ---------- 4. page hero + breadcrumbs ---------- */
+.page-hero {
+    background-color: var(--ink);
+    color: var(--text-on-ink);
+}
+
+.page-hero-inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 1.5rem var(--gutter) 2rem;
+}
+
+.page-hero h1 {
+    margin: 0.25rem 0 0.75rem;
+    font-size: var(--step-3);
+    text-transform: uppercase;
+}
+
+.page-hero h1::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 5px;
+    margin-top: 0.6rem;
+    background-color: var(--taxi);
+}
+
+.page-hero p {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--text-on-ink-dim);
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--taxi);
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--text-on-ink-dim);
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.25rem;
+    color: var(--taxi);
+}
+
+.breadcrumb a {
+    color: var(--text-on-ink);
+}
+
+.breadcrumb a:hover {
+    color: var(--taxi);
+}
+
+
+/* ---------- 5. content sections, photos, TODO placeholders ---------- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 2rem var(--gutter) 1rem;
+}
+
+.content-section {
+    display: flow-root;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--taxi);
+    border-radius: var(--radius);
+    background-color: var(--card);
+}
+
+.content-section h2 {
+    margin: 0 0 0.75rem;
+    font-size: var(--step-2);
+    text-transform: uppercase;
+}
+
+.content-section h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: var(--step-1);
+}
+
+.content-section p {
+    max-width: 70ch;
+    margin: 0 0 1rem;
+}
+
+.content-section p:last-child {
+    margin-bottom: 0;
+}
+
+.photo {
+    margin: 0 0 1rem;
+}
+
+.photo img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.photo figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+}
+
+/* dashed box marking writing that still needs to be done; delete the
+   class (and the prompt) once your own paragraph is in place */
+p.todo,
+li.todo {
+    display: flow-root;
+    padding: 0.75rem 1rem;
+    border: 2px dashed var(--taxi-strong);
+    border-radius: var(--radius);
+    background-color: var(--taxi-wash);
+    color: var(--text);
+    font-style: italic;
+}
+
+
+/* ---------- 6. home page: borough map rollover ---------- */
+.map-layout {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.nyc-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.nyc-map .water {
+    fill: #cfe3f2;
+}
+
+.nyc-map .mainland {
+    fill: #e4e2db;
+}
+
+.nyc-map .map-note {
+    fill: #5d626b;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+}
+
+.nyc-map .borough polygon {
+    fill: #fdfcf9;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill 0.2s ease;
+}
+
+.nyc-map .borough text {
+    fill: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.nyc-map .borough:focus {
+    outline: none;
+}
+
+.nyc-map .borough:hover polygon,
+.nyc-map .borough:focus polygon,
+.nyc-map .borough.is-active polygon {
+    fill: var(--taxi);
+}
+
+.nyc-map .borough:focus polygon {
+    stroke-width: 4;
+}
+
+.map-preview {
+    margin: 0;
+}
+
+.map-preview img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.map-preview figcaption {
+    margin-top: 0.75rem;
+}
+
+.map-preview h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+}
+
+.map-preview p {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.borough-list {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+}
+
+.borough-list li {
+    padding: 0.5rem 0.75rem;
+    border-left: 5px solid var(--line);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.borough-list li.is-active {
+    border-left-color: var(--taxi);
+    background-color: var(--taxi-wash);
+}
+
+.borough-list a {
+    font-weight: 700;
+}
+
+
+/* ---------- 7. slideshow ---------- */
+/* layout follows the in-class sample: photo floated left, centered
+   underlined title, text wrapping around the photo, light frame top/left */
+.slideshow {
+    position: relative;
+    padding: 1.25rem;
+    border-top: 6px solid #e4e2db;
+    border-left: 6px solid #e4e2db;
+    background-color: var(--card);
+}
+
+.slide {
+    display: flow-root;
+}
+
+/* without JavaScript every slide just stacks; with it, one shows at a time */
+.slide + .slide {
+    margin-top: 2rem;
+}
+
+.slideshow.js-ready .slide {
+    display: none;
+    margin-top: 0;
+}
+
+.slideshow.js-ready .slide.is-active {
+    display: flow-root;
+    animation: slide-fade 0.8s ease;
+}
+
+.slide img {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.slide h3 {
+    margin: 0 0 0.75rem;
+    font-size: var(--step-2);
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: var(--taxi);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.slide p {
+    margin: 0 0 1rem;
+}
+
+.slide-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.slide-controls[hidden] {
+    display: none;
+}
+
+.slide-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--ink);
+    color: var(--taxi);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.slide-btn:hover {
+    background-color: var(--taxi);
+    color: var(--ink);
+}
+
+.slide-dots {
+    display: flex;
+    gap: 0.1rem;
+}
+
+/* big tap target, small visible dot */
+.slide-dot {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slide-dot::before {
+    content: "";
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.slide-dot:hover::before,
+.slide-dot.is-active::before {
+    background-color: var(--taxi);
+}
+
+.slide-count {
+    min-width: 3.5rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    text-align: center;
+}
+
+@keyframes slide-fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+
+/* ---------- 8. explore cards ---------- */
+.card-grid {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--taxi-strong);
+    transform: translateY(-2px);
+}
+
+.card a {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.card h3 {
+    margin: 0 0 0.4rem;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+}
+
+.card a:hover h3 {
+    color: var(--link);
+}
+
+.card p {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+
+/* ---------- 9. survey form (Exercise 3) ---------- */
+.survey-form {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.form-note {
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--taxi);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.star {
+    color: var(--error);
+    font-weight: 700;
+}
+
+.form-errors {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--error);
+    border-radius: var(--radius);
+    background-color: var(--error-wash);
+}
+
+.form-errors[hidden] {
+    display: none;
+}
+
+.form-errors p {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+}
+
+.form-errors ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field > label {
+    font-weight: 700;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field input[type="date"],
+.field textarea {
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.6rem 0.75rem;
+    border: 2px solid var(--text-dim);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    transition: border-color 0.2s ease;
+}
+
+.field input[type="number"] {
+    max-width: 8rem;
+}
+
+.field input[type="date"] {
+    max-width: 14rem;
+}
+
+.field textarea {
+    max-width: none;
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover {
+    border-color: var(--ink);
+}
+
+.hint {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+}
+
+.field-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.group-title {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.choice-group {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.choice,
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.choice:hover,
+.check-row:hover {
+    background-color: var(--paper);
+}
+
+.choice input,
+.check-row input {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+}
+
+.choice input:checked + span {
+    font-weight: 700;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rating-row input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    max-width: 28rem;
+    accent-color: var(--ink);
+    cursor: pointer;
+}
+
+.rating-value {
+    min-width: 2.5rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius);
+    background-color: var(--taxi);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* error state wins over hover */
+.field input.invalid,
+.field input.invalid:hover,
+.choice-group.invalid {
+    border-color: var(--error);
+    background-color: var(--error-wash);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--line);
+}
+
+.btn {
+    flex: 1 1 10rem;
+    padding: 0.7rem 1.6rem;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--taxi);
+    border-color: var(--taxi);
+    color: var(--ink);
+}
+
+.btn-primary:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--taxi);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--ink);
+}
+
+.btn-secondary:hover {
+    background-color: var(--ink);
+    color: var(--text-on-ink);
+}
+
+
+/* ---------- 10. tables (references + rubric) ---------- */
+/* phones: every row becomes a stacked card; the 760px query turns it back
+   into a normal table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card);
+}
+
+.data-table caption {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.data-table thead {
+    display: none;
+}
+
+.data-table tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--ink);
+}
+
+.data-table th,
+.data-table td {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table td + td {
+    border-top: 1px solid var(--line);
+}
+
+.data-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.data-table a {
+    word-break: break-all;
+}
+
+.ref-date {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.ref-thumb {
+    width: 120px;
+    background-color: var(--ink);
+}
+
+.ref-thumb img {
+    width: 100px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.ref-thumb .no-image {
+    color: var(--text-on-ink-dim);
+    font-size: 0.8rem;
+}
+
+
+/* ---------- 11. footer + back to top ---------- */
+.back-to-top {
+    max-width: var(--content-max);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 1.5rem;
+    text-align: right;
+}
+
+.back-to-top a {
+    font-weight: 700;
+}
+
+.site-footer {
+    border-top: 4px solid var(--taxi);
+    background-color: var(--ink);
+    color: var(--text-on-ink);
+}
+
+.footer-inner {
+    display: grid;
+    gap: 1rem;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 1.5rem var(--gutter);
+}
+
+.site-footer a {
+    color: var(--taxi);
+}
+
+.site-footer a:hover {
+    color: var(--text-on-ink);
+}
+
+.footer-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-on-ink-dim);
+}
+
+.validators {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.validators a {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 2px solid var(--taxi);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.validators a:hover {
+    background-color: var(--taxi);
+    color: var(--ink);
+}
+
+
+/* ---------- 12. media queries ---------- */
+
+/* large phones / small tablets */
+@media (min-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .choice-group {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
+    }
+
+    .btn {
+        flex: 0 1 auto;
+    }
+}
+
+/* tablets */
+@media (min-width: 760px) {
+    :root {
+        --step-1: 1.333rem;
+        --step-2: 1.777rem;
+        --step-3: 2.6rem;
+        --gutter: 1.5rem;
+    }
+
+    .content-section {
+        padding: 1.75rem;
+    }
+
+    /* photos float beside the text, alternating sides */
+    .photo {
+        float: right;
+        width: 45%;
+        margin: 0.25rem 0 1rem 1.5rem;
+    }
+
+    .photo.left {
+        float: left;
+        margin: 0.25rem 1.5rem 1rem 0;
+    }
+
+    .map-layout {
+        grid-template-columns: 3fr 2fr;
+        align-items: start;
+    }
+
+    /* slideshow sample layout: photo left, text wraps around it */
+    .slide img {
+        float: left;
+        width: 45%;
+        margin: 0 1.5rem 1rem 0;
+    }
+
+    .borough-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .data-table thead {
+        display: table-header-group;
+    }
+
+    .data-table tr {
+        display: table-row;
+        margin: 0;
+    }
+
+    .data-table th,
+    .data-table td {
+        display: table-cell;
+        border: 1px solid var(--ink);
+    }
+
+    .data-table thead th {
+        background-color: var(--ink);
+        color: var(--text-on-ink);
+        font-family: var(--font-display);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .data-table td[data-label]::before {
+        display: none;
+    }
+}
+
+/* desktop / laptop: navigation goes inline and the menu button hides */
+@media (min-width: 1100px) {
+    :root {
+        --step-3: 3rem;
+        --gutter: 2rem;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .site-nav,
+    .site-nav.open {
+        display: block;
+        flex-basis: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .site-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.15rem;
+        padding: 0;
+    }
+
+    .site-nav a {
+        padding: 0.45rem 0.55rem;
+        border-top: 0;
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .page-hero-inner {
+        padding: 2.5rem var(--gutter) 3rem;
+    }
+}
+
+/* respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

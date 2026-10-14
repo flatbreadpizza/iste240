@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - Five Boroughs NYC guide -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Visitor Survey | Five Boroughs</title>
+        <meta name="description" content="Tell Ricky Bills about your visit to New York City.">
+        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="assets/css/styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <!-- site header: logo + global navigation. on phones/tablets the menu
+             button sits in the top-right corner and opens the nav list -->
+        <header class="site-header" id="top">
+            <div class="header-inner">
+                <a class="brand" href="index.html">
+                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
+                    <span class="brand-name">Five Boroughs<span class="brand-tag">A New York City visitor guide</span></span>
+                </a>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
+                    Menu
+                </button>
+                <nav class="site-nav" id="site-nav" aria-label="Main">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html" aria-current="page">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html">Rubric</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <header class="page-hero">
+            <div class="page-hero-inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li aria-current="page">Survey</li>
+                    </ol>
+                </nav>
+                <h1>Visitor Survey</h1>
+                <p>Been to New York City? This quick survey takes about a minute and helps me learn what visitors love most about the city.</p>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="content-section">
+                <h2>Tell me about your visit</h2>
+
+                <!-- updated Exercise 3: survey-mail.php emails every response to several recipients -->
+                <form id="survey-form" class="survey-form" action="survey-mail.php" method="post" novalidate>
+
+                    <p class="form-note"><span class="star">*</span> marks a field you must fill in.</p>
+
+                    <div class="form-errors" id="form-errors" tabindex="-1" hidden>
+                        <p>Please fix the following:</p>
+                        <ul></ul>
+                    </div>
+
+                    <div class="field">
+                        <label for="visitorName">Your name <span class="star">*</span></label>
+                        <input type="text" id="visitorName" name="visitorName" maxlength="60" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="visitorEmail">Your email</label>
+                        <input type="email" id="visitorEmail" name="visitorEmail" maxlength="100" autocomplete="email" aria-describedby="visitorEmailHint">
+                        <span class="hint" id="visitorEmailHint">Only needed if you want a copy of your answers.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="groupSize">How many people were in your group? <span class="star">*</span></label>
+                        <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1" aria-describedby="groupSizeHint" required>
+                        <span class="hint" id="groupSizeHint">Groups of 1 to 10 people.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="visitDate">When did you visit? <span class="star">*</span></label>
+                        <input type="date" id="visitDate" name="visitDate" aria-describedby="visitDateHint" required>
+                        <span class="hint" id="visitDateHint">Pick a day before today.</span>
+                    </div>
+
+                    <fieldset class="field-group">
+                        <legend class="group-title">Favorite borough <span class="star">*</span></legend>
+                        <div class="choice-group" id="boroughGroup">
+                            <label class="choice" for="b-manhattan">
+                                <input type="radio" id="b-manhattan" name="borough" value="Manhattan">
+                                <span>Manhattan</span>
+                            </label>
+                            <label class="choice" for="b-bronx">
+                                <input type="radio" id="b-bronx" name="borough" value="The Bronx">
+                                <span>The Bronx</span>
+                            </label>
+                            <label class="choice" for="b-queens">
+                                <input type="radio" id="b-queens" name="borough" value="Queens">
+                                <span>Queens</span>
+                            </label>
+                            <label class="choice" for="b-brooklyn">
+                                <input type="radio" id="b-brooklyn" name="borough" value="Brooklyn">
+                                <span>Brooklyn</span>
+                            </label>
+                            <label class="choice" for="b-staten-island">
+                                <input type="radio" id="b-staten-island" name="borough" value="Staten Island">
+                                <span>Staten Island</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="rating">How would you rate New York City? (0 to 10)</label>
+                        <div class="rating-row">
+                            <input type="range" id="rating" name="rating" min="0" max="10" step="1" value="5">
+                            <output class="rating-value" id="ratingValue" for="rating">5</output>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="comments">Anything else you want to share?</label>
+                        <textarea id="comments" name="comments" rows="4" maxlength="1000"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label class="check-row" for="multipleVisits">
+                            <input type="checkbox" id="multipleVisits" name="multipleVisits" value="yes">
+                            <span>I have visited New York City more than once</span>
+                        </label>
+                        <label class="check-row" for="sendCopy">
+                            <input type="checkbox" id="sendCopy" name="sendCopy" value="yes">
+                            <span>Email me a copy of my answers</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <input type="submit" class="btn btn-primary" value="Send Survey">
+                        <input type="reset" class="btn btn-secondary" value="Clear Form">
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <p class="back-to-top"><a href="#top">Back to top &uarr;</a></p>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-nav" aria-label="Footer">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="boroughs.html">Boroughs</a></li>
+                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="food.html">Food</a></li>
+                        <li><a href="parks.html">Parks</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="rubric.html">Rubric</a></li>
+                    </ul>
+                </nav>
+                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <div class="validators">
+                    <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsurvey.html" target="_blank" rel="noopener">Validate HTML</a>
+                    <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsurvey.html" target="_blank" rel="noopener">Validate CSS</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/survey.js"></script>
+    </body>
+</html>
