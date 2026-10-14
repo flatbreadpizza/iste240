@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Ricky Bills -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ricky Bills - ISTE240 Exercise 04</title>
+    <link href="https://fonts.googleapis.com/css?family=Assistant" rel="stylesheet">
+    <link rel="stylesheet" href="styles/EX04.css">
+    <script src="scripts/EX04.js"></script>
+</head>
+<body onload="clearWelcomeStudent(); showLastUpdated();">
+
+    <div class="topnav" id="myTopnav">
+        <a href="index.html">Exercise 1</a>
+        <a href="ass2.html">Exercise 2</a>
+        <a href="dhtml.html">DHTML</a>
+        <a href="https://www.rit.edu/">RIT</a>
+        <a href="https://www.rit.edu/graduateschool/">RIT Graduate School</a>
+        <a href="https://www.rit.edu/recreationwellness/intramurals">RIT Intramurals</a>
+        <a href="javascript:void(0);" class="icon" onclick="myFunction();">&#9776;</a>
+    </div>
+
+    <h1>ISTE240 Exercise 04 - JavaScript Part 1</h1>
+
+    <!-- 4A -->
+    <div class="task">
+        <h2>4A - Light Bulb Toggle</h2>
+        <img id="bulb" src="images/lightbulb_off.png" alt="Light bulb" width="178" height="250">
+        <p id="message">Click the button to turn on the light.</p>
+        <button onclick="toggleBulb();">Turn Light On / Off</button>
+    </div>
+
+    <!-- 4B -->
+    <div class="task">
+        <h2>4B - Campus Welcome Generator</h2>
+        <p>
+            <label for="fname">First Name:</label>
+            <input type="text" id="fname"><span class="Asterisk"> * </span>
+        </p>
+        <p>
+            <label for="major">Major:</label>
+            <input type="text" id="major">
+        </p>
+        <button onclick="welcomeStudent();">Generate Welcome Message</button>
+        <button onclick="clearWelcomeStudent();">Clear</button>
+        <p id="welcomeOutput"></p>
+    </div>
+
+    <!-- 4C -->
+    <div class="task">
+        <h2>4C - Study Hours Advisor</h2>
+        <p>
+            <label for="studyHours">Study Hours Per Week:</label>
+            <input type="number" id="studyHours" min="0">
+        </p>
+        <button onclick="studyAdvisor();">Check Study Advice</button>
+        <p id="studyOutput"></p>
+    </div>
+
+    <!-- 4D -->
+    <div class="task">
+        <h2>4D - Theme Color Selector</h2>
+        <p>
+            <label for="themeColor">Theme Color:</label>
+            <select id="themeColor" onchange="themeSelector();">
+                <option value="clear">CLEAR</option>
+                <option value="lightblue">Light Blue</option>
+                <option value="lightgreen">Light Green</option>
+                <option value="lightpink">Light Pink</option>
+                <option value="khaki">Khaki</option>
+                <option value="lavender">Lavender</option>
+                <option value="lightsalmon">Light Salmon</option>
+            </select>
+        </p>
+        <p id="themeOutput">Selected Theme Color: CLEAR</p>
+    </div>
+
+    <!-- 4E -->
+    <div class="task">
+        <h2>4E - GPA Recognition Tool</h2>
+        <p>
+            <label for="gpa">GPA:</label>
+            <input type="text" id="gpa" maxlength="4">
+        </p>
+        <button onclick="gpaRecognition();">Check Academic Status</button>
+        <button onclick="clearGPARecognition();">Clear</button>
+        <p id="gpaOutput"></p>
+    </div>
+
+    <!-- 4F -->
+    <div class="task">
+        <h2>4F - Tuition Estimator</h2>
+        <p>
+            <label for="credits">Credits:</label>
+            <input type="number" id="credits" min="0">
+        </p>
+        <p>
+            <label for="cost">Cost Per Credit:</label>
+            <input type="number" id="cost" min="0" step="0.01">
+        </p>
+        <button onclick="tuitionEstimator();">Calculate Tuition</button>
+        <button onclick="clearTuitionCosts();">Clear</button>
+        <p id="tuitionOutput"></p>
+    </div>
+
+    <footer>
+        <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+        <p>Last updated: <span id="lastUpdated"></span></p>
+        <p>
+            <a href="https://validator.w3.org/check?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass4.html">HTML Validator</a> |
+            <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fass4.html">CSS Validator</a>
+        </p>
+    </footer>
+
+</body>
+</html>
