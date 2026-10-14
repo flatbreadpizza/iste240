@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - Five Boroughs NYC guide -->
+<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Rubric Documentation | Five Boroughs</title>
-        <meta name="description" content="How this New York City guide meets each category of the ISTE 240 midterm rubric.">
+        <title>Rubric Documentation | My New York</title>
+        <meta name="description" content="How this New York guide meets each category of the ISTE 240 midterm rubric.">
         <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
             <div class="header-inner">
                 <a class="brand" href="index.html">
                     <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">Five Boroughs<span class="brand-tag">A New York City visitor guide</span></span>
+                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
                 </a>
                 <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
@@ -31,11 +31,11 @@
                 <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="boroughs.html">Boroughs</a></li>
-                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="manhattan.html">Manhattan</a></li>
+                        <li><a href="brooklyn.html">Brooklyn</a></li>
+                        <li><a href="long-island.html">Long Island</a></li>
                         <li><a href="food.html">Food</a></li>
-                        <li><a href="parks.html">Parks</a></li>
-                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>
@@ -76,8 +76,8 @@
                         <tr>
                             <td data-label="Category">Content Quality and Depth</td>
                             <td data-label="Points">20</td>
-                            <td data-label="How it is met">Six content pages about New York City, each split into several sections of original writing.</td>
-                            <td data-label="Where to find it"><a href="index.html">Home</a>, <a href="boroughs.html">Boroughs</a>, <a href="landmarks.html">Landmarks</a>, <a href="food.html">Food</a>, <a href="parks.html">Parks</a>, <a href="culture.html">Culture</a></td>
+                            <td data-label="How it is met">Six content pages built from my own time in New York, each split into several sections of original writing.</td>
+                            <td data-label="Where to find it"><a href="index.html">Home</a>, <a href="manhattan.html">Manhattan</a>, <a href="brooklyn.html">Brooklyn</a>, <a href="long-island.html">Long Island</a>, <a href="food.html">Food</a>, <a href="sights.html">Sights</a></td>
                         </tr>
                         <tr>
                             <td data-label="Category">Visual Design and CRAP Principles</td>
@@ -88,13 +88,13 @@
                         <tr>
                             <td data-label="Category">Information Architecture and Organization</td>
                             <td data-label="Points">10</td>
-                            <td data-label="How it is met">Pages grouped into Explore (six content pages), About/Survey, and project documentation (References, Rubric). Every content page uses the same section structure.</td>
+                            <td data-label="How it is met">One page per place I spent time in (Manhattan, Brooklyn, Long Island), two topic pages (Food, Sights), then About/Survey and project documentation (References, Rubric). Every content page uses the same section structure.</td>
                             <td data-label="Where to find it">Main navigation and footer navigation on every page</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Navigation and Usability</td>
                             <td data-label="Points">10</td>
-                            <td data-label="How it is met">Global navigation on every page, current page highlighted, breadcrumbs, footer navigation, back-to-top link, skip link, clickable borough map.</td>
+                            <td data-label="How it is met">Global navigation on every page, current page highlighted, breadcrumbs, footer navigation, back-to-top link, skip link, clickable map.</td>
                             <td data-label="Where to find it">Header and footer of every page; map on the <a href="index.html#map">Home</a> page</td>
                         </tr>
                         <tr>
@@ -119,12 +119,12 @@
                             <td data-label="Category">JavaScript Slideshow</td>
                             <td data-label="Points">5</td>
                             <td data-label="How it is met">Custom slideshow with previous/next buttons, dots, counter and arrow-key support; layout follows the in-class sample (photo left, text wrapping).</td>
-                            <td data-label="Where to find it"><a href="index.html#highlights">Home page, City highlights</a>; code in assets/js/main.js, part 2</td>
+                            <td data-label="Where to find it"><a href="index.html#highlights">Home page, Highlights</a>; code in assets/js/main.js, part 2</td>
                         </tr>
                         <tr>
                             <td data-label="Category">JavaScript Mouseover Effects</td>
                             <td data-label="Points">5</td>
-                            <td data-label="How it is met">Image rollover on the borough map: hovering or focusing a borough swaps the preview photo and caption.</td>
+                            <td data-label="How it is met">Image rollover on the map: hovering or focusing Manhattan, Brooklyn or Long Island swaps the preview photo and caption.</td>
                             <td data-label="Where to find it"><a href="index.html#map">Home page map</a>; code in assets/js/main.js, part 3</td>
                         </tr>
                         <tr>
@@ -169,11 +169,11 @@
                 <nav class="footer-nav" aria-label="Footer">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="boroughs.html">Boroughs</a></li>
-                        <li><a href="landmarks.html">Landmarks</a></li>
+                        <li><a href="manhattan.html">Manhattan</a></li>
+                        <li><a href="brooklyn.html">Brooklyn</a></li>
+                        <li><a href="long-island.html">Long Island</a></li>
                         <li><a href="food.html">Food</a></li>
-                        <li><a href="parks.html">Parks</a></li>
-                        <li><a href="culture.html">Culture</a></li>
+                        <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>
