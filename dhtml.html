@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Ricky Bills -->
+<!-- ISTE240 Week 07 - DHTML -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Ricky Bills - ISTE240 DHTML</title>
+        <meta name="description" content="Week 7 DHTML demo that moves and fades a circle with JavaScript.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Google Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito+Sans:wght@400;600;700&display=swap">
+
+        <link rel="stylesheet" href="styles/index.css">
+        <link rel="stylesheet" href="styles/dhtml.css">
+        <script src="scripts/dhtml.js"></script>
+    </head>
+    <body>
+
+        <a href="index.html" class="home-btn" title="Home">
+            <svg><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+        </a>
+
+        <!-- mobile menu -->
+        <nav class="topnav" id="myTopnav">
+            <a href="index.html" class="logo" title="Ricky Bills > ISTE 240">
+                <img src="images/rochester-flag.svg" alt="Flag of Rochester, NY" width="125" height="75">
+            </a>
+            <a href="index.html">Exercise 1</a>
+            <a href="ass2.html">Exercise 2</a>
+            <a href="ass3.html">Exercise 3</a>
+            <a href="ass4.php">Exercise 4</a>
+            <a href="dhtml.html" class="active">DHTML</a>
+            <a href="https://www.rit.edu/">RIT</a>
+            <a href="https://www.rit.edu/graduateschool/">RIT Graduate School</a>
+            <a href="https://www.rit.edu/recreationwellness/intramurals">RIT Intramurals</a>
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                <svg><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
+            </a>
+        </nav>
+
+        <main id="dhtml-page">
+            <h1 class="page-title">ISTE240 Week 07 - DHTML</h1>
+
+            <section class="task">
+                <h2>Move and Fade</h2>
+                <div class="task-body">
+                    <p>Each button changes the circle's style.left or style.opacity with JavaScript.</p>
+
+                    <div class="task-actions">
+                        <button type="button" class="btn btn-primary" onclick="right('thingToMove')">Move Right</button>
+                        <button type="button" class="btn btn-primary" onclick="left('thingToMove')">Move Left</button>
+                        <button type="button" class="btn btn-primary" onclick="moveAutomatically('thingToMove')">Move to the Right Automatically</button>
+                        <button type="button" class="btn btn-secondary" onclick="stopMoving()">Stop Moving</button>
+                    </div>
+
+                    <div class="task-actions">
+                        <button type="button" class="btn btn-primary" id="fadeOutBtn" onclick="fadeOut('thingToMove')">Fade Out</button>
+                        <button type="button" class="btn btn-primary" id="fadeInBtn" onclick="fadeIn('thingToMove')">Fade In</button>
+                        <button type="button" class="btn btn-secondary" onclick="reset('thingToMove')">Reset</button>
+                    </div>
+
+                    <p><span id="myName">Written by Ricky Bills</span></p>
+
+                    <!-- the circle moves inside this box so it can't push the page sideways -->
+                    <div id="stage">
+                        <!-- style.left and style.opacity only read inline values, so the starting values go here -->
+                        <figure id="thingToMove" style="left:0px; opacity:1;">
+                            <img src="images/bluecircle.png" alt="Blue circle" width="100" height="100">
+                            <figcaption>Text as well!!!!</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <p>Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+            <p class="updated">
+                <img src="images/updated_small.gif" alt="Updated" width="54" height="15">
+                <time datetime="2026-10-08">Thursday, October 8, 2026</time>
+            </p>
+            <!-- validator icons use the week 6 mouseover swap -->
+            <div class="validators">
+                <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fdhtml.html" target="_blank" rel="noopener" title="Validate this page's HTML">
+                    <img id="htmlvalid" src="images/html5-icon_small_blue.png" alt="W3C HTML validator" width="40" height="40"
+                        onmouseover="change('htmlvalid','images/html5-icon_small_orange.png')"
+                        onmouseout="change('htmlvalid','images/html5-icon_small_blue.png')">
+                </a>
+                <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2Fdhtml.html" target="_blank" rel="noopener" title="Validate this page's CSS">
+                    <img id="cssvalid" src="images/css-validator-icon_transparent_black_and_white.png" alt="W3C CSS validator" width="40" height="40"
+                        onmouseover="change('cssvalid','images/css-validator-icon_transparent_black_and_white_over.png')"
+                        onmouseout="change('cssvalid','images/css-validator-icon_transparent_black_and_white.png')">
+                </a>
+            </div>
+        </footer>
+
+    </body>
+</html>
