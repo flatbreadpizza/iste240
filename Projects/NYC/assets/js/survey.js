@@ -8,7 +8,7 @@ function toISODate(d) {
   return d.getFullYear() + "-" + m + "-" + day;
 }
 
-// red border and background on a field that needs fixing
+// red box on a field that needs fixing
 function markField(el, ok) {
   if (ok) {
     el.classList.remove("invalid");
@@ -21,7 +21,7 @@ function validateForm() {
 "use strict";
 var isvalid = true;
 
-  // fix from Exercise 3: a field that passes no longer sets isvalid back to true
+  // fixed from Exercise 3, a field that passes doesn't set isvalid back to true
   var name = document.getElementById("visitorName");
   if (name.value.trim() == '') {
     markField(name, false);

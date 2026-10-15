@@ -1,5 +1,5 @@
 
-// mobile menu, same idea as the other pages
+// mobile menu
 function myFunction() {
   var x = document.getElementById("site-nav");
   if (x.className === "site-nav") {
@@ -51,7 +51,7 @@ function change(id, img)
     document.getElementById(id).src = img;
 }
 
-// thank you page, survey-mail.php adds ?name= to the address
+// thank you page, shows the name from the survey
 var thanksName = document.getElementById("thanks-name");
 if (thanksName) {
     var visitor = new URLSearchParams(window.location.search).get("name");

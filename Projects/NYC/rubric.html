@@ -13,14 +13,15 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
+        <link rel="stylesheet" href="assets/css/tables.css">
     </head>
     <body>
-        <!-- home button back to my ISTE 240 homepage -->
+        <!-- home button -->
         <a class="home-btn" href="../../index.html" aria-label="Home" title="Home">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
         </a>
 
-        <!-- mobile menu, the button sits in the top right corner on phones -->
+        <!-- mobile menu -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
@@ -104,7 +105,7 @@
                             <td data-label="Category">Responsive Design and Media Queries</td>
                             <td data-label="Points">10</td>
                             <td data-label="How it is met">The CSS starts with the phone layout and uses media queries at 600px, 760px and 1100px. On phones the menu turns into a button in the corner, photos stack under the text, and the tables turn into stacked boxes. On bigger screens photos float next to the text.</td>
-                            <td data-label="Where to find it">assets/css/styles.css, media queries at the bottom</td>
+                            <td data-label="Where to find it">the media queries at the bottom of each CSS file</td>
                         </tr>
                         <tr>
                             <td data-label="Category">HTML5 Implementation</td>
@@ -115,8 +116,8 @@
                         <tr>
                             <td data-label="Category">CSS3 Layout and Styling</td>
                             <td data-label="Points">8</td>
-                            <td data-label="How it is met">All the styling is in one external stylesheet. It uses CSS variables for the colors and font sizes, flexbox, grid, transitions and a keyframe fade for the slideshow.</td>
-                            <td data-label="Where to find it">assets/css/styles.css; footer "Validate CSS" link</td>
+                            <td data-label="How it is met">All the styling is in external stylesheets. styles.css has everything every page shares, and home.css, survey.css and tables.css only load on the pages that need them. They use CSS variables for the colors and font sizes, flexbox, grid, transitions and a keyframe fade for the slideshow.</td>
+                            <td data-label="Where to find it">assets/css (styles.css, home.css, survey.css, tables.css); footer "Validate CSS" link</td>
                         </tr>
                         <tr>
                             <td data-label="Category">JavaScript Slideshow</td>
@@ -157,7 +158,7 @@
                         <tr>
                             <td data-label="Category">Code Quality and Professionalism</td>
                             <td data-label="Points">3</td>
-                            <td data-label="How it is met">All my files use the same indentation and have my name at the top. The CSS is grouped into commented sections, and the JavaScript has comments on each part. The shared code is in main.js and the survey checks are in survey.js.</td>
+                            <td data-label="How it is met">All my files use the same indentation, and my name is at the top of every page. The CSS is split into files by page and grouped into commented sections, and the JavaScript has comments on each part. The shared code is in main.js and the survey checks are in survey.js.</td>
                             <td data-label="Where to find it">All files in Projects/NYC</td>
                         </tr>
                     </tbody>
