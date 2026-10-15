@@ -1,13 +1,10 @@
 <?php
-/*****************************************************************************
-    survey-mail.php   PHP
-    Ricky Bills - ISTE240 Individual Project Part 1 - My New York
-    my Exercise 3 mailer (ass3mail.php), updated for New York
-*****************************************************************************/
+// Ricky Bills
+// my Exercise 3 mailer (ass3mail.php), updated for New York
 
 $recipients = 'rdb9783@rit.edu, RITISTprofessor@gmail.com';
 
-// nothing was sent, someone opened this page without the form
+// someone opened this page without filling out the form
 if (!isset($_POST['visitorName']) || trim($_POST['visitorName']) == '') {
     header('Location: survey.html');
     exit;
