@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Visitor Survey | My New York</title>
+        <title>Ricky Bills &gt; My New York &gt; Visitor Survey</title>
         <meta name="description" content="Tell Ricky Bills about your visit to New York.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,11 +36,11 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
-                        <li><a href="survey.html" aria-current="page">Survey</a></li>
+                        <li><a href="survey.html" class="active">Survey</a></li>
                         <li><a href="references.html">References</a></li>
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
@@ -50,11 +53,11 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Survey</li>
+                        <li>Survey</li>
                     </ol>
                 </nav>
                 <h1>Visitor Survey</h1>
-                <p>Been to New York? This quick survey takes about a minute and helps me learn what visitors love most.</p>
+                <p>Been to New York? This quick survey takes about a minute and helps me learn what visitors love most about the city.</p>
             </div>
         </header>
 
@@ -62,82 +65,71 @@
             <section class="content-section">
                 <h2>Tell me about your visit</h2>
 
-                <!-- updated Exercise 3: survey-mail.php emails every response to several recipients -->
-                <form id="survey-form" class="survey-form" action="survey-mail.php" method="post" novalidate>
+                <!-- my Exercise 3 survey, updated for New York -->
+                <form id="survey-form" class="survey-form" action="survey-mail.php" method="post" onsubmit="return validateForm();" novalidate>
 
                     <p class="form-note"><span class="star">*</span> marks a field you must fill in.</p>
 
-                    <div class="form-errors" id="form-errors" tabindex="-1" hidden>
-                        <p>Please fix the following:</p>
-                        <ul></ul>
-                    </div>
-
                     <div class="field">
                         <label for="visitorName">Your name <span class="star">*</span></label>
-                        <input type="text" id="visitorName" name="visitorName" maxlength="60" autocomplete="name" required>
-                    </div>
-
-                    <div class="field">
-                        <label for="visitorEmail">Your email</label>
-                        <input type="email" id="visitorEmail" name="visitorEmail" maxlength="100" autocomplete="email" aria-describedby="visitorEmailHint">
-                        <span class="hint" id="visitorEmailHint">Only needed if you want a copy of your answers.</span>
+                        <input type="text" id="visitorName" name="visitorName" maxlength="60" placeholder="e.g. Lady Liberty">
                     </div>
 
                     <div class="field">
                         <label for="groupSize">How many people were in your group? <span class="star">*</span></label>
-                        <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1" aria-describedby="groupSizeHint" required>
-                        <span class="hint" id="groupSizeHint">Groups of 1 to 10 people.</span>
+                        <input type="number" id="groupSize" name="groupSize" min="1" max="10" step="1" value="1">
+                        <span class="hint">Groups of 1 to 10 people.</span>
                     </div>
 
                     <div class="field">
                         <label for="visitDate">When did you visit? <span class="star">*</span></label>
-                        <input type="date" id="visitDate" name="visitDate" aria-describedby="visitDateHint" required>
-                        <span class="hint" id="visitDateHint">Pick a day before today.</span>
+                        <input type="date" id="visitDate" name="visitDate">
+                        <span class="hint">Pick a day before today; this survey is for trips you have already taken.</span>
                     </div>
 
                     <fieldset class="field-group">
-                        <legend class="group-title">Favorite place <span class="star">*</span></legend>
-                        <div class="choice-group" id="placeGroup">
-                            <label class="choice" for="p-manhattan">
-                                <input type="radio" id="p-manhattan" name="place" value="Manhattan">
-                                <span>Manhattan</span>
+                        <legend class="group-title">Favorite activity <span class="star">*</span></legend>
+                        <div class="choice-group" id="activityGroup">
+                            <label class="choice" for="actTimesSquare">
+                                <input type="radio" id="actTimesSquare" name="activity" value="Seeing the lights and characters in Times Square">
+                                <span>Seeing the lights and characters in Times Square</span>
                             </label>
-                            <label class="choice" for="p-brooklyn">
-                                <input type="radio" id="p-brooklyn" name="place" value="Brooklyn">
-                                <span>Brooklyn</span>
+                            <label class="choice" for="actNintendo">
+                                <input type="radio" id="actNintendo" name="activity" value="Shopping at Nintendo New York">
+                                <span>Shopping at Nintendo New York</span>
                             </label>
-                            <label class="choice" for="p-long-island">
-                                <input type="radio" id="p-long-island" name="place" value="Long Island">
-                                <span>Long Island</span>
+                            <label class="choice" for="actLiberty">
+                                <input type="radio" id="actLiberty" name="activity" value="Taking the ferry to the Statue of Liberty">
+                                <span>Taking the ferry to the Statue of Liberty</span>
                             </label>
-                            <label class="choice" for="p-elsewhere">
-                                <input type="radio" id="p-elsewhere" name="place" value="Somewhere else in New York">
-                                <span>Somewhere else in New York</span>
+                            <label class="choice" for="actSugar">
+                                <input type="radio" id="actSugar" name="activity" value="Eating at the Sugar Factory">
+                                <span>Eating at the Sugar Factory</span>
+                            </label>
+                            <label class="choice" for="actEmpire">
+                                <input type="radio" id="actEmpire" name="activity" value="Looking up at the Empire State Building">
+                                <span>Looking up at the Empire State Building</span>
+                            </label>
+                            <label class="choice" for="actBridge">
+                                <input type="radio" id="actBridge" name="activity" value="Seeing the Brooklyn Bridge from DUMBO">
+                                <span>Seeing the Brooklyn Bridge from DUMBO</span>
                             </label>
                         </div>
                     </fieldset>
 
                     <div class="field">
-                        <label for="rating">How would you rate your trip? (0 to 10)</label>
+                        <label for="rating">How would you rate New York? (0 to 10)</label>
                         <div class="rating-row">
+                            <span>0</span>
                             <input type="range" id="rating" name="rating" min="0" max="10" step="1" value="5">
-                            <output class="rating-value" id="ratingValue" for="rating">5</output>
+                            <span>10</span>
                         </div>
                     </div>
 
                     <div class="field">
-                        <label for="comments">Anything else you want to share?</label>
-                        <textarea id="comments" name="comments" rows="4" maxlength="1000"></textarea>
-                    </div>
-
-                    <div class="field">
-                        <label class="check-row" for="multipleVisits">
-                            <input type="checkbox" id="multipleVisits" name="multipleVisits" value="yes">
-                            <span>I have visited New York more than once</span>
-                        </label>
-                        <label class="check-row" for="sendCopy">
-                            <input type="checkbox" id="sendCopy" name="sendCopy" value="yes">
-                            <span>Email me a copy of my answers</span>
+                        <label class="choice" for="multipleVisits">
+                            <input type="checkbox" id="multipleVisits" name="multipleVisits" value="I have visited New York City MULTIPLE times.">
+                            <span>I have previously visited New York City multiple times</span>
                         </label>
                     </div>
 
@@ -158,7 +150,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -167,8 +159,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsurvey.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsurvey.html" target="_blank" rel="noopener">Validate CSS</a>

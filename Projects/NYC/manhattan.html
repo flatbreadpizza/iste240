@@ -1,39 +1,42 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Manhattan | My New York</title>
-        <meta name="description" content="Ricky Bills' guide to Manhattan: where he went, what he saw and what he recommends.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York &gt; Manhattan</title>
+        <meta name="description" content="Manhattan on our family trip: the best spot for food, fun, and shopping, and where we stayed by Times Square.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
                 <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="manhattan.html" aria-current="page">Manhattan</a></li>
+                        <li><a href="manhattan.html" class="active">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -50,74 +53,73 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Manhattan</li>
+                        <li>Manhattan</li>
                     </ol>
                 </nav>
                 <h1>Manhattan</h1>
-                <p class="todo">TODO: intro &mdash; a touristy Midtown trip: when you went and why.</p>
+                <p class="lead">The best spot for food, fun, and shopping!</p>
+                <p>I spent most of my family trip in Manhattan with my mom and grandparents, staying right by Times Square.</p>
             </div>
         </header>
 
         <main id="main">
-            <section class="content-section" id="my-manhattan">
-                <h2>My time in Manhattan</h2>
+            <section class="content-section" id="our-manhattan">
+                <h2>Our family in Manhattan</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/my-manhattan.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of Midtown Manhattan" width="800" height="600" loading="lazy">
-                    <figcaption>Midtown Manhattan. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/skyline-from-weehawken.jpg" alt="The Manhattan skyline and the Hudson Yards towers seen across a bus lot in Weehawken, New Jersey, under a blue sky" width="1200" height="900" loading="lazy">
+                    <figcaption>Our first look at the skyline, from Weehawken, New Jersey. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: when you went, who you were with, and your first impression of Midtown.</p>
-                <p class="todo">TODO: why you leaned into the touristy side of the city, and whether you'd recommend that to a first-timer.</p>
+                <p>I went in March 2021 with my mom and my grandparents.</p>
+                <p>Everyone in my family loved the skyline! We also took a trip to the Micro Center nearby.</p>
+                <p>Almost everything is within walking distance or a short subway ride, including Broadway shows, the big stores on Fifth Avenue, and restaurants from all over the world.</p>
             </section>
 
-            <section class="content-section" id="where-i-stayed">
-                <h2>Where I stayed: InterContinental Times Square</h2>
-                <p class="todo">TODO: what the hotel was like &mdash; the room, the view, the lobby, the staff.</p>
-                <p class="todo">TODO: why the location (West 44th Street, a block from Times Square) worked so well for a first trip.</p>
-                <p class="todo">TODO: would you stay there again? Who is it right for?</p>
+            <section class="content-section" id="where-we-stayed">
+                <h2>Where we stayed</h2>
+                <p>We stayed at the InterContinental Times Square on West 44th Street, a block from Times Square. The rooms, the view and a tip on keeping the cost down are on the <a href="hotel.html">Our Hotel</a> page.</p>
+            </section>
+
+            <section class="content-section" id="manhattan-food">
+                <h2>Food</h2>
+                <p>Manhattan was close to so many different food spots. I ate everything: seafood, street cart food, and food from so many different cultures.</p>
+                <p>The <a href="food.html#sugar-factory">Sugar Factory</a> was the one place my family really wanted to go to.</p>
+                <p>More on the <a href="food.html">Food page</a>.</p>
+            </section>
+
+            <section class="content-section" id="times-square">
+                <h2>Fun: Times Square</h2>
+                <figure class="photo">
+                    <img src="assets/images/photos/times-square-performers.jpg" alt="Costumed street performers dressed as Bumblebee and Batman with visitors in Times Square, in front of Forever 21" width="1200" height="900" loading="lazy">
+                    <figcaption>Costumed characters working the crowd in Times Square. Photo: Ricky Bills.</figcaption>
+                </figure>
+                <p>Times Square really never sleeps. There is always someone performing on the street, a food cart calling you over, or someone selling something. It can be a bit overwhelming at times, especially with a group that doesn't quite agree on everything.</p>
+                <p>The city is not as dangerous as people make it out to be; there is a huge police presence, although there is always a bit of minor panhandling.</p>
+            </section>
+
+            <section class="content-section" id="nintendo-new-york">
+                <h2>Shopping: Nintendo New York</h2>
+                <p>I absolutely nerded out in the Nintendo store and got my beloved Snorlax plush, which I still have with me to this day. It was honestly a dream come true.</p>
+                <p>There are a lot more big stores right outside on Fifth Avenue, and Rockefeller Center has shops and restaurants on its lower level.</p>
                 <div class="photo-pair">
                     <figure>
-                        <img src="assets/images/photos/intercontinental-exterior.jpg" alt="The front entrance of the InterContinental New York Times Square on West 44th Street, with its glass tower rising above" width="720" height="960" loading="lazy">
-                        <figcaption>The InterContinental's entrance on West 44th Street. Photo: <a href="https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square_2023_jeh.jpg">Jim.henderson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.</figcaption>
+                        <img src="assets/images/photos/nintendo-link-statue.jpg" alt="A life-size statue of Link from The Legend of Zelda, holding a sword and shield, inside the Nintendo New York store" width="900" height="1200" loading="lazy">
+                        <figcaption>The life-size Link statue at Nintendo New York. Photo: Ricky Bills.</figcaption>
                     </figure>
                     <figure>
-                        <img src="assets/images/photos/intercontinental-tower.jpg" alt="The InterContinental New York Times Square's glass tower seen from the street against a cloudy sky" width="720" height="960" loading="lazy">
-                        <figcaption>The hotel's glass tower. Photo: <a href="https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square.jpg">DestinationFearFan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.</figcaption>
+                        <img src="assets/images/photos/nintendo-captain-falcon-helmet.jpg" alt="Captain Falcon's red helmet from F-Zero in a display case at Nintendo New York, in front of a window onto the street" width="900" height="1200" loading="lazy">
+                        <figcaption>Captain Falcon's helmet on display upstairs. Photo: Ricky Bills.</figcaption>
                     </figure>
                 </div>
             </section>
 
-            <section class="content-section" id="times-square">
-                <h2>Times Square</h2>
-                <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/times-square.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of Times Square" width="800" height="600" loading="lazy">
-                    <figcaption>Times Square. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: what Times Square is like when you are staying right next to it &mdash; day versus night.</p>
-                <p class="todo">TODO: an honest tip for handling the crowds.</p>
-            </section>
-
-            <section class="content-section" id="nintendo-new-york">
-                <h2>Nintendo New York</h2>
-                <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/nintendo-new-york.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of The Nintendo New York store" width="800" height="600" loading="lazy">
-                    <figcaption>The Nintendo New York store. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: what the Nintendo store was like and what you saw or bought.</p>
-                <p class="todo">TODO: tip &mdash; it's at Rockefeller Center, so pair it with the tree (see the Sights page).</p>
-            </section>
-
             <section class="content-section" id="manhattan-tips">
-                <h2>My tips for Manhattan</h2>
+                <h2>Tips for Manhattan with family</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/manhattan-tips.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of Manhattan" width="800" height="600" loading="lazy">
-                    <figcaption>Manhattan. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/seventh-avenue-44th.jpg" alt="Seventh Avenue at West 44th Street in Times Square, lined with Broadway billboards, with a city bus and crowds on the sidewalk" width="900" height="1200" loading="lazy">
+                    <figcaption>Seventh Avenue at West 44th Street, a block from the hotel. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: practical advice from your trip (getting around, timing, money).</p>
-                <p class="todo">TODO: anything you would do differently next time.</p>
+                <p>Get used to the subway and a <strong>lot</strong> of walking; in one day I walked 13 miles. The city can be expensive: if you Uber, order out, and are afraid to try something because it looks weird or is too cheap, you'll burn a hole in your wallet. Budget <strong>specifically</strong> for money to spend on whatever you'd like, so you don't regret not getting something or missing out.</p>
+                <p>Next time, I would like to do more with my family as a group. A lot of the walking left the older folks in my group a bit winded.</p>
             </section>
         </main>
 
@@ -130,7 +132,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -139,8 +141,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fmanhattan.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fmanhattan.html" target="_blank" rel="noopener">Validate CSS</a>

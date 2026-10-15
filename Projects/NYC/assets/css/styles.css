@@ -1,64 +1,44 @@
 /*****************************************************************************
-    styles.css - My New York: Manhattan, Brooklyn & Long Island
-    Ricky Bills - ISTE240 Individual Project Part 1 (Midterm)
-
-    One stylesheet for every page. Written mobile first: the base rules are
-    the phone layout, and the media queries at the bottom of the file add the
-    tablet (600px, 760px) and desktop (1100px) layouts.
-
-    Contents
-        1. design tokens
-        2. base elements
-        3. header + global navigation
-        4. page hero + breadcrumbs
-        5. content sections, photos, TODO placeholders
-        6. home page: place map rollover
-        7. slideshow
-        8. explore cards
-        9. survey form (Exercise 3)
-       10. tables (references + rubric)
-       11. footer + back to top
-       12. media queries
+    styles.css   CSS
+    Ricky Bills - ISTE240 Individual Project Part 1 - My New York
 *****************************************************************************/
 
 
-/* ---------- 1. design tokens ---------- */
+/* colors, fonts and sizes */
 :root {
-    --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Righteous', Impact, sans-serif;
+    --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
 
-    /* phone type scale, bumped up in the tablet/desktop queries */
+    /* mobile scale, ratio 1.2 */
     --step-0: 1rem;
     --step-1: 1.2rem;
-    --step-2: 1.5rem;
-    --step-3: 2rem;
+    --step-2: 1.44rem;
+    --step-3: 1.728rem;
 
-    /* palette: city-night ink, taxi yellow, subway blue */
-    --ink: #14171c;
-    --ink-soft: #2b3038;
-    --paper: #f6f5f1;
-    --card: #ffffff;
-    --line: #d8d5cb;
-    --taxi: #ffc72c;
-    --taxi-strong: #e5a900;
-    --taxi-wash: #fff8e1;
-    --link: #0039a6;
-    --link-hover: #002670;
-    --text: #1c1f24;
-    --text-dim: #4a4f57;
-    --text-on-ink: #f6f5f1;
-    --text-on-ink-dim: #c3c7ce;
-    --error: #b3261e;
-    --error-wash: #fde8e7;
+    /* site palette: orange on black, same as my homepage */
+    --color-bg: #14100c;
+    --color-surface: #221a12;
+    --color-accent: #ff8c00;
+    --color-accent-strong: #cc5500;
+    --color-text: #f5ede0;
+    --color-text-dim: #cbb89c;
 
-    --focus-ring: 0 0 0 3px var(--taxi), 0 0 0 5px var(--ink);
+    /* borders and form errors */
+    --color-line: #4a3a28;
+    --color-error: #ff7b6b;
+    --color-error-wash: #3a1712;
+
+    --focus-ring: 0 0 0 3px var(--color-text), 0 0 0 5px var(--color-bg);
     --content-max: 1100px;
     --gutter: 1rem;
-    --radius: 6px;
+    --section-pad: 1.25rem;
+
+    /* dark date picker */
+    color-scheme: dark;
 }
 
 
-/* ---------- 2. base elements ---------- */
+/* base */
 *,
 *::before,
 *::after {
@@ -66,7 +46,7 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    background-color: var(--color-bg);
 }
 
 body {
@@ -74,11 +54,11 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--paper);
-    color: var(--text);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-body);
     font-size: var(--step-0);
-    line-height: 1.65;
+    line-height: 1.6;
     overflow-wrap: break-word;
 }
 
@@ -89,59 +69,43 @@ img {
 }
 
 a {
-    color: var(--link);
+    color: var(--color-accent);
 }
 
 a:hover {
-    color: var(--link-hover);
+    color: var(--color-text);
 }
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+input:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
 }
 
+/* Righteous only has one weight */
 h1,
 h2,
 h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
 }
 
-/* keep anchor targets from hiding under the sticky header */
+/* so links to a section don't land under the sticky header */
 [id] {
     scroll-margin-top: 6rem;
 }
 
-.skip-link {
-    position: absolute;
-    left: -999px;
-    top: 0;
-    z-index: 2000;
-    padding: 0.5rem 1rem;
-    background-color: var(--taxi);
-    color: var(--ink);
-    font-weight: 700;
-}
 
-.skip-link:focus {
-    left: 1rem;
-    top: 1rem;
-}
-
-
-/* ---------- 3. header + global navigation ---------- */
+/* header and menu */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: var(--ink);
-    border-bottom: 4px solid var(--taxi);
+    background-color: var(--color-accent);
+    border-bottom: 3px solid var(--color-accent-strong);
 }
 
 .header-inner {
@@ -155,30 +119,33 @@ h3 {
     padding: 0.5rem var(--gutter);
 }
 
+/* logo and site name, shrinks so the menu button stays in the corner */
 .brand {
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--text-on-ink);
+    color: var(--color-bg);
     text-decoration: none;
 }
 
 .brand:hover {
-    color: var(--taxi);
+    color: var(--color-bg);
 }
 
 .brand img {
     width: 44px;
     height: 44px;
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
 }
 
 .brand-name {
     font-family: var(--font-display);
     font-size: var(--step-2);
-    font-weight: 700;
     line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
 .brand-tag {
@@ -186,31 +153,29 @@ h3 {
     margin-top: 0.2rem;
     font-family: var(--font-body);
     font-size: 0.75rem;
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: 0.02em;
-    text-transform: none;
-    color: var(--text-on-ink-dim);
 }
 
-/* hamburger button, top-right corner on phones and tablets */
+/* menu button, top right on phones and tablets */
 .menu-toggle {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.55rem 0.8rem;
     border: 0;
-    border-radius: var(--radius);
-    background-color: var(--taxi);
-    color: var(--ink);
+    background-color: var(--color-bg);
+    color: var(--color-accent);
     font-family: var(--font-display);
     font-size: var(--step-0);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .menu-toggle:hover {
-    background-color: var(--text-on-ink);
+    background-color: var(--color-accent-strong);
+    color: var(--color-text);
 }
 
 .menu-toggle svg {
@@ -238,43 +203,72 @@ h3 {
 
 .site-nav a {
     display: block;
-    padding: 0.7rem 0.75rem;
-    border-top: 1px solid var(--ink-soft);
-    color: var(--text-on-ink);
+    padding: 14px 16px;
+    border-top: 1px solid var(--color-accent-strong);
+    color: var(--color-bg);
     font-family: var(--font-display);
     font-size: var(--step-1);
-    letter-spacing: 0.03em;
     text-decoration: none;
-    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .site-nav a:hover {
-    background-color: var(--ink-soft);
-    color: var(--taxi);
+    background-color: var(--color-accent-strong);
+    color: var(--color-text);
 }
 
-.site-nav a[aria-current="page"] {
-    background-color: var(--taxi);
-    color: var(--ink);
+.site-nav a.active {
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+}
+
+/* home button back to my ISTE 240 homepage */
+.home-btn {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-btn:hover {
+    background-color: var(--color-accent-strong);
+    color: var(--color-bg);
+    transform: scale(1.08);
+}
+
+.home-btn svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: currentColor;
 }
 
 
-/* ---------- 4. page hero + breadcrumbs ---------- */
+/* page title and breadcrumbs */
 .page-hero {
-    background-color: var(--ink);
-    color: var(--text-on-ink);
+    background-color: var(--color-bg);
+    color: var(--color-text);
 }
 
 .page-hero-inner {
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 1.5rem var(--gutter) 2rem;
+    padding: 1.5rem var(--gutter) 1rem;
 }
 
 .page-hero h1 {
     margin: 0.25rem 0 0.75rem;
     font-size: var(--step-3);
-    text-transform: uppercase;
 }
 
 .page-hero h1::after {
@@ -283,21 +277,28 @@ h3 {
     width: 4rem;
     height: 5px;
     margin-top: 0.6rem;
-    background-color: var(--taxi);
+    background-color: var(--color-accent);
 }
 
 .page-hero p {
     max-width: 65ch;
     margin: 0;
-    color: var(--text-on-ink-dim);
+    color: var(--color-text-dim);
+}
+
+/* line under the page title */
+.page-hero p.lead {
+    margin-bottom: 0.75rem;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
 }
 
 .eyebrow {
     margin: 0;
-    color: var(--taxi);
+    color: var(--color-accent);
     font-family: var(--font-display);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
 .breadcrumb ol {
@@ -308,51 +309,54 @@ h3 {
     margin: 0;
     padding: 0;
     font-size: 0.875rem;
-    color: var(--text-on-ink-dim);
+    color: var(--color-text-dim);
 }
 
 .breadcrumb li + li::before {
     content: "/";
     margin-right: 0.25rem;
-    color: var(--taxi);
+    color: var(--color-accent);
 }
 
 .breadcrumb a {
-    color: var(--text-on-ink);
+    color: var(--color-text);
 }
 
 .breadcrumb a:hover {
-    color: var(--taxi);
+    color: var(--color-accent);
 }
 
 
-/* ---------- 5. content sections, photos, TODO placeholders ---------- */
+/* content sections */
 main {
     flex: 1;
     width: 100%;
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 2rem var(--gutter) 1rem;
+    padding: 1rem var(--gutter);
 }
 
+/* same box as .info-block on my homepage */
 .content-section {
     display: flow-root;
     margin-bottom: 1.5rem;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-top: 5px solid var(--taxi);
-    border-radius: var(--radius);
-    background-color: var(--card);
+    padding: var(--section-pad);
+    border: 3px solid var(--color-accent);
+    background-color: var(--color-surface);
 }
 
 .content-section h2 {
-    margin: 0 0 0.75rem;
+    margin: calc(-1 * var(--section-pad)) calc(-1 * var(--section-pad)) 1rem;
+    padding: 12px var(--section-pad);
+    border-bottom: 2px solid var(--color-accent-strong);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
     font-size: var(--step-2);
-    text-transform: uppercase;
 }
 
 .content-section h3 {
     margin: 1.25rem 0 0.5rem;
+    color: var(--color-accent);
     font-size: var(--step-1);
 }
 
@@ -371,333 +375,212 @@ main {
 
 .photo img {
     width: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 2px solid var(--color-line);
 }
 
 .photo figcaption {
     margin-top: 0.4rem;
     font-size: 0.875rem;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
 }
 
-/* two credited photos side by side under a section's text */
-.photo-pair {
+/* two or three photos in a row */
+.photo-pair,
+.photo-grid {
+    clear: both;
     display: grid;
     gap: 1rem;
-    max-width: 44rem;
     margin-top: 1.25rem;
 }
 
-.photo-pair figure {
+.photo-pair {
+    max-width: 44rem;
+}
+
+.photo-pair figure,
+.photo-grid figure {
     margin: 0;
 }
 
-.photo-pair img {
+.photo-pair img,
+.photo-grid img {
     width: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 2px solid var(--color-line);
 }
 
-.photo-pair figcaption,
-.credit {
-    margin-top: 0.4rem;
-    font-size: 0.8rem;
-    color: var(--text-dim);
-}
-
-/* dashed box marking writing that still needs to be done; delete the
-   class (and the prompt) once your own paragraph is in place */
-p.todo,
-li.todo {
-    display: flow-root;
-    padding: 0.75rem 1rem;
-    border: 2px dashed var(--taxi-strong);
-    border-radius: var(--radius);
-    background-color: var(--taxi-wash);
-    color: var(--text);
-    font-style: italic;
-}
-
-
-/* ---------- 6. home page: place map rollover ---------- */
-.map-layout {
-    display: grid;
-    gap: 1.25rem;
-}
-
-.nyc-map {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-}
-
-.nyc-map .water {
-    fill: #cfe3f2;
-}
-
-.nyc-map .mainland {
-    fill: #e4e2db;
-}
-
-/* map text sizes are in viewBox units; the map shrinks on phones, so
-   these are larger than they look on desktop */
-.nyc-map .map-note {
-    fill: #5d626b;
-    font-family: var(--font-body);
-    font-size: 15px;
-    letter-spacing: 0.15em;
-}
-
-/* parts of the city not covered by the guide, drawn for context only */
-.nyc-map .context polygon {
-    fill: #ecebe6;
-    stroke: #a3a7ae;
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-}
-
-.nyc-map .context text {
-    fill: #5d626b;
-    font-family: var(--font-body);
-    font-size: 15px;
-    letter-spacing: 0.1em;
-    text-anchor: middle;
-}
-
-.nyc-map .place polygon {
-    fill: #fdfcf9;
-    stroke: var(--ink);
-    stroke-width: 2;
-    stroke-linejoin: round;
-    transition: fill 0.2s ease;
-}
-
-.nyc-map .place text {
-    fill: var(--ink);
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-anchor: middle;
-    pointer-events: none;
-}
-
-.nyc-map .place .label-sm {
-    font-size: 16px;
-}
-
-.nyc-map .place:focus {
-    outline: none;
-}
-
-.nyc-map .place:hover polygon,
-.nyc-map .place:focus polygon,
-.nyc-map .place.is-active polygon {
-    fill: var(--taxi);
-}
-
-.nyc-map .place:focus polygon {
-    stroke-width: 4;
-}
-
-.map-preview {
-    margin: 0;
-}
-
-.map-preview img {
-    width: 100%;
+/* same shape so the captions line up */
+.photo-grid img {
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: 50% 75%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
 }
 
-.map-preview figcaption {
-    margin-top: 0.75rem;
-}
-
-.map-preview h3 {
-    margin: 0 0 0.25rem;
-    font-size: var(--step-1);
-    text-transform: uppercase;
-}
-
-.map-preview p {
-    margin: 0;
-    color: var(--text-dim);
-}
-
-.map-preview p.credit {
-    margin-top: 0.25rem;
-    font-size: 0.8rem;
-}
-
-.place-list {
-    display: grid;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-}
-
-.place-list li {
-    padding: 0.5rem 0.75rem;
-    border-left: 5px solid var(--line);
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.place-list li.is-active {
-    border-left-color: var(--taxi);
-    background-color: var(--taxi-wash);
-}
-
-.place-list a {
-    font-weight: 700;
-}
-
-
-/* ---------- 7. slideshow ---------- */
-/* layout follows the in-class sample: photo floated left, centered
-   underlined title, text wrapping around the photo, light frame top/left */
-.slideshow {
-    position: relative;
-    padding: 1.25rem;
-    border-top: 6px solid #e4e2db;
-    border-left: 6px solid #e4e2db;
-    background-color: var(--card);
-}
-
-.slide {
-    display: flow-root;
-}
-
-/* without JavaScript every slide just stacks; with it, one shows at a time */
-.slide + .slide {
-    margin-top: 2rem;
-}
-
-.slideshow.js-ready .slide {
-    display: none;
+.content-section h3 + .photo-grid {
     margin-top: 0;
 }
 
-.slideshow.js-ready .slide.is-active {
-    display: flow-root;
-    animation: slide-fade 0.8s ease;
+.content-section .photo-grid + h3,
+.content-section .photo-pair + h3 {
+    clear: both;
 }
 
-/* every slide image is cropped to the same 4:3 box so the slideshow
-   doesn't jump in height between slides */
-.slide img {
+.photo-pair figcaption,
+.photo-grid figcaption,
+.credit {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+}
+
+/* tip box */
+.tip {
+    display: flow-root;
+    padding: 0.75rem 1rem;
+    border-left: 5px solid var(--color-accent);
+    background-color: var(--color-bg);
+}
+
+.tip strong {
+    color: var(--color-accent);
+}
+
+
+/* map mouseover */
+.map-rollover {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--color-line);
+}
+
+/* let the text use the space next to the map */
+.content-section .map-rollover ~ p {
+    max-width: none;
+}
+
+
+/* Slideshow container */
+.slideshow-container {
+    position: relative;
+    padding: 1rem 2.75rem;
+    border-top: 6px solid var(--color-line);
+    border-left: 6px solid var(--color-line);
+    background-color: var(--color-bg);
+}
+
+.mySlides {
+    display: none;
+}
+
+/* contain so portrait photos don't get cropped */
+.mySlides img {
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 50% 75%;
+    object-fit: contain;
+    background-color: var(--color-surface);
     margin-bottom: 1rem;
 }
 
-.slide p.credit {
-    clear: both;
-    margin: 0;
-}
-
-.slide h3 {
+.mySlides h3 {
     margin: 0 0 0.75rem;
     font-size: var(--step-2);
     text-align: center;
     text-decoration: underline;
-    text-decoration-color: var(--taxi);
+    text-decoration-color: var(--color-accent);
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
 }
 
-.slide p {
+/* let the text use the space next to the photo */
+.content-section .mySlides p {
+    max-width: none;
     margin: 0 0 1rem;
 }
 
-.slide-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
+.mySlides p.credit {
+    clear: both;
+    margin: 0;
 }
 
-.slide-controls[hidden] {
-    display: none;
+.numbertext {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 8px 12px;
+    color: #f2f2f2;
+    font-size: 12px;
 }
 
-.slide-btn {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    border-radius: 50%;
-    background-color: var(--ink);
-    color: var(--taxi);
-    font-size: 1.25rem;
-    line-height: 1;
+/* Next & previous buttons */
+.prev,
+.next {
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px 12px;
+    border: 0;
+    background-color: transparent;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
 }
 
-.slide-btn:hover {
-    background-color: var(--taxi);
-    color: var(--ink);
+.prev {
+    left: 0;
+}
+
+/* Position the "next button" to the right */
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
 }
 
 .slide-dots {
-    display: flex;
-    gap: 0.1rem;
-}
-
-/* big tap target, small visible dot */
-.slide-dot {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-}
-
-.slide-dot::before {
-    content: "";
-    width: 0.85rem;
-    height: 0.85rem;
-    border: 2px solid var(--ink);
-    border-radius: 50%;
-    transition: background-color 0.2s ease;
-}
-
-.slide-dot:hover::before,
-.slide-dot.is-active::before {
-    background-color: var(--taxi);
-}
-
-.slide-count {
-    min-width: 3.5rem;
-    font-size: 0.875rem;
-    color: var(--text-dim);
+    margin-top: 1rem;
     text-align: center;
 }
 
-@keyframes slide-fade {
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 4px;
+    padding: 0;
+    border: 0;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.active,
+.dot:hover {
+    background-color: var(--color-accent);
+}
+
+/* Fading animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
     from { opacity: 0.4; }
     to { opacity: 1; }
 }
 
 
-/* ---------- 8. explore cards ---------- */
+/* page cards on the home page */
 .card-grid {
     display: grid;
     gap: 1rem;
@@ -708,15 +591,8 @@ li.todo {
 
 .card {
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background-color: var(--card);
-    transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.card:hover {
-    border-color: var(--taxi-strong);
-    transform: translateY(-2px);
+    border: 2px solid var(--color-accent);
+    background-color: var(--color-bg);
 }
 
 .card a {
@@ -730,30 +606,39 @@ li.todo {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: 50% 75%;
+    object-position: 50% 40%;
 }
 
 .card-body {
-    padding: 1rem;
+    padding: 12px 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .card h3 {
     margin: 0 0 0.4rem;
+    color: var(--color-accent);
     font-size: var(--step-1);
-    text-transform: uppercase;
-}
-
-.card a:hover h3 {
-    color: var(--link);
 }
 
 .card p {
     margin: 0;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
+}
+
+.card a:hover .card-body,
+.card a:focus-visible .card-body {
+    background-color: var(--color-accent);
+}
+
+.card a:hover h3,
+.card a:hover p,
+.card a:focus-visible h3,
+.card a:focus-visible p {
+    color: var(--color-bg);
 }
 
 
-/* ---------- 9. survey form (Exercise 3) ---------- */
+/* survey form (Exercise 3) */
 .survey-form {
     display: grid;
     gap: 1.5rem;
@@ -762,35 +647,14 @@ li.todo {
 .form-note {
     margin: 0;
     padding-bottom: 0.75rem;
-    border-bottom: 3px solid var(--taxi);
+    border-bottom: 3px solid var(--color-accent);
     font-size: 0.9rem;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
 }
 
 .star {
-    color: var(--error);
+    color: var(--color-error);
     font-weight: 700;
-}
-
-.form-errors {
-    padding: 0.75rem 1rem;
-    border: 2px solid var(--error);
-    border-radius: var(--radius);
-    background-color: var(--error-wash);
-}
-
-.form-errors[hidden] {
-    display: none;
-}
-
-.form-errors p {
-    margin: 0 0 0.25rem;
-    font-weight: 700;
-}
-
-.form-errors ul {
-    margin: 0;
-    padding-left: 1.25rem;
 }
 
 .field {
@@ -803,20 +667,16 @@ li.todo {
 }
 
 .field input[type="text"],
-.field input[type="email"],
 .field input[type="number"],
-.field input[type="date"],
-.field textarea {
+.field input[type="date"] {
     width: 100%;
     max-width: 28rem;
     padding: 0.6rem 0.75rem;
-    border: 2px solid var(--text-dim);
-    border-radius: var(--radius);
-    background-color: var(--card);
-    color: var(--text);
+    border: 2px solid var(--color-text-dim);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-body);
     font-size: var(--step-0);
-    transition: border-color 0.2s ease;
 }
 
 .field input[type="number"] {
@@ -827,20 +687,13 @@ li.todo {
     max-width: 14rem;
 }
 
-.field textarea {
-    max-width: none;
-    min-height: 7rem;
-    resize: vertical;
-}
-
-.field input:hover,
-.field textarea:hover {
-    border-color: var(--ink);
+.field input:hover {
+    border-color: var(--color-accent);
 }
 
 .hint {
     font-size: 0.875rem;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
 }
 
 .field-group {
@@ -859,68 +712,50 @@ li.todo {
     display: grid;
     gap: 0.25rem;
     padding: 0.75rem;
-    border: 2px solid var(--line);
-    border-radius: var(--radius);
+    border: 2px solid var(--color-line);
 }
 
-.choice,
-.check-row {
+.choice {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--radius);
     cursor: pointer;
 }
 
-.choice:hover,
-.check-row:hover {
-    background-color: var(--paper);
+.field > label.choice {
+    font-weight: 400;
 }
 
-.choice input,
-.check-row input {
+.choice:hover {
+    background-color: var(--color-bg);
+}
+
+.choice input {
     flex-shrink: 0;
     width: 1.2rem;
     height: 1.2rem;
     margin: 0;
-    accent-color: var(--ink);
-    cursor: pointer;
-}
-
-.choice input:checked + span {
-    font-weight: 700;
+    accent-color: var(--color-accent);
 }
 
 .rating-row {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-}
-
-.rating-row input[type="range"] {
-    flex: 1;
-    min-width: 0;
     max-width: 28rem;
-    accent-color: var(--ink);
-    cursor: pointer;
 }
 
-.rating-value {
-    min-width: 2.5rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: var(--radius);
-    background-color: var(--taxi);
-    font-weight: 700;
-    text-align: center;
+.rating-row input {
+    flex: 1;
+    accent-color: var(--color-accent);
 }
 
-/* error state wins over hover */
+/* added by survey.js */
 .field input.invalid,
-.field input.invalid:hover,
 .choice-group.invalid {
-    border-color: var(--error);
-    background-color: var(--error-wash);
+    border-color: var(--color-error);
+    background-color: var(--color-error-wash);
 }
 
 .form-actions {
@@ -928,58 +763,51 @@ li.todo {
     flex-wrap: wrap;
     gap: 0.75rem;
     padding-top: 1.25rem;
-    border-top: 2px solid var(--line);
+    border-top: 2px solid var(--color-line);
 }
 
 .btn {
     flex: 1 1 10rem;
     padding: 0.7rem 1.6rem;
-    border: 3px solid var(--ink);
-    border-radius: var(--radius);
+    border: 3px solid var(--color-accent);
     font-family: var(--font-display);
     font-size: var(--step-1);
-    letter-spacing: 0.04em;
     text-align: center;
     text-decoration: none;
-    text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
-    background-color: var(--taxi);
-    border-color: var(--taxi);
-    color: var(--ink);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
 }
 
 .btn-primary:hover {
-    background-color: var(--ink);
-    border-color: var(--ink);
-    color: var(--taxi);
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+    color: var(--color-text);
 }
 
 .btn-secondary {
     background-color: transparent;
-    color: var(--ink);
+    color: var(--color-accent);
 }
 
 .btn-secondary:hover {
-    background-color: var(--ink);
-    color: var(--text-on-ink);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
 }
 
 
-/* ---------- 10. tables (references + rubric) ---------- */
-/* phones: every row becomes a stacked card; the 760px query turns it back
-   into a normal table */
+/* references and rubric tables, rows stack on phones */
 .data-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--card);
 }
 
 .data-table caption {
     margin-bottom: 0.75rem;
+    color: var(--color-text);
     font-weight: 700;
     text-align: left;
 }
@@ -991,7 +819,8 @@ li.todo {
 .data-table tr {
     display: block;
     margin-bottom: 1rem;
-    border: 1px solid var(--ink);
+    border: 2px solid var(--color-accent);
+    background-color: var(--color-bg);
 }
 
 .data-table th,
@@ -1003,7 +832,7 @@ li.todo {
 }
 
 .data-table td + td {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--color-line);
 }
 
 .data-table td[data-label]::before {
@@ -1013,20 +842,24 @@ li.todo {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
 }
 
 .data-table a {
     word-break: break-all;
 }
 
+/* references table */
 .ref-date {
     font-family: 'Courier New', Courier, monospace;
 }
 
 .ref-thumb {
     width: 120px;
-    background-color: var(--ink);
+}
+
+.data-table .ref-thumb {
+    background-color: #000;
 }
 
 .ref-thumb img {
@@ -1036,12 +869,12 @@ li.todo {
 }
 
 .ref-thumb .no-image {
-    color: var(--text-on-ink-dim);
+    color: var(--color-text-dim);
     font-size: 0.8rem;
 }
 
 
-/* ---------- 11. footer + back to top ---------- */
+/* footer and back to top */
 .back-to-top {
     max-width: var(--content-max);
     width: 100%;
@@ -1055,9 +888,9 @@ li.todo {
 }
 
 .site-footer {
-    border-top: 4px solid var(--taxi);
-    background-color: var(--ink);
-    color: var(--text-on-ink);
+    border-top: 3px solid var(--color-accent-strong);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
 }
 
 .footer-inner {
@@ -1069,11 +902,13 @@ li.todo {
 }
 
 .site-footer a {
-    color: var(--taxi);
+    color: var(--color-bg);
+    font-weight: 700;
 }
 
 .site-footer a:hover {
-    color: var(--text-on-ink);
+    color: var(--color-bg);
+    text-decoration-thickness: 3px;
 }
 
 .footer-nav ul {
@@ -1085,10 +920,14 @@ li.todo {
     padding: 0;
 }
 
+.footer-nav a {
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
 .footer-meta {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--text-on-ink-dim);
 }
 
 .validators {
@@ -1097,25 +936,22 @@ li.todo {
     gap: 0.5rem;
 }
 
-.validators a {
+.site-footer .validators a {
     display: inline-block;
     padding: 0.3rem 0.7rem;
-    border: 2px solid var(--taxi);
-    border-radius: var(--radius);
+    border: 2px solid var(--color-bg);
     font-size: 0.875rem;
-    font-weight: 600;
     text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.validators a:hover {
-    background-color: var(--taxi);
-    color: var(--ink);
+.site-footer .validators a:hover {
+    background-color: var(--color-bg);
+    color: var(--color-accent);
 }
 
 
-/* ---------- 12. media queries ---------- */
-
-/* large phones / small tablets */
+/* large phones */
 @media (min-width: 600px) {
     .card-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1130,25 +966,26 @@ li.todo {
         grid-template-columns: 1fr 1fr;
     }
 
+    .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     .btn {
         flex: 0 1 auto;
     }
 }
 
-/* tablets */
+/* tablet */
 @media (min-width: 760px) {
     :root {
         --step-1: 1.333rem;
         --step-2: 1.777rem;
-        --step-3: 2.6rem;
+        --step-3: 2.369rem;
         --gutter: 1.5rem;
+        --section-pad: 1.75rem;
     }
 
-    .content-section {
-        padding: 1.75rem;
-    }
-
-    /* photos float beside the text, alternating sides */
+    /* photos float next to the text */
     .photo {
         float: right;
         width: 45%;
@@ -1160,15 +997,17 @@ li.todo {
         margin: 0.25rem 1.5rem 1rem 0;
     }
 
-    /* slideshow sample layout: photo left, text wraps around it */
-    .slide img {
+    /* photo on the left like the class slideshow sample */
+    .mySlides img {
         float: left;
         width: 45%;
         margin: 0 1.5rem 1rem 0;
     }
 
-    .place-list {
-        grid-template-columns: repeat(3, 1fr);
+    .map-rollover {
+        float: left;
+        width: 45%;
+        margin: 0 1.5rem 1rem 0;
     }
 
     .data-table thead {
@@ -1183,31 +1022,43 @@ li.todo {
     .data-table th,
     .data-table td {
         display: table-cell;
-        border: 1px solid var(--ink);
+        border: 1px solid var(--color-line);
     }
 
     .data-table thead th {
-        background-color: var(--ink);
-        color: var(--text-on-ink);
+        background-color: var(--color-accent);
+        color: var(--color-bg);
         font-family: var(--font-display);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-weight: 400;
+        letter-spacing: 0.02em;
     }
 
     .data-table td[data-label]::before {
         display: none;
     }
+
+
+    .ref-table td:first-child {
+        width: 28%;
+    }
+
+    .ref-date {
+        white-space: nowrap;
+    }
 }
 
-/* desktop / laptop: navigation goes inline and the menu button hides */
+/* desktop/laptop */
 @media (min-width: 1100px) {
     :root {
-        --step-3: 3rem;
         --gutter: 2rem;
     }
 
     .menu-toggle {
         display: none;
+    }
+
+    .brand-name {
+        font-size: var(--step-1);
     }
 
     .site-nav,
@@ -1226,36 +1077,17 @@ li.todo {
     }
 
     .site-nav a {
-        padding: 0.45rem 0.55rem;
+        padding: 0.45rem 0.5rem;
         border-top: 0;
-        border-radius: var(--radius);
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .map-layout {
-        grid-template-columns: 3fr 2fr;
-        align-items: start;
-    }
-
     .page-hero-inner {
-        padding: 2.5rem var(--gutter) 3rem;
+        padding: 2.5rem var(--gutter) 1.5rem;
     }
 }
 
-/* respect people who turn animations off */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}

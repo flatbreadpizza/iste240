@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Sights | My New York</title>
-        <meta name="description" content="The Statue of Liberty, the Rockefeller Center Christmas tree and the other classic sights Ricky Bills saw in New York.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York &gt; Sights</title>
+        <meta name="description" content="The Statue of Liberty, St. Patrick's Cathedral, the Empire State Building, Grand Central, a carriage tour around Central Park and the other classic sights our family saw in New York.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,9 +36,9 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
-                        <li><a href="sights.html" aria-current="page">Sights</a></li>
+                        <li><a href="sights.html" class="active">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>
@@ -50,11 +53,11 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Sights</li>
+                        <li>Sights</li>
                     </ol>
                 </nav>
                 <h1>Sights &amp; Culture</h1>
-                <p class="todo">TODO: intro &mdash; you went full tourist; say why the classics are classics.</p>
+                <p>NYC really does feel like everything you see in the movies. Central Park, the Statue of Liberty and more all really remind me of <cite>Home Alone 2: Lost in New York</cite>.</p>
             </div>
         </header>
 
@@ -62,34 +65,72 @@
             <section class="content-section" id="statue-of-liberty">
                 <h2>Statue of Liberty</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/statue-of-liberty.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of The Statue of Liberty" width="800" height="600" loading="lazy">
-                    <figcaption>The Statue of Liberty. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/statue-of-liberty.jpg" alt="The Statue of Liberty on Liberty Island seen from the water on a clear afternoon" width="1200" height="900" loading="lazy">
+                    <figcaption>The Statue of Liberty from the ferry. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: how you got there (the ferry) and what it was like to see it up close.</p>
-                <p class="todo">TODO: was it bigger or smaller than you expected? Tips for the trip out.</p>
+                <p>The ferry to the Statue of Liberty was very comfortable and had a full restaurant on it! It had amazing views as well.</p>
+                <p>The statue is actually much bigger than you'd expect. Book ferry tickets ahead of time, since they can sell out on busy days.</p>
             </section>
 
-            <section class="content-section" id="rockefeller-tree">
-                <h2>The Rockefeller Center Christmas Tree</h2>
+            <section class="content-section" id="st-patricks">
+                <h2>St. Patrick's Cathedral &amp; Atlas</h2>
+                <p>St. Patrick's Cathedral was amazing; it was almost enchanting to see. A building that looks so ancient, standing in a city full of skyscrapers, has an allure like no other.</p>
+                <p>Right across Fifth Avenue, the bronze Atlas statue, sculpted by Lee Lawrie in 1937, holds up the heavens in front of Rockefeller Center, a few steps from Nintendo New York.</p>
+                <div class="photo-pair">
+                    <figure>
+                        <img src="assets/images/photos/st-patricks-cathedral.jpg" alt="The white marble front and twin spires of St. Patrick's Cathedral on Fifth Avenue, between glass office towers" width="1200" height="900" loading="lazy">
+                        <figcaption>St. Patrick's Cathedral on Fifth Avenue. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/images/photos/atlas-rockefeller-center.jpg" alt="The bronze Atlas statue holding up a ring-shaped globe in front of a Rockefeller Center building" width="900" height="1200" loading="lazy">
+                        <figcaption>Atlas at Rockefeller Center, right across Fifth Avenue. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="content-section" id="empire-state">
+                <h2>The Empire State Building</h2>
                 <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/rockefeller-tree.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of The Rockefeller Center Christmas tree" width="800" height="600" loading="lazy">
-                    <figcaption>The Rockefeller Center Christmas tree. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/empire-state-building.jpg" alt="The Empire State Building seen from street level, rising into a clear blue sky" width="900" height="1200" loading="lazy">
+                    <figcaption>Looking up at the Empire State Building. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: what it was like to see the giant tree covered in lights.</p>
-                <p class="todo">TODO: tip &mdash; when it's up (late November into January) and how to beat the crowds.</p>
+                <p>The Empire State Building actually gave me nausea looking up at it from the ground floor. I saw it right around noon, and it is huge. Unfortunately, I didn't get a chance to go up to the top!</p>
+                <p>The observation decks stay open into the night, so sunset is a popular time to go up and watch the city light up.</p>
             </section>
 
-            <section class="content-section" id="more-sights">
-                <h2>More touristy favorites</h2>
+            <section class="content-section" id="grand-central">
+                <h2>Grand Central at night</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/more-sights.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of A classic New York sight" width="800" height="600" loading="lazy">
-                    <figcaption>A classic New York sight. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/grand-central-night.jpg" alt="The front of Grand Central Terminal at night, with its clock and statues lit up, seen through a clear canopy" width="1200" height="900" loading="lazy">
+                    <figcaption>Grand Central Terminal lit up at night. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: anything else touristy you did that's worth a mention.</p>
-                <p class="todo">TODO: what's on your list for next time.</p>
+                <p>Grand Central at night looks like it came right out of a book. I would always recommend a night tour of the city that never sleeps.</p>
+                <p>The main concourse, with its famous four-faced clock and starry ceiling, is free to walk through. I also highly recommend taking a train back to wherever you're from if possible; it was much more comfortable than the Greyhound ride down.</p>
+            </section>
+
+            <section class="content-section" id="central-park">
+                <h2>A carriage tour around Central Park</h2>
+                <figure class="photo left">
+                    <img src="assets/images/photos/central-park-carriage-horse.jpg" alt="A brown carriage horse in a studded bridle and red plume beside its driver at the edge of Central Park" width="900" height="1200" loading="lazy">
+                    <figcaption>Our carriage horse at the edge of Central Park. Photo: Ricky Bills.</figcaption>
+                </figure>
+                <p>My mom and I ended up taking a carriage tour around Central Park in the early morning, after we got breakfast and walked over there. It was a really fun experience and a sweet memory for me.</p>
+                <p>The ride loops past wide lawns like Sheep Meadow, rocky hills and old lampposts, with the skyscrapers along 57th Street rising over the trees.</p>
+                <p>Carriages line up along Central Park South near Fifth Avenue. Agree on the route and the price with the driver before you climb in.</p>
+                <div class="photo-grid">
+                    <figure>
+                        <img src="assets/images/photos/central-park-drive.jpg" alt="The view from the carriage down a Central Park drive toward the tall towers along 57th Street, with the carriage flag and flowers in front" width="900" height="1200" loading="lazy">
+                        <figcaption>Heading down the park drive toward the towers on 57th Street. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/images/photos/central-park-lawn.jpg" alt="A grassy hill with a rock outcrop, bare trees and an old lamppost in Central Park, seen from the carriage" width="1200" height="900" loading="lazy">
+                        <figcaption>A rocky hill and lamppost from the carriage. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/images/photos/sheep-meadow.jpg" alt="A runner on the park drive in front of Sheep Meadow, a huge fenced lawn with the Manhattan skyline beyond the trees" width="900" height="1200" loading="lazy">
+                        <figcaption>Sheep Meadow, with the skyline beyond the trees. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                </div>
             </section>
         </main>
 
@@ -102,7 +143,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -111,8 +152,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsights.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fsights.html" target="_blank" rel="noopener">Validate CSS</a>
