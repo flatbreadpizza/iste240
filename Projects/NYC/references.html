@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>References | My New York</title>
+        <title>Ricky Bills &gt; My New York &gt; References</title>
         <meta name="description" content="Every source used in this New York guide, with dates and where each was used.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,12 +36,12 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
-                        <li><a href="references.html" aria-current="page">References</a></li>
+                        <li><a href="references.html" class="active">References</a></li>
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
@@ -50,11 +53,11 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">References</li>
+                        <li>References</li>
                     </ol>
                 </nav>
                 <h1>References</h1>
-                <p class="todo">TODO: one line explaining that every source, image and asset is listed below.</p>
+                <p>Every source, image or asset used on the site can be found here.</p>
             </div>
         </header>
 
@@ -65,43 +68,95 @@
                     <caption>Every source used, what was taken from it, and where it appears in this site.</caption>
                     <tbody>
                         <tr>
-                            <td data-label="Source"><a href="https://fonts.google.com/specimen/Oswald">https://fonts.google.com/specimen/Oswald</a></td>
+                            <td data-label="Source"><a href="https://fonts.google.com/specimen/Righteous">https://fonts.google.com/specimen/Righteous</a></td>
                             <td data-label="Date">Source updated<br><span class="ref-date">Not listed</span></td>
-                            <td data-label="What was used and where">Oswald typeface (Google Fonts), used for every heading and the navigation on all pages.</td>
+                            <td data-label="What was used and where">Righteous typeface (Google Fonts), used for the site name, every heading, the navigation and the buttons on all pages (the same heading font as my ISTE 240 homepage).</td>
                             <td class="ref-thumb" data-label="Image"><span class="no-image">No image used</span></td>
                         </tr>
                         <tr>
-                            <td data-label="Source"><a href="https://fonts.google.com/specimen/Inter">https://fonts.google.com/specimen/Inter</a></td>
+                            <td data-label="Source"><a href="https://fonts.google.com/specimen/Nunito+Sans">https://fonts.google.com/specimen/Nunito+Sans</a></td>
                             <td data-label="Date">Source updated<br><span class="ref-date">Not listed</span></td>
-                            <td data-label="What was used and where">Inter typeface (Google Fonts), used for all body text on every page.</td>
+                            <td data-label="What was used and where">Nunito Sans typeface (Google Fonts), used for all body text on every page (the same body font as my ISTE 240 homepage).</td>
                             <td class="ref-thumb" data-label="Image"><span class="no-image">No image used</span></td>
                         </tr>
                         <tr>
                             <td data-label="Source"><a href="https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square_2023_jeh.jpg">https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square_2023_jeh.jpg</a></td>
                             <td data-label="Date">Source updated<br><span class="ref-date">March 22, 2023</span></td>
-                            <td data-label="What was used and where">Photo of the InterContinental New York Times Square entrance by Jim.henderson, licensed CC BY-SA 4.0 (resized). Used on manhattan.html in &ldquo;Where I stayed&rdquo; (left photo), on index.html as slide 1 of the Highlights slideshow and as the Manhattan map rollover photo, and on the Manhattan card under &ldquo;Plan your trip&rdquo;.</td>
+                            <td data-label="What was used and where">Photo of the InterContinental New York Times Square entrance by Jim.henderson, licensed CC BY-SA 4.0 (resized). Used on hotel.html in "The InterContinental Times Square" (left photo of the pair) and on index.html as slide 1 of the Highlights slideshow.</td>
                             <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/intercontinental-exterior.jpg" alt="Thumbnail of the asset" width="100" height="133"></td>
                         </tr>
                         <tr>
                             <td data-label="Source"><a href="https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square.jpg">https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square.jpg</a></td>
                             <td data-label="Date">Source updated<br><span class="ref-date">June 30, 2022</span></td>
-                            <td data-label="What was used and where">Photo of the InterContinental New York Times Square tower by DestinationFearFan, licensed CC BY-SA 4.0 (resized). Used on manhattan.html in &ldquo;Where I stayed&rdquo; (right photo).</td>
+                            <td data-label="What was used and where">Photo of the InterContinental New York Times Square tower by DestinationFearFan, licensed CC BY-SA 4.0 (resized). Used on hotel.html in "The InterContinental Times Square" (right photo of the pair).</td>
                             <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/intercontinental-tower.jpg" alt="Thumbnail of the asset" width="100" height="133"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">February 4, 2024</span></td>
+                            <td data-label="What was used and where">Photo of the Statue of Liberty's face and crown by George Hodan, released into the public domain (CC0). Cropped to a square and resized for the site logo in the header of every page and the browser tab icon.</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/logo.jpg" alt="Thumbnail of the asset" width="100" height="100"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://www.flickr.com/photos/8327374@N02/8363908231">https://www.flickr.com/photos/8327374@N02/8363908231</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">January 9, 2013</span></td>
+                            <td data-label="What was used and where">Photo of a guest room at the InterContinental New York Times Square by Gary Bembridge (Tips For Travellers), licensed CC BY 2.0 (resized). Used on hotel.html in "Inside a room" (first photo).</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/intercontinental-room.jpg" alt="Thumbnail of the asset" width="100" height="75"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://www.flickr.com/photos/8327374@N02/8363885083">https://www.flickr.com/photos/8327374@N02/8363885083</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">January 9, 2013</span></td>
+                            <td data-label="What was used and where">Photo of a king bed at the InterContinental New York Times Square by Gary Bembridge (Tips For Travellers), licensed CC BY 2.0 (resized). Used on hotel.html in "Inside a room" (second photo).</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/intercontinental-king-bed.jpg" alt="Thumbnail of the asset" width="100" height="75"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://www.flickr.com/photos/8327374@N02/8364965672">https://www.flickr.com/photos/8327374@N02/8364965672</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">January 9, 2013</span></td>
+                            <td data-label="What was used and where">Photo of a bathroom at the InterContinental New York Times Square by Gary Bembridge (Tips For Travellers), licensed CC BY 2.0 (resized). Used on hotel.html in "Inside a room" (third photo).</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/intercontinental-bathroom.jpg" alt="Thumbnail of the asset" width="100" height="75"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://patrongrillnyc.com/new-york-midtown-manhattan-patron-mexican-grill-food-menu">https://patrongrillnyc.com/new-york-midtown-manhattan-patron-mexican-grill-food-menu</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">May 29, 2026</span></td>
+                            <td data-label="What was used and where">Photo of the molcajete from Patron Mexican Grill's online food menu (photo &copy; 2023 SpotHopper Inc.; date is when the image file was last updated). Used on food.html in "Best meal of the trip: Patron's molcajete", along with the menu's description of what comes in it.</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/patron-molcajete.jpg" alt="Thumbnail of the asset" width="100" height="100"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://commons.wikimedia.org/wiki/File:New_York_City_location_Manhattan.svg">https://commons.wikimedia.org/wiki/File:New_York_City_location_Manhattan.svg</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">October 26, 2014</span></td>
+                            <td data-label="What was used and where">Map of New York City with Manhattan highlighted, by The Emirr and Nafsadh, licensed CC BY 3.0 (resized PNG). Used on index.html in "Where we went" as the map before the mouseover.</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/map-manhattan.png" alt="Thumbnail of the asset" width="100" height="99"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://commons.wikimedia.org/wiki/File:New_York_City_location_Brooklyn.svg">https://commons.wikimedia.org/wiki/File:New_York_City_location_Brooklyn.svg</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">October 26, 2014</span></td>
+                            <td data-label="What was used and where">Map of New York City with Brooklyn highlighted, by The Emirr and Nafsadh, licensed CC BY 3.0 (resized PNG). Used on index.html in "Where we went" as the map the mouseover swaps in.</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/map-brooklyn.png" alt="Thumbnail of the asset" width="100" height="99"></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://www.foxnews.com/food-drink/the-sugar-factorys-success-fueled-by-30-lollipops">https://www.foxnews.com/food-drink/the-sugar-factorys-success-fueled-by-30-lollipops</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">November 21, 2016</span></td>
+                            <td data-label="What was used and where">Article by Matt Finn about the Sugar Factory's Couture Pops. Used for the celebrities pictured with them (Kim Kardashian, Britney Spears and Kelly Preston) on food.html in "Sugar Factory" and on index.html in slide 2 of the Highlights slideshow.</td>
+                            <td class="ref-thumb" data-label="Image"><span class="no-image">No image used</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://sugarfactory.com/">https://sugarfactory.com/</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">Not listed</span></td>
+                            <td data-label="What was used and where">The Sugar Factory's official site. Used for its slogan, "The Sweetest Place on Earth," on food.html in "Sugar Factory".</td>
+                            <td class="ref-thumb" data-label="Image"><span class="no-image">No image used</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Source"><a href="https://www.beatthebomb.com/brooklyn">https://www.beatthebomb.com/brooklyn</a></td>
+                            <td data-label="Date">Source updated<br><span class="ref-date">Not listed</span></td>
+                            <td data-label="What was used and where">Beat the Bomb's Brooklyn page. Used for its address and nearest subway stop on brooklyn.html in "An escape room".</td>
+                            <td class="ref-thumb" data-label="Image"><span class="no-image">No image used</span></td>
                         </tr>
                         <tr>
                             <td data-label="Source"><a href="about.html">about.html</a></td>
                             <td data-label="Date">Source updated<br><span class="ref-date">October 14, 2026</span></td>
-                            <td data-label="What was used and where">Original photographs taken by Ricky Bills, used throughout the site unless another row on this page credits them. Original logo and map drawn by Ricky Bills (header of every page; map on the home page).</td>
-                            <td class="ref-thumb" data-label="Image"><img src="assets/images/logo.svg" alt="Thumbnail of the asset" width="100" height="100"></td>
+                            <td data-label="What was used and where">Original photographs from our family trip, taken by Ricky Bills (assets/images/photos: skyline-from-weehawken, hotel-view-eighth-avenue, seventh-avenue-44th, times-square-performers, times-square-plaza, empire-state-building, brooklyn-bridge-dumbo, statue-of-liberty, grand-central-night, st-patricks-cathedral, central-park-carriage-horse, nintendo-link-statue, nintendo-captain-falcon-helmet, sugar-factory-goblet, subway-manhattan-bridge, bensonhurst-friends, ricky-bills, central-park-drive, central-park-lawn, sheep-meadow, atlas-rockefeller-center, sugar-factory-pasta), used throughout the site unless another row on this page credits them.</td>
+                            <td class="ref-thumb" data-label="Image"><img src="assets/images/photos/statue-of-liberty.jpg" alt="Thumbnail of the asset" width="100" height="75"></td>
                         </tr>
-                        <!-- TODO: one row per source. Copy this template:
-                        <tr>
-                            <td data-label="Source"><a href="URL">URL</a></td>
-                            <td data-label="Date">Source updated<br><span class="ref-date">Month D, YYYY</span></td>
-                            <td data-label="What was used and where">What you took, and the exact page + spot it is used on.</td>
-                            <td class="ref-thumb" data-label="Image"><img src="assets/images/..." alt="..." width="100" height="100"></td>
-                        </tr>
-                        -->
                     </tbody>
                 </table>
             </section>
@@ -116,7 +171,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -125,8 +180,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Freferences.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Freferences.html" target="_blank" rel="noopener">Validate CSS</a>

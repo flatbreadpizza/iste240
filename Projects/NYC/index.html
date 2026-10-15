@@ -1,39 +1,42 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Home | My New York</title>
-        <meta name="description" content="Manhattan, Brooklyn and Long Island through the eyes of Ricky Bills: a personal New York visitor guide.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York</title>
+        <meta name="description" content="Ricky Bills' New York guide from two trips, one with family and one solo: Manhattan for food, fun and shopping, and Brooklyn, where my friends live.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
                 <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul>
-                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <li><a href="index.html" class="active">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -47,138 +50,85 @@
 
         <header class="page-hero">
             <div class="page-hero-inner">
-                <p class="eyebrow">A visitor guide by Ricky Bills</p>
+                <p class="eyebrow">A New York guide by Ricky Bills</p>
                 <h1>My New York</h1>
-                <p class="todo">TODO: a short, punchy welcome (2&ndash;3 sentences): Manhattan, Brooklyn and Long Island, as you experienced them &mdash; unapologetically touristy.</p>
+                <p>Welcome to my site about my time in NYC. These photos are from two trips, one with my family and one on my own!</p>
             </div>
         </header>
 
         <main id="main">
-            <!-- place map: hovering a place swaps the photo on the right (image rollover) -->
+            <!-- map mouseover, like the class sample -->
             <section class="content-section" id="map">
-                <h2>Where I've been</h2>
-                <p>Hover over or tap a highlighted place on the map to preview it, or pick one from the list.</p>
-                <div class="map-area">
-                    <div class="map-layout">
-                        <svg class="nyc-map" id="nyc-map" viewBox="0 0 800 460" aria-labelledby="map-svg-title">
-                            <title id="map-svg-title">Schematic map of New York City and Long Island, with Manhattan, Brooklyn and Long Island highlighted</title>
-                            <rect class="water" width="800" height="460"/>
-                            <polygon class="mainland" points="0,0 236,0 232,40 210,120 192,200 176,280 160,320 110,322 40,338 0,338"/>
-                            <polygon class="mainland" points="360,0 800,0 800,30 700,40 560,60 420,70 380,40"/>
-                            <text class="map-note" x="20" y="180">NEW JERSEY</text>
-                            <text class="map-note" x="420" y="94">LONG ISLAND SOUND</text>
-                            <text class="map-note" x="520" y="340">ATLANTIC OCEAN</text>
-                            <g class="context">
-                                <polygon points="252,70 262,42 295,28 350,30 380,55 370,95 325,108 285,105 262,90"/>
-                                <text x="318" y="72">BRONX</text>
-                            </g>
-                            <g class="context">
-                                <polygon points="247,185 256,155 276,135 340,125 398,132 404,190 408,252 370,290 330,265 300,248 262,222"/>
-                                <text x="335" y="200">QUEENS</text>
-                            </g>
-                            <g class="context">
-                                <polygon points="60,355 110,330 145,345 155,385 130,425 80,435 50,400"/>
-                                <text x="102" y="390">STATEN IS.</text>
-                            </g>
-                            <a href="manhattan.html" class="place" id="map-manhattan" aria-label="Manhattan">
-                                <polygon points="245,75 258,72 262,86 250,140 236,200 218,265 204,302 186,300 192,262 208,200 224,140"/>
-                                <text class="label-sm" x="229" y="190" transform="rotate(-75 229 190)">MANHATTAN</text>
-                            </a>
-                            <a href="brooklyn.html" class="place" id="map-brooklyn" aria-label="Brooklyn">
-                                <polygon points="207,302 226,246 260,226 300,250 330,270 365,300 350,350 305,380 255,372 215,345"/>
-                                <text x="285" y="318">BROOKLYN</text>
-                            </a>
-                            <a href="long-island.html" class="place" id="map-long-island" aria-label="Long Island">
-                                <polygon points="402,135 470,118 560,108 650,100 730,82 795,58 755,100 790,105 735,135 650,160 560,185 470,215 410,250 408,190"/>
-                                <text x="600" y="152">LONG ISLAND</text>
-                            </a>
-                        </svg>
-
-                        <figure class="map-preview">
-                            <!-- default photo shown when nothing is hovered -->
-                            <img id="map-photo" src="assets/images/placeholder.svg" alt="TODO: describe your default New York photo" width="800" height="600">
-                            <figcaption>
-                                <h3 id="map-title-text">New York</h3>
-                                <p id="map-blurb">Point at Manhattan, Brooklyn or Long Island to see it.</p>
-                                <p class="credit" id="map-credit"></p>
-                            </figcaption>
-                        </figure>
-                    </div>
-
-                    <!-- same places as a list: keyboard/screen-reader friendly, and each
-                         item holds the photo the map swaps in (data-photo, data-alt) -->
-                    <ul class="place-list">
-                        <li data-place="manhattan" data-photo="assets/images/photos/intercontinental-exterior.jpg" data-alt="The front entrance of the InterContinental New York Times Square on West 44th Street, with its glass tower rising above" data-credit="Photo: Jim.henderson, CC BY-SA 4.0, via Wikimedia Commons">
-                            <a href="manhattan.html">Manhattan</a>
-                            <span class="blurb">TODO: one-sentence teaser for Manhattan in your own words.</span>
-                        </li>
-                        <li data-place="brooklyn" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Brooklyn">
-                            <a href="brooklyn.html">Brooklyn</a>
-                            <span class="blurb">TODO: one-sentence teaser for Brooklyn in your own words.</span>
-                        </li>
-                        <li data-place="long-island" data-photo="assets/images/placeholder.svg" data-alt="TODO: describe your photo of Long Island">
-                            <a href="long-island.html">Long Island</a>
-                            <span class="blurb">TODO: one-sentence teaser for Long Island in your own words.</span>
-                        </li>
-                    </ul>
-                </div>
+                <h2>Where we went</h2>
+                <img id="map-image" class="map-rollover" src="assets/images/map-manhattan.png" alt="Map of New York City's five boroughs with Manhattan highlighted in red" width="640" height="633"
+                     onmouseover="change('map-image', 'assets/images/map-brooklyn.png')"
+                     onmouseout="change('map-image', 'assets/images/map-manhattan.png')">
+                <p>The map shows <a href="manhattan.html">Manhattan</a>, where my family stayed. Point at it to see <a href="brooklyn.html">Brooklyn</a>, where my friends live.</p>
+                <p>We spent a lot of time in Manhattan and then went to Brooklyn for an escape room.</p>
+                <p class="credit">Maps: <a href="https://commons.wikimedia.org/wiki/File:New_York_City_location_Manhattan.svg">Manhattan</a> and <a href="https://commons.wikimedia.org/wiki/File:New_York_City_location_Brooklyn.svg">Brooklyn</a> locator maps by The Emirr and Nafsadh, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons.</p>
             </section>
 
-            <!-- highlights slideshow, layout follows the in-class sample -->
+            <!-- slideshow, same code as my homepage -->
             <section class="content-section" id="highlights">
                 <h2>Highlights</h2>
-                <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="Highlights">
-                    <article class="slide">
+                <div class="slideshow-container">
+                    <article class="mySlides fade">
+                        <div class="numbertext">1 / 5</div>
                         <img src="assets/images/photos/intercontinental-exterior.jpg" alt="The front entrance of the InterContinental New York Times Square on West 44th Street, with its glass tower rising above" width="720" height="960">
                         <h3>InterContinental Times Square</h3>
-                        <p class="todo">TODO: two or three sentences about the hotel that would make someone want to go.</p>
-                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
-                        <p><a href="manhattan.html#where-i-stayed">Read more: InterContinental Times Square</a></p>
+                        <p>The InterContinental was an amazing experience, with a great view and a location in the heart of the city. It is great for families, couples, and more.</p>
+                        <p>The hotel sits on West 44th Street, a block from Times Square, so Broadway theaters, restaurants and the subway are all close by.</p>
+                        <p><a href="hotel.html">Read more: InterContinental Times Square</a></p>
                         <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:InterContinental_New_York_Times_Square_2023_jeh.jpg">Jim.henderson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.</p>
                     </article>
 
-                    <article class="slide">
-                        <!-- TODO: your photo of the Sugar Factory -->
-                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of the Sugar Factory" width="800" height="600">
+                    <article class="mySlides fade">
+                        <div class="numbertext">2 / 5</div>
+                        <img src="assets/images/photos/sugar-factory-goblet.jpg" alt="A smoking candy cocktail in a fishbowl goblet printed with the word Sugar, topped with gummy watermelon slices, at the Sugar Factory" width="900" height="1200">
                         <h3>Sugar Factory</h3>
-                        <p class="todo">TODO: two or three sentences about the Sugar Factory that would make someone want to go.</p>
-                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p>The Sugar Factory has every celebrity endorsement you could ever want, playful drinks and amazing food.</p>
+                        <p>Its jeweled Couture Pop lollipops have been pictured with celebrities like Kim Kardashian, Britney Spears and Kelly Preston, and the smoking candy goblets are made to be shared around the table.</p>
                         <p><a href="food.html#sugar-factory">Read more: Sugar Factory</a></p>
                     </article>
 
-                    <article class="slide">
-                        <!-- TODO: your photo of the Nintendo store -->
-                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of the Nintendo store" width="800" height="600">
+                    <article class="mySlides fade">
+                        <div class="numbertext">3 / 5</div>
+                        <img src="assets/images/photos/nintendo-link-statue.jpg" alt="A life-size statue of Link from The Legend of Zelda, holding a sword and shield, inside the Nintendo New York store" width="900" height="1200">
                         <h3>Nintendo New York</h3>
-                        <p class="todo">TODO: two or three sentences about the Nintendo store that would make someone want to go.</p>
-                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p>I absolutely nerded out in the Nintendo store and got my beloved Snorlax plush. It was honestly a dream come true.</p>
+                        <p>The store sits at Rockefeller Center, across Fifth Avenue from St. Patrick's Cathedral, with two floors of games, plush toys and displays from Nintendo's biggest series.</p>
                         <p><a href="manhattan.html#nintendo-new-york">Read more: Nintendo New York</a></p>
                     </article>
 
-                    <article class="slide">
-                        <!-- TODO: your photo of the Rockefeller Center tree -->
-                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of the Rockefeller Center tree" width="800" height="600">
-                        <h3>The Rockefeller Center Tree</h3>
-                        <p class="todo">TODO: two or three sentences about the Rockefeller Center tree that would make someone want to go.</p>
-                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
-                        <p><a href="sights.html#rockefeller-tree">Read more: The Rockefeller Center Tree</a></p>
+                    <article class="mySlides fade">
+                        <div class="numbertext">4 / 5</div>
+                        <img src="assets/images/photos/times-square-performers.jpg" alt="Costumed street performers dressed as Bumblebee and Batman with visitors in Times Square, in front of Forever 21" width="1200" height="900">
+                        <h3>Times Square</h3>
+                        <p>Times Square really never sleeps. There is always someone performing on the street, a food cart calling you over, or someone selling something.</p>
+                        <p>The billboards stay lit all night, and the pedestrian plazas along Broadway and Seventh Avenue give you a place to stop and sit for a minute.</p>
+                        <p><a href="manhattan.html#times-square">Read more: Times Square</a></p>
                     </article>
 
-                    <article class="slide">
-                        <!-- TODO: your photo of the Statue of Liberty -->
-                        <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of the Statue of Liberty" width="800" height="600">
+                    <article class="mySlides fade">
+                        <div class="numbertext">5 / 5</div>
+                        <img src="assets/images/photos/statue-of-liberty.jpg" alt="The Statue of Liberty on Liberty Island seen from the water on a clear afternoon" width="1200" height="900">
                         <h3>Statue of Liberty</h3>
-                        <p class="todo">TODO: two or three sentences about the Statue of Liberty that would make someone want to go.</p>
-                        <p class="todo">TODO: a second short paragraph; it wraps under the photo like the class sample.</p>
+                        <p>The ferry to the Statue of Liberty was very comfortable, had a full restaurant on it, and had amazing views. The statue is actually much bigger than you'd expect.</p>
+                        <p>Ferries leave from Battery Park at the southern tip of Manhattan and stop at both Liberty Island and Ellis Island, so one ticket covers the whole trip.</p>
                         <p><a href="sights.html#statue-of-liberty">Read more: Statue of Liberty</a></p>
                     </article>
 
-                    <div class="slide-controls" hidden>
-                        <button type="button" class="slide-btn slide-prev" aria-label="Previous slide">&#10094;</button>
-                        <div class="slide-dots"></div>
-                        <span class="slide-count" aria-live="polite"></span>
-                        <button type="button" class="slide-btn slide-next" aria-label="Next slide">&#10095;</button>
-                    </div>
+                    <!-- Next and previous buttons -->
+                    <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Previous slide">&#10094;</button>
+                    <button type="button" class="next" onclick="plusSlides(1)" aria-label="Next slide">&#10095;</button>
+                </div>
+
+                <div class="slide-dots">
+                    <button type="button" class="dot" onclick="currentSlide(1)" aria-label="Show slide 1"></button>
+                    <button type="button" class="dot" onclick="currentSlide(2)" aria-label="Show slide 2"></button>
+                    <button type="button" class="dot" onclick="currentSlide(3)" aria-label="Show slide 3"></button>
+                    <button type="button" class="dot" onclick="currentSlide(4)" aria-label="Show slide 4"></button>
+                    <button type="button" class="dot" onclick="currentSlide(5)" aria-label="Show slide 5"></button>
                 </div>
             </section>
 
@@ -187,55 +137,55 @@
                 <ul class="card-grid">
                     <li class="card">
                         <a href="manhattan.html">
-                            <img src="assets/images/photos/intercontinental-exterior.jpg" alt="" width="800" height="600" loading="lazy">
+                            <img src="assets/images/photos/times-square-plaza.jpg" alt="" width="900" height="1200" loading="lazy">
                             <div class="card-body">
                                 <h3>Manhattan</h3>
-                                <p>TODO: one line on Times Square, the hotel and the Nintendo store.</p>
+                                <p>The best spot for food, fun, and shopping!</p>
                             </div>
                         </a>
                     </li>
                     <li class="card">
                         <a href="brooklyn.html">
-                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <img src="assets/images/photos/brooklyn-bridge-dumbo.jpg" alt="" width="1200" height="900" loading="lazy">
                             <div class="card-body">
                                 <h3>Brooklyn</h3>
-                                <p>TODO: one line on what you did in Brooklyn.</p>
+                                <p>Where my friends live, and where you can find fun group activities and great views.</p>
                             </div>
                         </a>
                     </li>
                     <li class="card">
-                        <a href="long-island.html">
-                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                        <a href="hotel.html">
+                            <img src="assets/images/photos/hotel-view-eighth-avenue.jpg" alt="" width="900" height="1200" loading="lazy">
                             <div class="card-body">
-                                <h3>Long Island</h3>
-                                <p>TODO: one line on what you did on Long Island.</p>
+                                <h3>Our Hotel</h3>
+                                <p>Great for families, couples, and more, with a view straight down Eighth Avenue.</p>
                             </div>
                         </a>
                     </li>
                     <li class="card">
                         <a href="food.html">
-                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <img src="assets/images/photos/sugar-factory-goblet.jpg" alt="" width="900" height="1200" loading="lazy">
                             <div class="card-body">
                                 <h3>Food</h3>
-                                <p>TODO: one line on the Sugar Factory and what else you ate.</p>
+                                <p>The Sugar Factory, Patron's molcajete and food from every culture.</p>
                             </div>
                         </a>
                     </li>
                     <li class="card">
                         <a href="sights.html">
-                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <img src="assets/images/photos/st-patricks-cathedral.jpg" alt="" width="1200" height="900" loading="lazy">
                             <div class="card-body">
                                 <h3>Sights &amp; Culture</h3>
-                                <p>TODO: one line on the Statue of Liberty and the Rockefeller tree.</p>
+                                <p>The Statue of Liberty, St. Patrick's, Grand Central at night and a carriage ride through Central Park.</p>
                             </div>
                         </a>
                     </li>
                     <li class="card">
                         <a href="about.html">
-                            <img src="assets/images/placeholder.svg" alt="" width="800" height="600" loading="lazy">
+                            <img src="assets/images/photos/ricky-bills.jpg" alt="" width="900" height="1200" loading="lazy">
                             <div class="card-body">
                                 <h3>About Me</h3>
-                                <p>Who wrote this guide and how to get in touch.</p>
+                                <p>Who wrote this guide, the family trip behind it, and how to get in touch.</p>
                             </div>
                         </a>
                     </li>
@@ -244,8 +194,8 @@
 
             <section class="content-section" id="tips">
                 <h2>Before you go</h2>
-                <p class="todo">TODO: practical tips from your own trips &mdash; when you went, how you got around, and why staying right by Times Square made a touristy trip easy.</p>
-                <p class="todo">TODO: a closing line that points readers to the Manhattan, Brooklyn and Long Island pages.</p>
+                <p>Pick your dates carefully, since hotel prices around Times Square change a lot through the year. Plan on a lot of walking and the subway. You can tap a contactless card or phone at the turnstile, and rides are free after 12 paid trips in seven days.</p>
+                <p>Start with <a href="manhattan.html">Manhattan</a> for food, fun and shopping, see <a href="hotel.html">Our Hotel</a> for where to stay, then head out to <a href="brooklyn.html">Brooklyn</a>.</p>
             </section>
         </main>
 
@@ -258,7 +208,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -267,8 +217,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Findex.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Findex.html" target="_blank" rel="noopener">Validate CSS</a>

@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Rubric Documentation | My New York</title>
+        <title>Ricky Bills &gt; My New York &gt; Rubric Documentation</title>
         <meta name="description" content="How this New York guide meets each category of the ISTE 240 midterm rubric.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,13 +36,13 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>
-                        <li><a href="rubric.html" aria-current="page">Rubric</a></li>
+                        <li><a href="rubric.html" class="active">Rubric</a></li>
                     </ul>
                 </nav>
             </div>
@@ -50,11 +53,11 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Rubric</li>
+                        <li>Rubric</li>
                     </ol>
                 </nav>
                 <h1>Rubric Documentation</h1>
-                <p class="todo">TODO: one line explaining this page maps every rubric category to where it is met.</p>
+                <p>This page goes through every rubric category, how I met it, and where to find it.</p>
             </div>
         </header>
 
@@ -63,7 +66,7 @@
                 <h2>Grading rubric</h2>
                 <p>Project URL: <a href="https://people.rit.edu/~rdb9783/iste240/Projects/NYC/index.html">https://people.rit.edu/~rdb9783/iste240/Projects/NYC/index.html</a></p>
                 <table class="data-table">
-                    <caption>How each rubric category is satisfied and where to find it.</caption>
+                    <caption>How I met each rubric category and where to find it.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Category</th>
@@ -76,67 +79,67 @@
                         <tr>
                             <td data-label="Category">Content Quality and Depth</td>
                             <td data-label="Points">20</td>
-                            <td data-label="How it is met">Six content pages built from my own time in New York, each split into several sections of original writing.</td>
-                            <td data-label="Where to find it"><a href="index.html">Home</a>, <a href="manhattan.html">Manhattan</a>, <a href="brooklyn.html">Brooklyn</a>, <a href="long-island.html">Long Island</a>, <a href="food.html">Food</a>, <a href="sights.html">Sights</a></td>
+                            <td data-label="How it is met">I have six content pages about my trips to New York, written in my own words and built around my own photos. Manhattan covers food, fun and shopping, Our Hotel covers where we stayed, Brooklyn covers visiting my friend, and Food and Sights go into more detail. Each page has several sections.</td>
+                            <td data-label="Where to find it"><a href="index.html">Home</a>, <a href="manhattan.html">Manhattan</a>, <a href="hotel.html">Our Hotel</a>, <a href="brooklyn.html">Brooklyn</a>, <a href="food.html">Food</a>, <a href="sights.html">Sights</a></td>
                         </tr>
                         <tr>
                             <td data-label="Category">Visual Design and CRAP Principles</td>
                             <td data-label="Points">15</td>
-                            <td data-label="How it is met">Contrast: dark ink header/footer, taxi-yellow accent, dark text on white cards. Repetition: same header, title band, section cards and footer on every page. Alignment: one centered content column. Proximity: photos sit with their captions and text; related links grouped.</td>
-                            <td data-label="Where to find it">Every page; colors and fonts are set once in assets/css/styles.css (section 1, design tokens)</td>
+                            <td data-label="How it is met">I used the same orange and black colors, fonts (Righteous and Nunito Sans) and orange boxes as my ISTE 240 homepage so the project looks like part of my site. Contrast: light text on a dark background and dark text on the orange bars. Repetition: every page has the same header, page title, section boxes, footer and home button. Alignment: everything lines up in one centered column. Proximity: photos sit with their captions and the text they go with.</td>
+                            <td data-label="Where to find it">Every page; colors and fonts are set at the top of assets/css/styles.css</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Information Architecture and Organization</td>
                             <td data-label="Points">10</td>
-                            <td data-label="How it is met">One page per place I spent time in (Manhattan, Brooklyn, Long Island), two topic pages (Food, Sights), then About/Survey and project documentation (References, Rubric). Every content page uses the same section structure.</td>
+                            <td data-label="How it is met">The menu goes from the places we went (Manhattan, Brooklyn, Our Hotel) to the topic pages (Food, Sights), then About, the Survey, References and this page. Every content page is split into sections the same way.</td>
                             <td data-label="Where to find it">Main navigation and footer navigation on every page</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Navigation and Usability</td>
                             <td data-label="Points">10</td>
-                            <td data-label="How it is met">Global navigation on every page, current page highlighted, breadcrumbs, footer navigation, back-to-top link, skip link, clickable map.</td>
-                            <td data-label="Where to find it">Header and footer of every page; map on the <a href="index.html#map">Home</a> page</td>
+                            <td data-label="How it is met">The menu is on every page and highlights the page you are on. There are also breadcrumbs, links in the footer, a back to top link, and a round home button in the bottom right corner that goes back to my ISTE 240 homepage.</td>
+                            <td data-label="Where to find it">Header and footer of every page</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Responsive Design and Media Queries</td>
                             <td data-label="Points">10</td>
-                            <td data-label="How it is met">Mobile-first CSS with media queries at 600px, 760px and 1100px plus prefers-reduced-motion. Menu collapses to a corner button, photos float on wider screens, tables stack on phones.</td>
-                            <td data-label="Where to find it">assets/css/styles.css, section 12</td>
+                            <td data-label="How it is met">The CSS starts with the phone layout and uses media queries at 600px, 760px and 1100px. On phones the menu turns into a button in the corner, photos stack under the text, and the tables turn into stacked boxes. On bigger screens photos float next to the text.</td>
+                            <td data-label="Where to find it">assets/css/styles.css, media queries at the bottom</td>
                         </tr>
                         <tr>
                             <td data-label="Category">HTML5 Implementation</td>
                             <td data-label="Points">8</td>
-                            <td data-label="How it is met">Semantic elements (header, nav, main, section, article, figure, figcaption, footer, time, output) on every page. Validator links in every footer.</td>
-                            <td data-label="Where to find it">Every page; footer &ldquo;Validate HTML&rdquo; link</td>
+                            <td data-label="How it is met">Every page uses header, nav, main, section, figure, figcaption, time and footer. The home page also uses article, and the survey uses fieldset and legend. Every footer has validator links.</td>
+                            <td data-label="Where to find it">Every page; footer "Validate HTML" link</td>
                         </tr>
                         <tr>
                             <td data-label="Category">CSS3 Layout and Styling</td>
                             <td data-label="Points">8</td>
-                            <td data-label="How it is met">One external stylesheet using custom properties, flexbox, grid, transitions and keyframe animation.</td>
-                            <td data-label="Where to find it">assets/css/styles.css; footer &ldquo;Validate CSS&rdquo; link</td>
+                            <td data-label="How it is met">All the styling is in one external stylesheet. It uses CSS variables for the colors and font sizes, flexbox, grid, transitions and a keyframe fade for the slideshow.</td>
+                            <td data-label="Where to find it">assets/css/styles.css; footer "Validate CSS" link</td>
                         </tr>
                         <tr>
                             <td data-label="Category">JavaScript Slideshow</td>
                             <td data-label="Points">5</td>
-                            <td data-label="How it is met">Custom slideshow with previous/next buttons, dots, counter and arrow-key support; layout follows the in-class sample (photo left, text wrapping).</td>
-                            <td data-label="Where to find it"><a href="index.html#highlights">Home page, Highlights</a>; code in assets/js/main.js, part 2</td>
+                            <td data-label="How it is met">The slideshow uses the same code as the one on my ISTE 240 homepage. plusSlides runs the arrows, currentSlide runs the dots, and showSlides hides every slide except the current one. Each slide is laid out like the class sample, with the photo on the left, a centered underlined title and the text next to it.</td>
+                            <td data-label="Where to find it"><a href="index.html#highlights">Home page, Highlights</a>; code in assets/js/main.js</td>
                         </tr>
                         <tr>
                             <td data-label="Category">JavaScript Mouseover Effects</td>
                             <td data-label="Points">5</td>
-                            <td data-label="How it is met">Image rollover on the map: hovering or focusing Manhattan, Brooklyn or Long Island swaps the preview photo and caption.</td>
-                            <td data-label="Where to find it"><a href="index.html#map">Home page map</a>; code in assets/js/main.js, part 3</td>
+                            <td data-label="How it is met">The map on the home page works like the class mouseover sample. It shows Manhattan, and onmouseover calls change() to swap in the same map with Brooklyn highlighted. onmouseout swaps it back. Both maps are from Wikimedia Commons and are credited under the map and on the References page.</td>
+                            <td data-label="Where to find it"><a href="index.html#map">Home page, Where we went</a>; code in assets/js/main.js</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Exercise 3 Integration (with mobile friendly menu)</td>
                             <td data-label="Points">5</td>
-                            <td data-label="How it is met">Updated survey with validation; survey-mail.php emails every response to rdb9783@rit.edu and RITISTprofessor@gmail.com, plus an optional copy to the visitor; updated thank-you page; menu button in the top-right corner on phones.</td>
+                            <td data-label="How it is met">This is my Exercise 3 survey updated for New York, with the same questions and the same validateForm checks. I also fixed a bug from Exercise 3 where a field that passed would set isvalid back to true and let an earlier mistake through. survey-mail.php emails the answers to rdb9783@rit.edu and RITISTprofessor@gmail.com and then goes to the new thank you page, which uses your name. On phones the menu button is in the top right corner.</td>
                             <td data-label="Where to find it"><a href="survey.html">Survey</a>, <a href="thanks.html">Thank-you page</a>, survey-mail.php, assets/js/survey.js</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Reference Page</td>
                             <td data-label="Points">8</td>
-                            <td data-label="How it is met">Table in the same format as the sample: working link, date updated, what was used and exactly where, image thumbnail.</td>
+                            <td data-label="How it is met">The references are in a table set up like the sample: the link, the date the source was updated, what I used and exactly where I used it, and a thumbnail of the image.</td>
                             <td data-label="Where to find it"><a href="references.html">References</a></td>
                         </tr>
                         <tr>
@@ -148,13 +151,13 @@
                         <tr>
                             <td data-label="Category">Browser Compatibility and Validation</td>
                             <td data-label="Points">5</td>
-                            <td data-label="How it is met">TODO: fill in after testing on Chrome, Firefox and Edge (desktop) and DuckDuckGo, Safari and Chrome (phone).</td>
-                            <td data-label="Where to find it">TODO</td>
+                            <td data-label="How it is met">Every page passes the W3C HTML and CSS validators with no errors. I tested the site in Chrome, Firefox and Edge on my laptop, and in DuckDuckGo, Safari and Chrome on my phone, and every page looked right and worked in all of them.</td>
+                            <td data-label="Where to find it">Every page; footer "Validate HTML" and "Validate CSS" links</td>
                         </tr>
                         <tr>
                             <td data-label="Category">Code Quality and Professionalism</td>
                             <td data-label="Points">3</td>
-                            <td data-label="How it is met">Consistent 4-space indentation, header comments on every file, commented CSS sections, shared JavaScript in one file.</td>
+                            <td data-label="How it is met">All my files use the same indentation and have my name at the top. The CSS is grouped into commented sections, and the JavaScript has comments on each part. The shared code is in main.js and the survey checks are in survey.js.</td>
                             <td data-label="Where to find it">All files in Projects/NYC</td>
                         </tr>
                     </tbody>
@@ -171,7 +174,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -180,8 +183,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Frubric.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Frubric.html" target="_blank" rel="noopener">Validate CSS</a>

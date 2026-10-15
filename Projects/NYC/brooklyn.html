@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Brooklyn | My New York</title>
-        <meta name="description" content="Ricky Bills' guide to Brooklyn: neighborhoods, the waterfront and where to eat.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York &gt; Brooklyn</title>
+        <meta name="description" content="Brooklyn, where my friends live: an escape room, the waterfront and tips from our trip.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -32,8 +35,8 @@
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
-                        <li><a href="brooklyn.html" aria-current="page">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="brooklyn.html" class="active">Brooklyn</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -50,68 +53,51 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Brooklyn</li>
+                        <li>Brooklyn</li>
                     </ol>
                 </nav>
                 <h1>Brooklyn</h1>
-                <p class="todo">TODO: intro &mdash; when you went to Brooklyn and why.</p>
+                <p class="lead">Where my friends live, and where you can find fun group activities and great views.</p>
+                <p>Brooklyn is where my friend Cal lives, so it is where I head whenever I am in New York.</p>
             </div>
         </header>
 
         <main id="main">
-            <section class="content-section" id="my-brooklyn">
-                <h2>My time in Brooklyn</h2>
+            <section class="content-section" id="brooklyn-friends">
+                <h2>Visiting friends in Brooklyn</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/my-brooklyn.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of Brooklyn" width="800" height="600" loading="lazy">
-                    <figcaption>Brooklyn. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/bensonhurst-friends.jpg" alt="A selfie of Ricky Bills in a Raiders beanie and sunglasses with a friend sitting in a desk chair, in an apartment in Bensonhurst, Brooklyn" width="1200" height="833" loading="lazy">
+                    <figcaption>Me and my friend Cal in Bensonhurst. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: when you went and your first impression.</p>
-                <p class="todo">TODO: how Brooklyn felt different from Manhattan.</p>
+                <p>I visited my friend Cal, who lives in Bensonhurst and always knows the best local food spots.</p>
+                <p>Having a local show you around makes a big difference, because you skip the tourist traps and end up at places you would never find on your own.</p>
             </section>
 
-            <section class="content-section" id="brooklyn-neighborhoods">
-                <h2>Neighborhoods</h2>
-                <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/brooklyn-neighborhoods.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of A Brooklyn neighborhood" width="800" height="600" loading="lazy">
-                    <figcaption>A Brooklyn neighborhood. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: the neighborhoods you visited.</p>
-                <p class="todo">TODO: what stood out in each one.</p>
+            <section class="content-section" id="escape-room">
+                <h2>An escape room</h2>
+                <p>We did the Beat the Bomb escape room in Brooklyn, and although we didn't beat it, we got pretty far in the hour or so I remember we had. I would love to have included more photos, but my family wasn't comfortable with being on the site.</p>
+                <p><a href="https://www.beatthebomb.com/brooklyn">Beat the Bomb</a> is at 255 Water Street in DUMBO, right under the Manhattan Bridge and close to the waterfront. The closest subway stop is York Street on the F train.</p>
+                <p>Escape rooms are a great group activity since everyone has to work together. Most games run about an hour, and you have to book a time slot online ahead of time.</p>
             </section>
 
             <section class="content-section" id="brooklyn-waterfront">
                 <h2>The bridge &amp; the waterfront</h2>
-                <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/brooklyn-waterfront.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of The Brooklyn waterfront" width="800" height="600" loading="lazy">
-                    <figcaption>The Brooklyn waterfront. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: the Brooklyn Bridge, DUMBO or the waterfront, if you went.</p>
-                <p class="todo">TODO: the view and the best time to go.</p>
-            </section>
-
-            <section class="content-section" id="brooklyn-food">
-                <h2>Where I ate</h2>
                 <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/brooklyn-food.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of A Brooklyn restaurant" width="800" height="600" loading="lazy">
-                    <figcaption>A Brooklyn restaurant. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/brooklyn-bridge-dumbo.jpg" alt="A stone tower of the Brooklyn Bridge seen from Fulton Ferry Landing in DUMBO, Brooklyn, under a clear blue sky" width="1200" height="900" loading="lazy">
+                    <figcaption>The Brooklyn Bridge from Fulton Ferry Landing in DUMBO. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: places you ate in Brooklyn.</p>
-                <p class="todo">TODO: what you ordered and would order again.</p>
+                <p>Fulton Ferry Landing in DUMBO sits right under the Brooklyn Bridge, with Brooklyn Bridge Park stretching along the water and views straight across to Lower Manhattan.</p>
+                <p>Go early in the morning for fewer crowds, or around sunset, when the Manhattan skyline lights up across the East River.</p>
             </section>
 
             <section class="content-section" id="brooklyn-tips">
-                <h2>My tips for Brooklyn</h2>
+                <h2>Tips for Brooklyn</h2>
                 <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/brooklyn-tips.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of Brooklyn" width="800" height="600" loading="lazy">
-                    <figcaption>Brooklyn. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/subway-manhattan-bridge.jpg" alt="The East River and a city skyline seen through a subway car door window while crossing the Manhattan Bridge" width="900" height="1200" loading="lazy">
+                    <figcaption>Riding the subway across the Manhattan Bridge into Brooklyn. Photo: Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: practical advice from your trip.</p>
-                <p class="todo">TODO: what to do next time.</p>
+                <p>From Midtown, the D and N trains reach Bensonhurst in about 45 minutes, and both cross the Manhattan Bridge with a great view of the East River on the way.</p>
+                <p>Next time I visit Brooklyn I should be 21, and I would like to try bar hopping with my friends!</p>
             </section>
         </main>
 
@@ -124,7 +110,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -133,8 +119,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fbrooklyn.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fbrooklyn.html" target="_blank" rel="noopener">Validate CSS</a>

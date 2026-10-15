@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>About &amp; Contact | My New York</title>
-        <meta name="description" content="About Ricky Bills, the author of this New York guide, and how to get in touch.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York &gt; About &amp; Contact</title>
+        <meta name="description" content="About Ricky Bills, the family trip behind this New York guide, and how to get in touch.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,10 +36,10 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
-                        <li><a href="about.html" aria-current="page">About</a></li>
+                        <li><a href="about.html" class="active">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
                         <li><a href="references.html">References</a></li>
                         <li><a href="rubric.html">Rubric</a></li>
@@ -50,11 +53,10 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">About</li>
+                        <li>About</li>
                     </ol>
                 </nav>
                 <h1>About &amp; Contact</h1>
-                <p class="todo">TODO: one-line intro to the author of the guide.</p>
             </div>
         </header>
 
@@ -62,13 +64,22 @@
             <section class="content-section" id="about-me">
                 <h2>About me</h2>
                 <figure class="photo">
-                    <!-- TODO: a photo of yourself in New York -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of yourself" width="800" height="600">
-                    <figcaption>Ricky Bills in New York.</figcaption>
+                    <img src="assets/images/photos/ricky-bills.jpg" alt="Ricky Bills, wearing glasses and a dark t-shirt, in a selfie taken in a car" width="900" height="1200" loading="lazy">
+                    <figcaption>Ricky Bills.</figcaption>
                 </figure>
-                <p class="todo">TODO: who you are (RIT, Humanities Computing &amp; Design).</p>
-                <p class="todo">TODO: your connection to Manhattan, Brooklyn and Long Island &mdash; when and why you spent time there.</p>
-                <p class="todo">TODO: why you made this guide and what you hope visitors take from it.</p>
+                <h3>Introduction</h3>
+                <p>My name is Ricardo Bills, but I prefer Ricky. I am 20, and I really enjoy music, playing it and listening to it, as well as video games and anime. My favorite genres of music are indie, R&amp;B, rap, nu-metal, and jazz.</p>
+                <h3>Education</h3>
+                <p>I am a third-year Humanities Computing &amp; Design major at RIT. I expect to graduate in 2029, since I am taking an extra year for my M.B.A.</p>
+                <h3>My passions and career goals</h3>
+                <p>I would like to work as a software engineer, a web developer, or in cybersecurity! I really value privacy, and I think it has become incredibly undervalued in the last few years. I would love to help with cybersecurity regulation so that all people can have a legal right to true data privacy.</p>
+            </section>
+
+            <section class="content-section" id="the-trip">
+                <h2>The trip behind this guide</h2>
+                <p>I went on this trip with my mom and grandparents.</p>
+                <p>My friend Cal out in Brooklyn has really shaped my experiences every time I have come. They are a great person and have shown me so many interesting local food spots.</p>
+                <p>I made this guide to show people that NYC can be fun and affordable for people of all ages.</p>
             </section>
 
             <section class="content-section" id="contact">
@@ -89,7 +100,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -98,8 +109,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fabout.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Fabout.html" target="_blank" rel="noopener">Validate CSS</a>

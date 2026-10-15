@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<!-- Ricky Bills - ISTE240 Individual Project Part 1 (Midterm) - My New York guide -->
+<!-- Ricky Bills -->
+<!-- ISTE240 Individual Project Part 1 - My New York -->
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Food | My New York</title>
-        <meta name="description" content="What Ricky Bills ate in Manhattan, Brooklyn and Long Island, and where to find it.">
-        <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+        <title>Ricky Bills &gt; My New York &gt; Food</title>
+        <meta name="description" content="Where our family ate in New York, from the Sugar Factory to Patron Mexican Grill's molcajete.">
+        <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
         <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
+        <!-- home button back to my ISTE 240 homepage -->
+        <a class="home-btn" href="../../index.html" aria-label="Back to Ricky Bills ISTE 240 homepage" title="ISTE 240 homepage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 12.5H5V21h5.5v-6h3v6H19v-8.5h3.5z"/></svg>
+        </a>
 
-        <!-- site header: logo + global navigation. on phones/tablets the menu
-             button sits in the top-right corner and opens the nav list -->
+        <!-- mobile menu, the button sits in the top right corner on phones -->
         <header class="site-header" id="top">
             <div class="header-inner">
                 <a class="brand" href="index.html">
-                    <img src="assets/images/logo.svg" alt="" width="44" height="44">
-                    <span class="brand-name">My New York<span class="brand-tag">Manhattan, Brooklyn &amp; Long Island</span></span>
+                    <img src="assets/images/logo.jpg" alt="" width="44" height="44">
+                    <span class="brand-name">My New York<span class="brand-tag">Two trips to Manhattan &amp; Brooklyn</span></span>
                 </a>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <button class="menu-toggle" type="button" onclick="myFunction()">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5.5h18v3H3zM3 16h18v3H3z"/></svg>
                     Menu
                 </button>
@@ -33,8 +36,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
-                        <li><a href="food.html" aria-current="page">Food</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
+                        <li><a href="food.html" class="active">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="survey.html">Survey</a></li>
@@ -50,58 +53,41 @@
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Food</li>
+                        <li>Food</li>
                     </ol>
                 </nav>
                 <h1>Food &amp; Dining</h1>
-                <p class="todo">TODO: intro &mdash; the food side of your trips.</p>
+                <p>Manhattan is the best spot for food. There are street carts on almost every corner and sit-down restaurants for every kind of food.</p>
             </div>
         </header>
 
         <main id="main">
             <section class="content-section" id="sugar-factory">
                 <h2>Sugar Factory</h2>
-                <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/sugar-factory.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of The Sugar Factory" width="800" height="600" loading="lazy">
-                    <figcaption>The Sugar Factory. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: what the Sugar Factory is like walking in &mdash; the look, the vibe, the crowd.</p>
-                <p class="todo">TODO: what you ordered and whether it was worth it.</p>
-                <p class="todo">TODO: who you'd recommend it to.</p>
-            </section>
-
-            <section class="content-section" id="pizza">
-                <h2>Pizza</h2>
-                <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/pizza.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of A slice of New York pizza" width="800" height="600" loading="lazy">
-                    <figcaption>A slice of New York pizza. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: the pizza you had and where (delete this section if you didn't have any).</p>
-                <p class="todo">TODO: what makes a New York slice different, in your words.</p>
-            </section>
-
-            <section class="content-section" id="street-food">
-                <h2>Street food</h2>
-                <figure class="photo">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/street-food.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of A street food cart" width="800" height="600" loading="lazy">
-                    <figcaption>A street food cart. Photo: Ricky Bills.</figcaption>
-                </figure>
-                <p class="todo">TODO: carts, trucks or markets you tried.</p>
-                <p class="todo">TODO: what you would get again.</p>
+                <p>The vibe of the Sugar Factory was unmatched. It had amazing decorations, the service was fantastic, and the restaurant has celebrity photos everywhere.</p>
+                <p>The Sugar Factory calls itself "The Sweetest Place on Earth," and its jeweled Couture Pop lollipops have been pictured with celebrities like Kim Kardashian, Britney Spears and Kelly Preston (<a href="https://www.foxnews.com/food-drink/the-sugar-factorys-success-fueled-by-30-lollipops">Fox News</a>). The Times Square location is at 694 Eighth Avenue.</p>
+                <p>The candy goblet was absolutely worth it, and the chicken pasta was to die for!</p>
+                <p>It is a fun pick for families and groups celebrating something, especially anyone with a sweet tooth.</p>
+                <div class="photo-pair">
+                    <figure>
+                        <img src="assets/images/photos/sugar-factory-goblet.jpg" alt="A smoking candy cocktail in a fishbowl goblet printed with the word Sugar, topped with gummy watermelon slices, at the Sugar Factory" width="900" height="1200" loading="lazy">
+                        <figcaption>One of the Sugar Factory's smoking candy goblets. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/images/photos/sugar-factory-pasta.jpg" alt="A bowl of creamy fettuccine with chunks of chicken, parmesan and parsley, topped with a slice of garlic bread" width="900" height="1200" loading="lazy">
+                        <figcaption>Creamy chicken pasta with garlic bread. Photo: Ricky Bills.</figcaption>
+                    </figure>
+                </div>
             </section>
 
             <section class="content-section" id="best-meal">
-                <h2>Best meal of the trip</h2>
+                <h2>Best meal of the trip: Patron's molcajete</h2>
                 <figure class="photo left">
-                    <!-- TODO: swap in your own photo, e.g. assets/images/photos/best-meal.jpg -->
-                    <img src="assets/images/placeholder.svg" alt="TODO: describe your photo of My favorite meal" width="800" height="600" loading="lazy">
-                    <figcaption>My favorite meal. Photo: Ricky Bills.</figcaption>
+                    <img src="assets/images/photos/patron-molcajete.jpg" alt="A molcajete, a stone bowl piled with grilled steak, chorizo, grilled cheese, cactus paddles and onions, with chips, salsa and guacamole behind it" width="800" height="800" loading="lazy">
+                    <figcaption>The molcajete at Patron Mexican Grill. Photo &copy; 2023 SpotHopper Inc., from <a href="https://patrongrillnyc.com/new-york-midtown-manhattan-patron-mexican-grill-food-menu">Patron Mexican Grill's online menu</a>.</figcaption>
                 </figure>
-                <p class="todo">TODO: the single best thing you ate, and where.</p>
-                <p class="todo">TODO: why it stuck with you.</p>
+                <p>Patron's molcajete is a hot stone bowl of grilled chicken, steak, chorizo and grilled onions, served with rice, beans and corn tortillas. It was my favorite thing I ate in New York.</p>
+                <p>Patron Mexican Grill is in Midtown Manhattan, and its menu also covers classics like carne asada and burritos.</p>
             </section>
         </main>
 
@@ -114,7 +100,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="manhattan.html">Manhattan</a></li>
                         <li><a href="brooklyn.html">Brooklyn</a></li>
-                        <li><a href="long-island.html">Long Island</a></li>
+                        <li><a href="hotel.html">Our Hotel</a></li>
                         <li><a href="food.html">Food</a></li>
                         <li><a href="sights.html">Sights</a></li>
                         <li><a href="about.html">About</a></li>
@@ -123,8 +109,9 @@
                         <li><a href="rubric.html">Rubric</a></li>
                     </ul>
                 </nav>
-                <p class="footer-meta">Written and built by Ricky Bills &middot; photos by Ricky Bills unless credited on the <a href="references.html">References</a> page &middot; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
-                <p class="footer-meta">Last updated: <time datetime="2026-10-14">Wednesday, October 14, 2026</time></p>
+                <p class="footer-meta">Ricky Bills; <a href="mailto:rdb9783@rit.edu">rdb9783@rit.edu</a></p>
+                <p class="footer-meta">Photos are mine unless credited. Logo photo by <a href="https://commons.wikimedia.org/wiki/File:Head_of_Statue_of_Liberty.jpg">George Hodan</a> (CC0). All sources are on the <a href="references.html">References</a> page.</p>
+                <p class="footer-meta">Last updated: <time datetime="2026-10-15">Thursday, October 15, 2026</time></p>
                 <div class="validators">
                     <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Ffood.html" target="_blank" rel="noopener">Validate HTML</a>
                     <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fpeople.rit.edu%2F~rdb9783%2Fiste240%2FProjects%2FNYC%2Ffood.html" target="_blank" rel="noopener">Validate CSS</a>
