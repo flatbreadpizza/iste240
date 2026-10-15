@@ -1,7 +1,3 @@
-/*****************************************************************************
-    main.js   JavaScript
-    Ricky Bills - ISTE240 Individual Project Part 1 - My New York
-*****************************************************************************/
 
 // mobile menu, same idea as the other pages
 function myFunction() {

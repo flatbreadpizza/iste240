@@ -1,8 +1,4 @@
-/*****************************************************************************
-    survey.js   JavaScript
-    Ricky Bills - ISTE240 Individual Project Part 1 - My New York
-    my Exercise 3 survey checks (scripts/ass3.js), updated for New York
-*****************************************************************************/
+
 
 function toISODate(d) {
   var m = d.getMonth() + 1;
