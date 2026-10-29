@@ -38,10 +38,10 @@ function showMessage(id, text, isError)
     const message = document.getElementById(id);
     message.textContent = text;
     if (isError) {
-        message.className = "message error";
+        message.className = "error";
     }
     else {
-        message.className = "message ok";
+        message.className = "ok";
     }
 }
 
@@ -50,7 +50,7 @@ function clearMessage(id)
 "use strict";
     const message = document.getElementById(id);
     message.textContent = '';
-    message.className = "message";
+    message.className = '';
 }
 
 function money(amount)
@@ -244,8 +244,7 @@ function clearRoster()
     clearError(document.getElementById("playerPosition"));
     showMessage("rosterMessage", "The roster was cleared.", false);
 
-}//end of javascript function clearRoster
-
+}
 
 // 5C
 function calculateTickets()
@@ -383,12 +382,10 @@ function colorPartD()
     if (color === '') {
         partD.style.backgroundColor = '';
         partD.style.color = '';
-        partD.className = "task";
         return;
     }
 
     partD.style.backgroundColor = color;
     partD.style.color = colorPairs[color];
-    partD.className = "task themed";
 
 }//end of javascript function colorPartD

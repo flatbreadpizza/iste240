@@ -15,13 +15,7 @@ class LastModified
 
     public function getStamp()
     {
-        return date('l, F j, Y \a\t g:i:s A T', filemtime($this->file));
-    }
-
-    // for the time tag
-    public function getIso()
-    {
-        return date('c', filemtime($this->file));
+        return date('l, F j, Y g:i:s A T', filemtime($this->file));
     }
 }
 
@@ -29,7 +23,8 @@ class LastModified
 class HitCounter
 {
     private $page;
-    private $hits = null;
+    private $hits = 0;
+    private $online = false;
 
     public function __construct($page)
     {
@@ -40,51 +35,41 @@ class HitCounter
     {
         // login is in db_config.php
         $config = __DIR__ . '/db_config.php';
-        if (!is_file($config)) {
+        if (!file_exists($config)) {
             return;
         }
-        require_once $config;
+        include $config;
 
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-        try {
-            // short wait so the page doesn't hang
-            $db = mysqli_init();
-            $db->options(MYSQLI_OPT_CONNECT_TIMEOUT, 3);
-            $db->real_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-
-            $add = $db->prepare('UPDATE counter SET hits = hits + 1 WHERE page = ?');
-            $add->bind_param('s', $this->page);
-            $add->execute();
-
-            // first visit makes the row
-            if ($add->affected_rows === 0) {
-                $first = $db->prepare('INSERT INTO counter (page, hits) VALUES (?, 1)');
-                $first->bind_param('s', $this->page);
-                $first->execute();
-            }
-
-            $get = $db->prepare('SELECT hits FROM counter WHERE page = ? LIMIT 1');
-            $get->bind_param('s', $this->page);
-            $get->execute();
-            $get->bind_result($total);
-            if ($get->fetch()) {
-                $this->hits = (int) $total;
-            }
-
-            $db->close();
-        } catch (mysqli_sql_exception $e) {
-            error_log('Exercise 05 hit counter: ' . $e->getMessage());
+        mysqli_report(MYSQLI_REPORT_OFF);
+        $conn = @new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        if ($conn->connect_error) {
+            return;
         }
+
+        $conn->query("UPDATE counter SET hits = hits + 1 WHERE page = '" . $this->page . "'");
+
+        // first visit makes the row
+        if ($conn->affected_rows == 0) {
+            $conn->query("INSERT INTO counter (page, hits) VALUES ('" . $this->page . "', 1)");
+        }
+
+        $result = $conn->query("SELECT hits FROM counter WHERE page = '" . $this->page . "'");
+        if ($result && $result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $this->hits = $row['hits'];
+            $this->online = true;
+        }
+
+        $conn->close();
     }
 
     // text for the footer
     public function getText()
     {
-        if ($this->hits === null) {
+        if ($this->online == false) {
             return 'Hit counter offline';
         }
-        return 'This page has been visited ' . number_format($this->hits) . ($this->hits === 1 ? ' time' : ' times');
+        return 'Page visits: ' . $this->hits;
     }
 }
 ?>
