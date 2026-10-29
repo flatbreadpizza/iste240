@@ -163,14 +163,16 @@ function addPlayer()
     clearError(jerseyBox);
     clearError(positionBox);
 
+    if (playerName === '' || jerseyNumber === '' || position === '') {
+        problems.push("All fields must be filled in.");
+    }
+
     if (playerName === '') {
         markError(nameBox);
-        problems.push("Please enter the player's name.");
     }
 
     if (jerseyNumber === '') {
         markError(jerseyBox);
-        problems.push("Please enter a jersey number.");
     }
     else if (isNaN(jerseyNumber)) {
         markError(jerseyBox);
@@ -179,7 +181,6 @@ function addPlayer()
 
     if (position === '') {
         markError(positionBox);
-        problems.push("Please enter the player's position.");
     }
 
     if (problems.length > 0) {
