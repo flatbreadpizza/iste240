@@ -194,6 +194,7 @@
     color: var(--color-text-dim);
 }
 
+<<<<<<< HEAD
 /* Move Up / Down box, moved here from the old page's <style> block */
 #boxStage {
     height: 300px;
@@ -211,6 +212,8 @@
     background-color: royalblue;
 }
 
+=======
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
 .page-footer {
     display: grid;
     gap: 0.5rem;

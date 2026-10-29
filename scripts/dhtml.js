@@ -1,12 +1,16 @@
 // Ricky Bills
 
+<<<<<<< HEAD
 // Move Up / Down and Change Color box (first DHTML demo)
+=======
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
 var colors = ["royalblue", "crimson", "seagreen", "orange"];
 var colorIndex = 0;
 
 function down(element) {
     "use strict";
     const box = document.getElementById(element);
+<<<<<<< HEAD
     // stop at the bottom of its stage, like right() stops at the edge
     const floor = box.parentNode.clientHeight - box.offsetHeight;
     let top = parseInt(box.style.top, 10) + 50;
@@ -14,6 +18,9 @@ function down(element) {
         top = floor;
     }
     box.style.top = top + "px";
+=======
+    box.style.top = parseInt(box.style.top, 10) + 50 + "px";
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
 }
 
 function up(element) {
@@ -36,8 +43,12 @@ function changeColor(element) {
     box.style.backgroundColor = colors[colorIndex];
 }
 
+<<<<<<< HEAD
 // renamed from reset() so it doesn't clash with the circle's reset below
 function resetBox(element) {
+=======
+function reset(element) {
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
     "use strict";
     const box = document.getElementById(element);
     colorIndex = 0;

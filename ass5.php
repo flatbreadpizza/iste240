@@ -56,7 +56,11 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                 <li><span>Course:</span> ISTE 240 - Web and Mobile I</li>
                 <li><span>Semester:</span> Fall 2026 (Term 2261)</li>
                 <li><span>Assignment:</span> Exercise 5</li>
+<<<<<<< HEAD
                 <li><span>Due Date:</span> <time datetime="2026-10-29T23:50">Thursday, October 29, 2026 at 11:50 PM</time></li>
+=======
+                <li><span>Due Date:</span> SEE MYCOURSES</li>
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
             </ul>
         </header>
 

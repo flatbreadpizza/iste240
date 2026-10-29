@@ -386,7 +386,11 @@ function analyzeStats()
         classification = "Average Offensive Performance";
     }
     else {
+<<<<<<< HEAD
         classification = "Offensive Improvement Needed";
+=======
+        classification = "Offensive Improvement Required";
+>>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
     }
 
     // line score: one cell per game, last cell is the total
