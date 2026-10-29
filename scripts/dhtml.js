@@ -1,61 +1,3 @@
-// Ricky Bills
-
-<<<<<<< HEAD
-// Move Up / Down and Change Color box (first DHTML demo)
-=======
->>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
-var colors = ["royalblue", "crimson", "seagreen", "orange"];
-var colorIndex = 0;
-
-function down(element) {
-    "use strict";
-    const box = document.getElementById(element);
-<<<<<<< HEAD
-    // stop at the bottom of its stage, like right() stops at the edge
-    const floor = box.parentNode.clientHeight - box.offsetHeight;
-    let top = parseInt(box.style.top, 10) + 50;
-    if (top > floor) {
-        top = floor;
-    }
-    box.style.top = top + "px";
-=======
-    box.style.top = parseInt(box.style.top, 10) + 50 + "px";
->>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
-}
-
-function up(element) {
-    "use strict";
-    const box = document.getElementById(element);
-    let top = parseInt(box.style.top, 10) - 50;
-    if (top < 0) {
-        top = 0;
-    }
-    box.style.top = top + "px";
-}
-
-function changeColor(element) {
-    "use strict";
-    const box = document.getElementById(element);
-    colorIndex = colorIndex + 1;
-    if (colorIndex >= colors.length) {
-        colorIndex = 0;
-    }
-    box.style.backgroundColor = colors[colorIndex];
-}
-
-<<<<<<< HEAD
-// renamed from reset() so it doesn't clash with the circle's reset below
-function resetBox(element) {
-=======
-function reset(element) {
->>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
-    "use strict";
-    const box = document.getElementById(element);
-    colorIndex = 0;
-    box.style.top = "0px";
-    box.style.backgroundColor = colors[0];
-}
-
 /*****************************************************************************
     dhtml.js   JavaScript
     Ricky Bills - ISTE240 Week 07 DHTML
@@ -84,6 +26,9 @@ function $(id)
 "use strict";
     return document.getElementById(id);
 }
+
+
+// Move and Fade circle
 
 // global so Stop and Reset can cancel whatever timer is running
 var moving;
@@ -191,3 +136,49 @@ function reset(id)
     $("fadeInBtn").disabled = false;
 
 }//end of javascript function reset
+
+
+// Move Up / Down and Change Color box (first DHTML demo)
+var colors = ["royalblue", "crimson", "seagreen", "orange"];
+var colorIndex = 0;
+
+function down(element) {
+    "use strict";
+    const box = document.getElementById(element);
+    // stop at the bottom of its stage, like right() stops at the edge
+    const floor = box.parentNode.clientHeight - box.offsetHeight;
+    let top = parseInt(box.style.top, 10) + 50;
+    if (top > floor) {
+        top = floor;
+    }
+    box.style.top = top + "px";
+}
+
+function up(element) {
+    "use strict";
+    const box = document.getElementById(element);
+    let top = parseInt(box.style.top, 10) - 50;
+    if (top < 0) {
+        top = 0;
+    }
+    box.style.top = top + "px";
+}
+
+function changeColor(element) {
+    "use strict";
+    const box = document.getElementById(element);
+    colorIndex = colorIndex + 1;
+    if (colorIndex >= colors.length) {
+        colorIndex = 0;
+    }
+    box.style.backgroundColor = colors[colorIndex];
+}
+
+// renamed from reset() so it doesn't clash with the circle's reset above
+function resetBox(element) {
+    "use strict";
+    const box = document.getElementById(element);
+    colorIndex = 0;
+    box.style.top = "0px";
+    box.style.backgroundColor = colors[0];
+}

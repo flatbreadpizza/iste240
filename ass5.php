@@ -56,11 +56,7 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                 <li><span>Course:</span> ISTE 240 - Web and Mobile I</li>
                 <li><span>Semester:</span> Fall 2026 (Term 2261)</li>
                 <li><span>Assignment:</span> Exercise 5</li>
-<<<<<<< HEAD
-                <li><span>Due Date:</span> <time datetime="2026-10-29T23:50">Thursday, October 29, 2026 at 11:50 PM</time></li>
-=======
-                <li><span>Due Date:</span> SEE MYCOURSES</li>
->>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
+                <li><span>Due Date:</span> <time datetime="2026-10-29T23:59">Thursday, October 29, 2026 at 11:59 PM</time></li>
             </ul>
         </header>
 
@@ -113,15 +109,15 @@ require_once __DIR__ . '/includes/ex05_footer.php';
 
             <!-- 5B -->
             <section class="task" id="partB">
-                <h2>5B - Baseball Team Roster Manager</h2>
+                <h2>5B - Favorite Baseball Team Roster Manager</h2>
                 <div class="task-body">
                     <div class="field">
                         <label for="playerName">Player Name:</label>
                         <input type="text" id="playerName" maxlength="40">
                     </div>
                     <div class="field">
-                        <label for="jerseyNumber">Jersey Number (0-99):</label>
-                        <input type="text" id="jerseyNumber" maxlength="2" inputmode="numeric">
+                        <label for="jerseyNumber">Jersey Number:</label>
+                        <input type="text" id="jerseyNumber" inputmode="numeric">
                     </div>
                     <div class="field">
                         <label for="playerPosition">Position:</label>
@@ -166,15 +162,15 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                     <div id="ticketForm">
                         <div class="field">
                             <label for="adultTickets">Adult Tickets:</label>
-                            <input type="text" id="adultTickets" maxlength="4" inputmode="numeric" placeholder="0">
+                            <input type="text" id="adultTickets" inputmode="numeric" placeholder="0">
                         </div>
                         <div class="field">
                             <label for="childTickets">Child Tickets:</label>
-                            <input type="text" id="childTickets" maxlength="4" inputmode="numeric" placeholder="0">
+                            <input type="text" id="childTickets" inputmode="numeric" placeholder="0">
                         </div>
                         <div class="field">
                             <label for="seniorTickets">Senior Tickets:</label>
-                            <input type="text" id="seniorTickets" maxlength="4" inputmode="numeric" placeholder="0">
+                            <input type="text" id="seniorTickets" inputmode="numeric" placeholder="0">
                         </div>
                     </div>
 
@@ -196,28 +192,28 @@ require_once __DIR__ . '/includes/ex05_footer.php';
 
             <!-- 5D: background and text color come from the 5A menu -->
             <section class="task" id="partD">
-                <h2>5D - Baseball Statistics Dashboard</h2>
+                <h2>5D - Baseball Math</h2>
                 <div class="task-body">
                     <div id="gameForm">
                         <div class="field">
                             <label for="game1">Game 1 Runs Scored:</label>
-                            <input type="text" id="game1" maxlength="3" inputmode="numeric">
+                            <input type="text" id="game1" inputmode="numeric">
                         </div>
                         <div class="field">
                             <label for="game2">Game 2 Runs Scored:</label>
-                            <input type="text" id="game2" maxlength="3" inputmode="numeric">
+                            <input type="text" id="game2" inputmode="numeric">
                         </div>
                         <div class="field">
                             <label for="game3">Game 3 Runs Scored:</label>
-                            <input type="text" id="game3" maxlength="3" inputmode="numeric">
+                            <input type="text" id="game3" inputmode="numeric">
                         </div>
                         <div class="field">
                             <label for="game4">Game 4 Runs Scored:</label>
-                            <input type="text" id="game4" maxlength="3" inputmode="numeric">
+                            <input type="text" id="game4" inputmode="numeric">
                         </div>
                         <div class="field">
                             <label for="game5">Game 5 Runs Scored:</label>
-                            <input type="text" id="game5" maxlength="3" inputmode="numeric">
+                            <input type="text" id="game5" inputmode="numeric">
                         </div>
                     </div>
 

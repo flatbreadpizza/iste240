@@ -58,7 +58,7 @@ function money(amount)
 }
 
 
-// 5A + 5D: each menu color and a partner color with good contrast (4.5:1 or better)
+// 5A + 5D: each menu color and a partner color that contrasts with it
 var colorPairs = {
     Plum: "Indigo",
     Navy: "White",
@@ -110,11 +110,22 @@ function resetText()
 
 }//end of javascript function resetText
 
+var color = '';
+
 function changeTextColor()
 {
 "use strict";
-    const color = document.getElementById("colorChoice").value;
+    let selections = document.getElementById("colorChoice");
+    let options = selections.getElementsByTagName("option");
+    let optionsCount = options.length;
     const text = document.getElementById("movingText");
+
+    color = '';
+    for (let i = 0; i < optionsCount; i++) {
+        if (options[i].selected === true) {
+            color = options[i].value;
+        }
+    }
 
     if (color === '') {
         showMessage("colorMessage", "Pick a color from the menu first.", true);
@@ -133,6 +144,7 @@ function changeTextColor()
 
 // 5B
 var roster = [];
+var playerCount = 0;
 
 function addPlayer()
 {
@@ -140,35 +152,27 @@ function addPlayer()
     const nameBox = document.getElementById("playerName");
     const jerseyBox = document.getElementById("jerseyNumber");
     const positionBox = document.getElementById("playerPosition");
-    const name = nameBox.value.trim();
-    const jersey = jerseyBox.value.trim();
-    const position = positionBox.value.trim();
+    let playerName = nameBox.value.trim();
+    let jerseyNumber = jerseyBox.value.trim();
+    let position = positionBox.value.trim();
     let problems = [];
 
     clearError(nameBox);
     clearError(jerseyBox);
     clearError(positionBox);
 
-    if (name === '') {
+    if (playerName === '') {
         markError(nameBox);
         problems.push("Please enter the player's name.");
     }
 
-    if (jersey === '') {
+    if (jerseyNumber === '') {
         markError(jerseyBox);
         problems.push("Please enter a jersey number.");
     }
-    else if (isNaN(Number(jersey))) {
+    else if (isNaN(jerseyNumber)) {
         markError(jerseyBox);
         problems.push("The jersey number must be numeric.");
-    }
-    else if (!/^[0-9]{1,2}$/.test(jersey)) {
-        markError(jerseyBox);
-        problems.push("The jersey number must be a whole number from 0 to 99.");
-    }
-    else if (jerseyTaken(Number(jersey))) {
-        markError(jerseyBox);
-        problems.push("Jersey #" + Number(jersey) + " already belongs to another player.");
     }
 
     if (position === '') {
@@ -181,9 +185,10 @@ function addPlayer()
         return;
     }
 
-    roster.push({ name: name, jersey: Number(jersey), position: position });
+    roster.push({ name: playerName, jersey: jerseyNumber, pos: position });
+    playerCount++;
     showRoster();
-    showMessage("rosterMessage", name + " was added to the roster.", false);
+    showMessage("rosterMessage", playerName + " was added to the roster.", false);
 
     nameBox.value = '';
     jerseyBox.value = '';
@@ -191,17 +196,6 @@ function addPlayer()
     nameBox.focus();
 
 }//end of javascript function addPlayer
-
-function jerseyTaken(number)
-{
-"use strict";
-    for (let i = 0; i < roster.length; i++) {
-        if (roster[i].jersey === number) {
-            return true;
-        }
-    }
-    return false;
-}
 
 // rebuilds the table rows from the roster array
 function showRoster()
@@ -221,7 +215,7 @@ function showRoster()
 
     for (let i = 0; i < roster.length; i++) {
         const row = document.createElement("tr");
-        const values = [i + 1, roster[i].name, roster[i].jersey, roster[i].position];
+        const values = [i + 1, roster[i].name, roster[i].jersey, roster[i].pos];
 
         for (let j = 0; j < values.length; j++) {
             const cell = document.createElement("td");
@@ -231,7 +225,7 @@ function showRoster()
         body.appendChild(row);
     }
 
-    document.getElementById("playerCount").textContent = roster.length;
+    document.getElementById("playerCount").textContent = playerCount;
 
 }//end of javascript function showRoster
 
@@ -239,6 +233,7 @@ function clearRoster()
 {
 "use strict";
     roster = [];
+    playerCount = 0;
     showRoster();
 
     clearError(document.getElementById("playerName"));
@@ -255,7 +250,7 @@ var CHILD_PRICE = 10;
 var SENIOR_PRICE = 12;
 var TAX_RATE = 0.08;
 
-// blank counts as 0; anything else has to be a whole number 0 or higher
+// blank counts as 0; anything else has to be a number that isn't negative
 function readTickets(box, label, problems)
 {
 "use strict";
@@ -272,10 +267,6 @@ function readTickets(box, label, problems)
     else if (count < 0) {
         markError(box);
         problems.push(label + " tickets cannot be negative.");
-    }
-    else if (!Number.isInteger(count)) {
-        markError(box);
-        problems.push(label + " tickets must be a whole number.");
     }
     else {
         return count;
@@ -360,9 +351,9 @@ function analyzeStats()
             markError(boxes[i]);
             problems.push("Enter the runs for Game " + (i + 1) + ".");
         }
-        else if (isNaN(value) || value < 0 || !Number.isInteger(value)) {
+        else if (isNaN(value) || value < 0) {
             markError(boxes[i]);
-            problems.push("Game " + (i + 1) + " runs must be a whole number 0 or higher.");
+            problems.push("Game " + (i + 1) + " runs must be a number that isn't negative.");
         }
         else {
             runs.push(value);
@@ -386,11 +377,7 @@ function analyzeStats()
         classification = "Average Offensive Performance";
     }
     else {
-<<<<<<< HEAD
         classification = "Offensive Improvement Needed";
-=======
-        classification = "Offensive Improvement Required";
->>>>>>> 48bbc7fa6d17d0f33afc5efafba50a75e55570e9
     }
 
     // line score: one cell per game, last cell is the total
