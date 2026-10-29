@@ -194,6 +194,23 @@
     color: var(--color-text-dim);
 }
 
+/* Move Up / Down box, moved here from the old page's <style> block */
+#boxStage {
+    height: 300px;
+    overflow: hidden;
+    padding: 0 1rem;
+    border: 2px solid var(--color-accent-strong);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+}
+
+#box {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: royalblue;
+}
+
 .page-footer {
     display: grid;
     gap: 0.5rem;
