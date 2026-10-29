@@ -1,0 +1,2 @@
+# MariaDB login for the Exercise 05 hit counter
+includes/db_config.php
