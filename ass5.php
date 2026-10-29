@@ -1,6 +1,6 @@
 <?php
 // Ricky Bills - ISTE240 Exercise 05
-// footer classes (last modified + MariaDB hit counter)
+// footer objects: LastModified and HitCounter (MariaDB)
 require_once __DIR__ . '/includes/ex05_footer.php';
 ?>
 <!DOCTYPE html>
@@ -257,9 +257,34 @@ require_once __DIR__ . '/includes/ex05_footer.php';
         </main>
 
 <?php
-// footer is built entirely by PHP objects
-$footer = new PageFooter(__FILE__, 'ass5.php');
-echo $footer->render();
+// the whole footer is written by PHP, using the two objects from ex05_footer.php
+$modified = new LastModified(__FILE__);
+$counter = new HitCounter('ass5.php');
+$counter->countVisit();
+
+// validators can't reach web01, so they check the banjo copy
+$pageUrl = rawurlencode('https://people.rit.edu/~rdb9783/iste240/ass5.php');
+
+echo "        <footer class=\"page-footer\">\n";
+echo "            <p>Ricky Bills; <a href=\"mailto:rdb9783@rit.edu\">rdb9783@rit.edu</a></p>\n";
+echo "            <p class=\"updated\">\n";
+echo "                <img src=\"images/updated_small.gif\" alt=\"Updated\" width=\"54\" height=\"15\">\n";
+echo "                Last modified: <time datetime=\"" . $modified->getIso() . "\">" . htmlspecialchars($modified->getStamp()) . "</time>\n";
+echo "            </p>\n";
+echo "            <p class=\"hits\">" . htmlspecialchars($counter->getText()) . "</p>\n";
+echo "            <div class=\"validators\">\n";
+echo "                <a href=\"https://validator.w3.org/nu/?doc=" . $pageUrl . "\" target=\"_blank\" rel=\"noopener\" title=\"Validate this page's HTML\">\n";
+echo "                    <img id=\"htmlvalid\" src=\"images/html5-icon_small_blue.png\" alt=\"W3C HTML validator\" width=\"40\" height=\"40\"\n";
+echo "                        onmouseover=\"change('htmlvalid','images/html5-icon_small_orange.png')\"\n";
+echo "                        onmouseout=\"change('htmlvalid','images/html5-icon_small_blue.png')\">\n";
+echo "                </a>\n";
+echo "                <a href=\"https://jigsaw.w3.org/css-validator/validator?uri=" . $pageUrl . "\" target=\"_blank\" rel=\"noopener\" title=\"Validate this page's CSS\">\n";
+echo "                    <img id=\"cssvalid\" src=\"images/css-validator-icon_transparent_black_and_white.png\" alt=\"W3C CSS validator\" width=\"40\" height=\"40\"\n";
+echo "                        onmouseover=\"change('cssvalid','images/css-validator-icon_transparent_black_and_white_over.png')\"\n";
+echo "                        onmouseout=\"change('cssvalid','images/css-validator-icon_transparent_black_and_white.png')\">\n";
+echo "                </a>\n";
+echo "            </div>\n";
+echo "        </footer>\n";
 ?>
 
     </body>
