@@ -1,9 +1,6 @@
-/*****************************************************************************
-    EX05.js   JavaScript
-    Ricky Bills - ISTE240 Exercise 05
-*****************************************************************************/
+// Ricky Bills - ISTE240 Exercise 05
 
-// mobile menu, same as the other pages
+// mobile menu
 function myFunction() {
   var x = document.getElementById("myTopnav");
   if (x.className === "topnav") {
@@ -13,14 +10,14 @@ function myFunction() {
   }
 }
 
-// week 6 mouseover code, swaps the picture an img shows
+// mouseover picture swap
 function change(id, img)
 {
 "use strict";
     document.getElementById(id).src = img;
 }
 
-// shared input checks: pink box + red border, same as Exercise 4
+// pink box and red border for bad input
 function markError(box)
 {
 "use strict";
@@ -40,7 +37,12 @@ function showMessage(id, text, isError)
 "use strict";
     const message = document.getElementById(id);
     message.textContent = text;
-    message.className = isError ? "message error" : "message ok";
+    if (isError) {
+        message.className = "message error";
+    }
+    else {
+        message.className = "message ok";
+    }
 }
 
 function clearMessage(id)
@@ -58,7 +60,7 @@ function money(amount)
 }
 
 
-// 5A + 5D: each menu color and a partner color that contrasts with it
+// each menu color and a color that contrasts with it
 var colorPairs = {
     Plum: "Indigo",
     Navy: "White",
@@ -89,7 +91,7 @@ function moveText()
     const text = document.getElementById("movingText");
     moves = moves + 1;
 
-    // the 10th press sends the text back to the start
+    // 10th press goes back to the start
     if (moves >= MAX_MOVES) {
         resetText();
         document.getElementById("moveCount").textContent = "Moves: 10 of 10 - back to the start!";
@@ -132,7 +134,7 @@ function changeTextColor()
         return;
     }
 
-    // light text gets a dark background and dark text gets a light one
+    // light text gets a dark background and dark text a light one
     text.style.color = color;
     text.style.backgroundColor = colorPairs[color];
     showMessage("colorMessage", color + " text on " + colorPairs[color] + " background.", false);
@@ -197,7 +199,7 @@ function addPlayer()
 
 }//end of javascript function addPlayer
 
-// rebuilds the table rows from the roster array
+// fills the roster table
 function showRoster()
 {
 "use strict";
@@ -245,49 +247,21 @@ function clearRoster()
 
 
 // 5C
-var ADULT_PRICE = 18;
-var CHILD_PRICE = 10;
-var SENIOR_PRICE = 12;
-var TAX_RATE = 0.08;
-
-// blank counts as 0; anything else has to be a number that isn't negative
-function readTickets(box, label, problems)
-{
-"use strict";
-    const text = box.value.trim();
-    const count = Number(text);
-
-    if (text === '') {
-        return 0;
-    }
-    if (isNaN(count)) {
-        markError(box);
-        problems.push(label + " tickets must be a number.");
-    }
-    else if (count < 0) {
-        markError(box);
-        problems.push(label + " tickets cannot be negative.");
-    }
-    else {
-        return count;
-    }
-    return 0;
-}
-
 function calculateTickets()
 {
 "use strict";
     const boxes = document.getElementById("ticketForm").getElementsByTagName("input");
     const grand = document.getElementById("grandTotal");
-    let problems = [];
+    let problems = false;
 
+    // blank boxes count as 0
     for (let i = 0; i < boxes.length; i++) {
         clearError(boxes[i]);
+        if (isNaN(Number(boxes[i].value)) || Number(boxes[i].value) < 0) {
+            markError(boxes[i]);
+            problems = true;
+        }
     }
-
-    const adults = readTickets(document.getElementById("adultTickets"), "Adult", problems);
-    const children = readTickets(document.getElementById("childTickets"), "Child", problems);
-    const seniors = readTickets(document.getElementById("seniorTickets"), "Senior", problems);
 
     let adultTotal = 0;
     let childTotal = 0;
@@ -296,19 +270,23 @@ function calculateTickets()
     let tax = 0;
     let grandTotal = 0;
 
-    if (problems.length > 0) {
-        showMessage("ticketMessage", problems.join(" "), true);
+    if (problems) {
+        showMessage("ticketMessage", "Ticket amounts must be numbers that are not negative.", true);
         grand.className = "grand-total";
     }
     else {
-        adultTotal = adults * ADULT_PRICE;
-        childTotal = children * CHILD_PRICE;
-        seniorTotal = seniors * SENIOR_PRICE;
+        let adults = Number(document.getElementById("adultTickets").value);
+        let children = Number(document.getElementById("childTickets").value);
+        let seniors = Number(document.getElementById("seniorTickets").value);
+
+        adultTotal = adults * 18;
+        childTotal = children * 10;
+        seniorTotal = seniors * 12;
         subtotal = adultTotal + childTotal + seniorTotal;
-        tax = subtotal * TAX_RATE;
+        tax = subtotal * 0.08;
         grandTotal = subtotal + tax;
 
-        // under $50 green, $50 to $100 orange, above $100 red
+        // under $50 green, $50 to $100 orange, over $100 red
         if (grandTotal < 50) {
             grand.className = "grand-total total-low";
         }
@@ -380,7 +358,7 @@ function analyzeStats()
         classification = "Offensive Improvement Needed";
     }
 
-    // line score: one cell per game, last cell is the total
+    // one cell per game, last cell is the total
     for (let i = 0; i < runs.length; i++) {
         cells[i].textContent = runs[i];
     }
@@ -394,7 +372,7 @@ function analyzeStats()
 
 }//end of javascript function analyzeStats
 
-// reuses the 5A menu: the chosen color fills 5D and its partner color is the text
+// uses the 5A menu color for 5D
 function colorPartD()
 {
 "use strict";

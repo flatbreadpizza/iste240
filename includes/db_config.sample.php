@@ -1,7 +1,6 @@
 <?php
 // Ricky Bills - ISTE240 Exercise 05
-// Copy this file to db_config.php (same folder) on web01 and fill in
-// the MariaDB login you use for Adminer. db_config.php is kept out of git.
+// copy to db_config.php on web01 and fill in your MariaDB login
 
 define('DB_HOST', 'localhost');
 define('DB_USER', 'your_db_username');

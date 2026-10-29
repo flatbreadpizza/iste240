@@ -1,5 +1,5 @@
 /* Ricky Bills - ISTE240 Exercise 05 */
-/* mobile first; nav, buttons and footer match the other pages */
+/* mobile first */
 
 :root {
     --font-score: 'Graduate', 'Righteous', serif;
@@ -64,7 +64,7 @@
     fill: currentColor;
 }
 
-/* header: title + info on the left, animated gif in the top right */
+/* header and gif */
 .ex-header {
     width: 100%;
     max-width: 900px;
@@ -94,7 +94,7 @@
     border-radius: var(--radius);
 }
 
-/* full width on phones so the gif doesn't squeeze it */
+/* student info */
 .student-info {
     grid-column: 1 / -1;
     list-style: none;
@@ -118,7 +118,7 @@
     gap: 1.5rem;
 }
 
-/* borders separate each part (no <hr> allowed) */
+/* borders separate the parts */
 .task {
     border: 3px solid var(--color-accent);
     background-color: var(--color-surface);
@@ -192,7 +192,7 @@ select:focus-visible {
     box-shadow: 0 0 0 4px var(--color-focus-ring);
 }
 
-/* form fields stack on phones */
+/* form fields */
 .field {
     display: grid;
     gap: 0.3rem;
@@ -220,7 +220,7 @@ select {
     gap: 0.75rem;
 }
 
-/* messages carry their own colors so they read on any 5D background */
+/* messages */
 .message:empty {
     display: none;
 }
@@ -243,7 +243,7 @@ select {
     border: 2px solid #2e7d32;
 }
 
-/* 5A: room is left on the right so 9 moves never clip the text */
+/* 5A */
 .stage {
     overflow: hidden;
     padding: 1rem 0.75rem;
@@ -269,7 +269,7 @@ select {
     color: var(--color-text-dim);
 }
 
-/* 5B and 5C tables */
+/* tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -335,7 +335,7 @@ thead th {
     align-self: center;
 }
 
-/* grand total colors, each on a background that keeps it readable */
+/* 5C grand total colors */
 .grand-total {
     display: inline-block;
     padding: 0.2rem 0.6rem;
@@ -359,7 +359,7 @@ thead th {
     background-color: black;
 }
 
-/* 5D: text, borders and headings follow the color picked in 5A */
+/* 5D */
 .task.themed h2 {
     background-color: transparent;
     color: inherit;
@@ -442,7 +442,7 @@ thead th {
     gap: 0.75rem;
 }
 
-/* light background so the black CSS icon and orange HTML icon both show */
+/* validator icons */
 .page-footer .validators a {
     display: inline-flex;
     padding: 0.3rem;
@@ -479,7 +479,7 @@ thead th {
         flex: 0 1 auto;
     }
 
-    /* label and box side by side once there is room */
+    /* label and box side by side */
     .field {
         grid-template-columns: 14rem 1fr;
         align-items: center;

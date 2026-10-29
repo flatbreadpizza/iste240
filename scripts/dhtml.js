@@ -1,9 +1,6 @@
-/*****************************************************************************
-    dhtml.js   JavaScript
-    Ricky Bills - ISTE240 Week 07 DHTML
-*****************************************************************************/
+// Ricky Bills - ISTE240 Week 07 DHTML
 
-// mobile menu, same as the other pages
+// mobile menu
 function myFunction() {
   var x = document.getElementById("myTopnav");
   if (x.className === "topnav") {
@@ -13,14 +10,14 @@ function myFunction() {
   }
 }
 
-// week 6 mouseover code, swaps the picture an img shows
+// mouseover picture swap
 function change(id, img)
 {
 "use strict";
     document.getElementById(id).src = img;
 }
 
-// shortcut from the lecture so getElementById isn't typed on every line
+// shortcut for getElementById
 function $(id)
 {
 "use strict";
@@ -30,18 +27,18 @@ function $(id)
 
 // Move and Fade circle
 
-// global so Stop and Reset can cancel whatever timer is running
+// timers so Stop and Reset can cancel them
 var moving;
 var fading;
 
-// the furthest left value that still keeps the circle inside its box
+// furthest left value inside the box
 function maxLeft(id)
 {
 "use strict";
     return $(id).parentNode.clientWidth - $(id).offsetWidth;
 }
 
-// each click moves the circle 50px, like the class demo
+// each click moves 50px
 function right(id)
 {
 "use strict";
@@ -66,8 +63,7 @@ function left(id)
 
 }//end of javascript function left
 
-// setTimeout calls this again every 10ms until Stop is pressed,
-// and the circle starts over at the left once it reaches the edge
+// repeats every 10ms until Stop is pressed
 function moveAutomatically(id)
 {
 "use strict";
@@ -88,8 +84,7 @@ function stopMoving()
     clearTimeout(moving);
 }
 
-// opacity runs from 0 to 1, so this needs parseFloat instead of parseInt.
-// Fade In stays locked until the fade out is done so the two can't fight.
+// opacity runs from 0 to 1 so it needs parseFloat
 function fadeOut(id)
 {
 "use strict";
@@ -124,7 +119,7 @@ function fadeIn(id)
 
 }//end of javascript function fadeIn
 
-// stops everything and puts the circle back where it started
+// puts the circle back at the start
 function reset(id)
 {
 "use strict";
@@ -145,7 +140,7 @@ var colorIndex = 0;
 function down(element) {
     "use strict";
     const box = document.getElementById(element);
-    // stop at the bottom of its stage, like right() stops at the edge
+    // stop at the bottom of the box
     const floor = box.parentNode.clientHeight - box.offsetHeight;
     let top = parseInt(box.style.top, 10) + 50;
     if (top > floor) {
@@ -174,7 +169,7 @@ function changeColor(element) {
     box.style.backgroundColor = colors[colorIndex];
 }
 
-// renamed from reset() so it doesn't clash with the circle's reset above
+// resetBox so it doesn't clash with reset above
 function resetBox(element) {
     "use strict";
     const box = document.getElementById(element);

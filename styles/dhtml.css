@@ -148,7 +148,7 @@
     box-shadow: 0 0 0 4px var(--color-focus-ring);
 }
 
-/* a fade button is disabled while the other fade runs, so make that obvious */
+/* disabled buttons */
 .btn:disabled,
 .btn:disabled:hover {
     opacity: 0.4;
@@ -166,7 +166,7 @@
     font-weight: 700;
 }
 
-/* overflow hidden keeps the circle from ever widening the page */
+/* keeps the circle inside the box */
 #stage {
     overflow: hidden;
     padding: 1rem 0;
@@ -175,7 +175,7 @@
     background-color: var(--color-bg);
 }
 
-/* DHTML can only move an element that has a position */
+/* DHTML needs a position */
 #thingToMove {
     position: relative;
     display: inline-block;
@@ -194,7 +194,7 @@
     color: var(--color-text-dim);
 }
 
-/* Move Up / Down box, moved here from the old page's <style> block */
+/* Move Up / Down box */
 #boxStage {
     height: 300px;
     overflow: hidden;
@@ -238,7 +238,7 @@
     gap: 0.75rem;
 }
 
-/* light background so the black CSS icon and orange HTML icon both show */
+/* validator icons */
 .page-footer .validators a {
     display: inline-flex;
     padding: 0.3rem;

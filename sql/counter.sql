@@ -1,6 +1,5 @@
 -- Ricky Bills - ISTE240 Exercise 05
--- Hit counter table for MariaDB on web01.
--- Paste into Adminer > SQL command and press Execute.
+-- hit counter table, run in Adminer under SQL command
 
 CREATE TABLE counter (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -11,5 +10,5 @@ CREATE TABLE counter (
     UNIQUE KEY page (page)
 );
 
--- starting row for the Exercise 05 page
+-- starting row
 INSERT INTO counter (page, hits) VALUES ('ass5.php', 0);

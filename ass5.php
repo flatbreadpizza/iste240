@@ -1,6 +1,5 @@
 <?php
 // Ricky Bills - ISTE240 Exercise 05
-// footer objects: LastModified and HitCounter (MariaDB)
 require_once __DIR__ . '/includes/ex05_footer.php';
 ?>
 <!DOCTYPE html>
@@ -46,10 +45,9 @@ require_once __DIR__ . '/includes/ex05_footer.php';
             </a>
         </nav>
 
-        <!-- student info with the animated baseball in the top right -->
+        <!-- student info and baseball gif -->
         <header class="ex-header">
             <h1 class="page-title">ISTE240 Exercise 05 - JavaScript Part 2</h1>
-            <!-- animated gif: DX Broadrec, CC BY-SA 3.0, credited in Sources below -->
             <img class="ex-gif" src="images/baseball-pitcher.gif" alt="Animated high school pitcher throwing a pitch" width="320" height="240">
             <ul class="student-info">
                 <li><span>Name:</span> Ricky Bills</li>
@@ -66,7 +64,6 @@ require_once __DIR__ . '/includes/ex05_footer.php';
             <section class="task" id="partA">
                 <h2>5A - Move Over / Change Color / Reset</h2>
                 <div class="task-body">
-                    <!-- the text moves inside this box so it can't push the page sideways -->
                     <div class="stage">
                         <p id="movingText">This line of text will move 10 pixels to the right when the button is clicked</p>
                     </div>
@@ -77,7 +74,7 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                         <button type="button" class="btn btn-secondary" onclick="resetText();">Reset</button>
                     </div>
 
-                    <!-- this one menu drives both 5A and 5D -->
+                    <!-- one color menu for 5A and 5D -->
                     <div class="field">
                         <label for="colorChoice">Text Color (also themes 5D):</label>
                         <select id="colorChoice" onchange="colorPartD();">
@@ -190,7 +187,7 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                 </div>
             </section>
 
-            <!-- 5D: background and text color come from the 5A menu -->
+            <!-- 5D -->
             <section class="task" id="partD">
                 <h2>5D - Baseball Math</h2>
                 <div class="task-body">
@@ -224,7 +221,6 @@ require_once __DIR__ . '/includes/ex05_footer.php';
 
                     <div class="dashboard">
                         <h3>Baseball Statistics Dashboard</h3>
-                        <!-- line score, filled in by analyzeStats() -->
                         <table class="scoreboard">
                             <thead>
                                 <tr><th>Game</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>R</th></tr>
@@ -240,14 +236,14 @@ require_once __DIR__ . '/includes/ex05_footer.php';
                 </div>
             </section>
 
-            <!-- credits for outside assets and references -->
+            <!-- credits -->
             <section class="task" id="credits">
                 <h2>Sources &amp; Credits</h2>
                 <div class="task-body">
                     <ul class="credit-list">
                         <li>Animated pitcher GIF: "<a href="https://commons.wikimedia.org/wiki/File:Pitcher_High_school_baseball_in_Japan_2007.gif">Pitcher High school baseball in Japan 2007</a>" by DX Broadrec, Wikimedia Commons, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Used unmodified.</li>
                         <li>Fonts: <a href="https://fonts.google.com/specimen/Righteous">Righteous</a>, <a href="https://fonts.google.com/specimen/Nunito+Sans">Nunito Sans</a> and <a href="https://fonts.google.com/specimen/Graduate">Graduate</a> from Google Fonts, <a href="https://openfontlicense.org/">SIL Open Font License</a>.</li>
-                        <li>Color names: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/named-color">MDN - CSS named colors</a>. Contrast checked against the <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html">WCAG 4.5:1 minimum</a>.</li>
+                        <li>Color names: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/named-color">MDN - CSS named colors</a>.</li>
                         <li>JavaScript references: <a href="https://www.w3schools.com/jsref/met_document_getelementbyid.asp">W3Schools getElementById()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName">MDN getElementsByTagName()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement">MDN createElement()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN textContent</a>.</li>
                         <li>PHP references: <a href="https://www.php.net/manual/en/function.filemtime.php">PHP filemtime()</a>, <a href="https://www.php.net/manual/en/book.mysqli.php">PHP MySQLi</a>, <a href="https://www.w3schools.com/php/php_mysql_connect.asp">W3Schools PHP MySQL Connect</a>.</li>
                     </ul>
@@ -257,12 +253,12 @@ require_once __DIR__ . '/includes/ex05_footer.php';
         </main>
 
 <?php
-// the whole footer is written by PHP, using the two objects from ex05_footer.php
+// footer is written by PHP with the two objects
 $modified = new LastModified(__FILE__);
 $counter = new HitCounter('ass5.php');
 $counter->countVisit();
 
-// validators can't reach web01, so they check the banjo copy
+// validators check the banjo copy
 $pageUrl = rawurlencode('https://people.rit.edu/~rdb9783/iste240/ass5.php');
 
 echo "        <footer class=\"page-footer\">\n";
