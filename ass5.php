@@ -26,7 +26,7 @@ require_once __DIR__ . '/includes/ex05_footer.php';
     </div>
 
     <div class="header">
-        <img src="images/baseball-pitcher.gif" alt="Animated pitcher throwing a pitch" width="160" height="120">
+        <img src="images/baseball-pitcher.gif" alt="Animated pitcher throwing a pitch" width="160" height="120" title="Pitcher High school baseball in Japan 2007 by DX Broadrec, Wikimedia Commons, CC BY-SA 3.0">
         <h1>ISTE240 Exercise 05 - JavaScript Part 2</h1>
         <p>
             Name: Ricky Bills<br>
@@ -185,18 +185,6 @@ require_once __DIR__ . '/includes/ex05_footer.php';
             <p>Average Runs: <span id="averageRuns">0.00</span></p>
             <p>Team Classification: <span id="teamClass">Not Calculated Yet</span></p>
         </div>
-    </div>
-
-    <!-- credits -->
-    <div class="task">
-        <h2>Sources</h2>
-        <ul>
-            <li>Animated pitcher GIF: "<a href="https://commons.wikimedia.org/wiki/File:Pitcher_High_school_baseball_in_Japan_2007.gif">Pitcher High school baseball in Japan 2007</a>" by DX Broadrec, Wikimedia Commons, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
-            <li>Fonts: <a href="https://fonts.google.com/specimen/Assistant">Assistant</a> and <a href="https://fonts.google.com/specimen/Graduate">Graduate</a> from Google Fonts.</li>
-            <li>Color names: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/named-color">MDN CSS named colors</a>.</li>
-            <li>JavaScript: <a href="https://www.w3schools.com/jsref/met_document_getelementbyid.asp">W3Schools getElementById()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName">MDN getElementsByTagName()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN textContent</a>.</li>
-            <li>PHP: <a href="https://www.w3schools.com/php/php_mysql_connect.asp">W3Schools PHP MySQL Connect</a>, <a href="https://www.php.net/manual/en/function.filemtime.php">PHP filemtime()</a>.</li>
-        </ul>
     </div>
 
 <?php
